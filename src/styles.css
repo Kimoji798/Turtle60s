@@ -9,9 +9,12 @@
   --muted-light: #68736b;
   --deep: #174a3a;
   --deep-deep: #10382d;
-  --accent: #d86a4a;
-  --accent-deep: #a94d35;
-  --accent-soft: #f6c4aa;
+  --brand: #ff8c00;
+  --brand-deep: #c36a00;
+  --brand-soft: #ffe1bc;
+  --accent: #ff8c00;
+  --accent-deep: #b35f00;
+  --accent-soft: #ffd1a3;
   --success: #3f8f6b;
   --warning: #c08b43;
   --danger: #c05a47;
@@ -123,13 +126,18 @@ button {
   min-width: 0;
 }
 
-.brand > svg {
+.brand-mark {
   flex: 0 0 auto;
-  filter: drop-shadow(0 5px 12px rgba(23, 74, 58, 0.14));
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.brand > img {
+  filter: drop-shadow(0 5px 12px rgba(255, 140, 0, 0.24));
 }
 
 .brand-name {
-  color: var(--deep);
+  color: var(--brand);
   font-size: 20px;
   font-weight: 750;
   letter-spacing: -0.045em;
@@ -138,7 +146,7 @@ button {
 }
 
 .brand-name span {
-  color: var(--accent-deep);
+  color: var(--brand);
 }
 
 .topbar-actions {
@@ -173,10 +181,10 @@ button {
 }
 
 .pill-strong {
-  border-color: var(--deep);
-  background: var(--deep);
-  color: var(--cream);
-  box-shadow: 0 8px 18px rgba(23, 74, 58, 0.16);
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--ink);
+  box-shadow: 0 8px 18px rgba(255, 140, 0, 0.22);
 }
 
 .icon-button {
@@ -188,7 +196,7 @@ button {
   border: 1px solid var(--border);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.4);
-  color: var(--deep);
+  color: var(--brand);
 }
 
 .pill:active,
@@ -271,12 +279,6 @@ button {
   color: var(--muted-light);
 }
 
-.hero-mark {
-  flex: 0 0 auto;
-  margin-top: 2px;
-  filter: drop-shadow(0 12px 20px rgba(23, 74, 58, 0.18));
-}
-
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
@@ -344,19 +346,6 @@ button {
   line-height: 1.5;
 }
 
-.notice-waiting {
-  border-color: rgba(216, 106, 74, 0.2);
-  background: rgba(247, 231, 219, 0.78);
-  color: #763c2b;
-}
-
-.notice-sub {
-  display: block;
-  margin-top: 3px;
-  color: rgba(118, 60, 43, 0.68);
-  font-size: 11px;
-}
-
 .notice-archive {
   color: var(--muted);
 }
@@ -366,7 +355,7 @@ button {
   padding: 2px 0;
   border: 0;
   background: transparent;
-  color: var(--deep);
+  color: var(--brand-deep);
   font-size: 12.5px;
   font-weight: 700;
   text-decoration: underline;
@@ -785,13 +774,14 @@ button {
 }
 
 .primary-button {
-  background: var(--deep);
-  color: var(--cream);
-  box-shadow: 0 12px 24px rgba(23, 74, 58, 0.17);
+  background: var(--brand);
+  color: var(--ink);
+  box-shadow: 0 12px 24px rgba(255, 140, 0, 0.22);
 }
 
 .primary-button:hover {
-  background: var(--deep-deep);
+  background: var(--brand-deep);
+  color: var(--cream);
 }
 
 .secondary-button {
@@ -921,7 +911,7 @@ button {
 
 .site-footer p:first-child {
   margin-bottom: 2px;
-  color: var(--deep);
+  color: var(--brand);
   font-family: var(--serif);
   font-size: 17px;
   font-weight: 600;
@@ -929,7 +919,7 @@ button {
 }
 
 .site-footer p:first-child span {
-  color: var(--accent-deep);
+  color: var(--brand);
 }
 
 .page-with-nav {
@@ -990,35 +980,10 @@ button {
 }
 
 .page-tab-active {
-  border-color: var(--deep);
-  background: var(--deep);
-  color: var(--cream);
-  box-shadow: 0 8px 18px rgba(23, 74, 58, 0.16);
-}
-
-.page-tab-count {
-  min-width: 18px;
-  padding: 3px 5px;
-  border-radius: 999px;
-  background: rgba(31, 42, 37, 0.08);
-  color: var(--muted);
-  font-size: 10px;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  text-align: center;
-}
-
-.page-tab-active .page-tab-count {
-  background: rgba(248, 241, 227, 0.16);
-  color: var(--cream);
-}
-
-.today-actions {
-  margin: 4px 0 26px;
-}
-
-.today-actions .secondary-button {
-  width: 100%;
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--ink);
+  box-shadow: 0 8px 18px rgba(255, 140, 0, 0.2);
 }
 
 .more-archive-list {
@@ -1089,9 +1054,9 @@ button {
 }
 
 .random-chip-active {
-  border-color: var(--deep);
-  background: var(--deep);
-  color: var(--cream);
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--ink);
 }
 
 .random-state {
@@ -1471,12 +1436,6 @@ a.history-title:hover {
   -webkit-line-clamp: 2;
 }
 
-.history-toggle {
-  display: block;
-  margin: 12px auto 0;
-  text-align: center;
-}
-
 .bing-frame {
   display: block;
   overflow: hidden;
@@ -1598,21 +1557,10 @@ a.history-title:hover {
 
 .news-channel-tabs .page-tab-active,
 .life-market-tabs .page-tab-active {
-  border-color: var(--deep);
+  border-color: var(--brand);
   background: transparent;
-  color: var(--deep);
+  color: var(--brand-deep);
   box-shadow: none;
-}
-
-.news-channel-tabs .page-tab-count,
-.life-market-tabs .page-tab-count {
-  background: rgba(31, 42, 37, 0.06);
-}
-
-.news-channel-tabs .page-tab-active .page-tab-count,
-.life-market-tabs .page-tab-active .page-tab-count {
-  background: rgba(23, 74, 58, 0.12);
-  color: var(--deep);
 }
 
 .channel-tools {
@@ -1881,7 +1829,7 @@ a.history-title:hover {
 }
 
 .life-delta-up {
-  color: var(--accent-deep);
+  color: var(--danger);
 }
 
 .life-delta-down {
@@ -2060,12 +2008,12 @@ a.history-title:hover {
 }
 
 .bottom-nav-item-active {
-  color: var(--deep);
+  color: var(--brand-deep);
 }
 
 .bottom-nav-item-active .bottom-nav-icon {
-  background: rgba(23, 74, 58, 0.1);
-  color: var(--deep);
+  background: rgba(255, 140, 0, 0.14);
+  color: var(--brand);
 }
 
 .bottom-nav-item:active .bottom-nav-icon {
@@ -2466,11 +2414,6 @@ a.history-title:hover {
 
   .hero-date {
     font-size: clamp(2.85rem, 14vw, 4.2rem);
-  }
-
-  .hero-mark {
-    width: 54px;
-    height: 54px;
   }
 
   .digest-list p {

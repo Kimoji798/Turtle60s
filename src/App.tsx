@@ -205,7 +205,6 @@ export default function App() {
   const isArchive =
     viewDate !== null && archiveIssue !== null && archiveIssue.date === viewDate
   const displayedIssue = isArchive && archiveIssue ? archiveIssue : latest
-  const isToday = displayedIssue?.date === today
 
   const pageLabel =
     route.page === 'news'
@@ -387,16 +386,12 @@ export default function App() {
         ) : displayedIssue ? (
           <>
             <TopBar
-              refreshing={refreshing}
               viewingArchive={isArchive}
-              onRefresh={() => void refreshLatest(true)}
-              onOpenArchive={openArchive}
               onBackToLatest={backToLatest}
             />
 
             <IssueNotice
               isArchive={isArchive}
-              isToday={Boolean(isToday)}
               issueDate={displayedIssue.date}
               onBackToLatest={backToLatest}
             />
@@ -406,7 +401,6 @@ export default function App() {
                 issue={displayedIssue}
                 today={today}
                 isArchive={isArchive}
-                onCopy={() => void handleCopy()}
               />
             ) : null}
 

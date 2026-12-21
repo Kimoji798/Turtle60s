@@ -1,18 +1,12 @@
-import { ArchiveIcon, RefreshIcon, TurtleMark } from './Icons'
+import { TurtleMark } from './Icons'
 
 interface TopBarProps {
-  refreshing: boolean
   viewingArchive: boolean
-  onRefresh: () => void
-  onOpenArchive: () => void
   onBackToLatest: () => void
 }
 
 export function TopBar({
-  refreshing,
   viewingArchive,
-  onRefresh,
-  onOpenArchive,
   onBackToLatest,
 }: TopBarProps) {
   return (
@@ -24,29 +18,13 @@ export function TopBar({
         </span>
       </div>
 
-      <div className="topbar-actions">
-        {viewingArchive ? (
+      {viewingArchive ? (
+        <div className="topbar-actions">
           <button type="button" className="pill pill-strong" onClick={onBackToLatest}>
             回到最新
           </button>
-        ) : (
-          <button
-            type="button"
-            className="icon-button"
-            onClick={onRefresh}
-            disabled={refreshing}
-            aria-label="刷新日报"
-            title="刷新日报"
-          >
-            <RefreshIcon className={refreshing ? 'is-spinning' : undefined} size={18} />
-          </button>
-        )}
-
-        <button type="button" className="pill" onClick={onOpenArchive}>
-          <ArchiveIcon size={16} />
-          往期
-        </button>
-      </div>
+        </div>
+      ) : null}
     </header>
   )
 }

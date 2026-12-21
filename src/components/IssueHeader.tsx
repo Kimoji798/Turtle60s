@@ -1,4 +1,3 @@
-import { TurtleMark } from './Icons'
 import type { Issue } from '../types'
 import { dateLabel } from '../lib/dates'
 
@@ -24,7 +23,6 @@ export function IssueHero({ issue, today, isArchive }: IssueHeroProps) {
             {issue.lunar ? <span> · {issue.lunar}</span> : null}
           </p>
         </div>
-        <TurtleMark className="hero-mark" size={64} />
       </div>
 
       <div className="hero-meta">
@@ -52,14 +50,12 @@ export function IssueHero({ issue, today, isArchive }: IssueHeroProps) {
 
 interface IssueNoticeProps {
   isArchive: boolean
-  isToday: boolean
   issueDate: string
   onBackToLatest: () => void
 }
 
 export function IssueNotice({
   isArchive,
-  isToday,
   issueDate,
   onBackToLatest,
 }: IssueNoticeProps) {
@@ -70,17 +66,6 @@ export function IssueNotice({
         <button type="button" className="text-button" onClick={onBackToLatest}>
           回到最新
         </button>
-      </div>
-    )
-  }
-
-  if (!isToday) {
-    return (
-      <div className="notice notice-waiting">
-        <span>
-          今天的内容还没更新，先看最近一期。
-          <span className="notice-sub">源站通常上午 10 点前完成更新。</span>
-        </span>
       </div>
     )
   }

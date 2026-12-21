@@ -82,13 +82,10 @@ function WeatherPanel({ cities }: { cities?: WeatherCity[] }) {
       .find((day) => day.date === date)?.weekday ?? ''
 
   return (
-    <section className="panel life-panel" aria-labelledby="weather-title">
+    <section className="panel life-panel" aria-label="天气">
       <header className="panel-head panel-head-tight">
         <div>
           <p className="eyebrow">WEATHER / SANQIN</p>
-          <h2 id="weather-title" className="panel-title panel-title-dark">
-            三地天气
-          </h2>
         </div>
         {weather.length > 0 ? (
           <div className="weather-actions">
@@ -102,7 +99,6 @@ function WeatherPanel({ cities }: { cities?: WeatherCity[] }) {
                 {showForecast ? '看当前' : `未来 ${forecastDates.length} 天`}
               </button>
             ) : null}
-            <span className="panel-count">{weather.length} 城</span>
           </div>
         ) : null}
       </header>
@@ -210,10 +206,7 @@ function WeatherPanel({ cities }: { cities?: WeatherCity[] }) {
 }
 
 function HistoryPanel({ history }: { history?: HistoryData }) {
-  const [expanded, setExpanded] = useState(false)
   const items = history?.items ?? []
-  const visibleItems = expanded ? items : items.slice(0, 6)
-  const hiddenCount = items.length - visibleItems.length
 
   return (
     <section className="panel life-panel" aria-labelledby="history-title">
@@ -232,7 +225,7 @@ function HistoryPanel({ history }: { history?: HistoryData }) {
       {items.length > 0 ? (
         <>
           <div className="history-list">
-            {visibleItems.map((item) => (
+            {items.map((item) => (
               <article className="history-row" key={`${item.year}-${item.title}`}>
                 <span className="history-year">{item.year}</span>
                 <div className="history-main">
@@ -256,15 +249,6 @@ function HistoryPanel({ history }: { history?: HistoryData }) {
               </article>
             ))}
           </div>
-          {items.length > 6 ? (
-            <button
-              type="button"
-              className="text-button history-toggle"
-              onClick={() => setExpanded((value) => !value)}
-            >
-              {expanded ? '收起' : `展开其余 ${hiddenCount} 条`}
-            </button>
-          ) : null}
           <div className="panel-foot">
             <span>百度百科</span>
             {history?.date ? <span>{history.date.replace('-', '月')}日</span> : null}
@@ -579,13 +563,6 @@ function MarketChannel({
   exchange?: ExchangeData
 }) {
   const [active, setActive] = useState<MarketTab>('gold')
-  const counts: Record<MarketTab, number> = {
-    gold: goldMetalsFor(gold).length,
-    silver: silver?.items.length ?? 0,
-    copper: copper?.items.length ?? 0,
-    oil: oil?.items.length ?? 0,
-    exchange: exchange?.items.length ?? 0,
-  }
 
   return (
     <>
@@ -604,7 +581,6 @@ function MarketChannel({
               onClick={() => setActive(tab.key)}
             >
               {tab.label}
-              <span className="page-tab-count">{counts[tab.key]}</span>
             </button>
           )
         })}

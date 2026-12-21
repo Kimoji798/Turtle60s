@@ -25,74 +25,23 @@ function StrokeIcon({
   )
 }
 
-export function TurtleMark({ size = 34, ...props }: IconProps) {
+export function TurtleMark({
+  size = 34,
+  className,
+}: {
+  size?: number
+  className?: string
+}) {
   return (
-    <svg
+    <img
+      className={`brand-mark${className ? ` ${className}` : ''}`}
+      src={`${import.meta.env.BASE_URL}icon.jpeg`}
       width={size}
       height={size}
-      viewBox="0 0 40 40"
-      fill="none"
+      alt=""
       aria-hidden="true"
-      {...props}
-    >
-      <rect width="40" height="40" rx="12" fill="#174A3A" />
-      <ellipse cx="18.5" cy="21" rx="11.3" ry="8.8" fill="#F7F0E2" />
-      <circle cx="31.3" cy="18.1" r="4.1" fill="#F7F0E2" />
-      <path d="M9.5 16.6L7.2 14.6L9.8 15.2L12.3 16.7Z" fill="#F7F0E2" />
-      <path d="M9.3 25.7L6.8 27.2L10.1 27.2L12 25.8Z" fill="#F7F0E2" />
-      <ellipse
-        cx="14.1"
-        cy="12.6"
-        rx="3.2"
-        ry="1.7"
-        transform="rotate(-24 14.1 12.6)"
-        fill="#F7F0E2"
-      />
-      <ellipse
-        cx="14.2"
-        cy="29.1"
-        rx="3.2"
-        ry="1.7"
-        transform="rotate(24 14.2 29.1)"
-        fill="#F7F0E2"
-      />
-      <ellipse
-        cx="24.6"
-        cy="12.7"
-        rx="2.7"
-        ry="1.5"
-        transform="rotate(22 24.6 12.7)"
-        fill="#F7F0E2"
-      />
-      <ellipse
-        cx="24.7"
-        cy="29"
-        rx="2.7"
-        ry="1.5"
-        transform="rotate(-22 24.7 29)"
-        fill="#F7F0E2"
-      />
-      <path
-        d="M18.4 16.3V13.5M22.2 18.2L25.1 17.1M22.2 23L25.1 24.1M18.4 24.5V27.3M14.6 23L11.7 24.1M14.6 18.2L11.7 17.1"
-        stroke="#174A3A"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-      />
-      <circle cx="18.4" cy="20.4" r="6.6" fill="#D86A4A" />
-      <text
-        x="18.4"
-        y="23.2"
-        textAnchor="middle"
-        fill="#F7F0E2"
-        fontFamily="Avenir Next, Arial Rounded MT Bold, Helvetica Neue, sans-serif"
-        fontSize="9.2"
-        fontWeight="800"
-        letterSpacing="-0.7"
-      >
-        60
-      </text>
-      <circle cx="32.3" cy="16.9" r="0.7" fill="#174A3A" />
-    </svg>
+      draggable={false}
+    />
   )
 }
 

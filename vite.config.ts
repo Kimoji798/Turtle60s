@@ -13,7 +13,7 @@ export default defineConfig(({ mode }) => {
       VitePWA({
         registerType: 'autoUpdate',
         injectRegister: 'auto',
-        includeAssets: ['favicon.svg', 'robots.txt', 'icons/apple-touch-icon.png'],
+        includeAssets: ['favicon.png', 'icon.jpeg', 'robots.txt', 'icons/apple-touch-icon.png'],
         manifest: {
           name: 'Turtle60s · 每日早报',
           short_name: 'Turtle60s',
@@ -23,7 +23,7 @@ export default defineConfig(({ mode }) => {
           scope: base,
           display: 'standalone',
           orientation: 'portrait',
-          theme_color: '#174A3A',
+          theme_color: '#FF8C00',
           background_color: '#F4EFE4',
           icons: [
             {
@@ -45,7 +45,7 @@ export default defineConfig(({ mode }) => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,svg,jpg,jpeg,webmanifest}'],
           navigateFallback: `${base}index.html`,
           runtimeCaching: [
             {
