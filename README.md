@@ -89,7 +89,7 @@ GitHub Actions 的定时任务本身也有启动延迟（常见几分钟，偶�
 ## 技术结构
 
 ```text
-60s API / RSS / NewsNow / 微博 / 段子
+60s API / 百度历史 / 腾讯天气 / Bing / RSS / NewsNow / 微博 / 段子
                   ↓
     scripts/fetch_issue.py（Python 标准库）
                   ↓
