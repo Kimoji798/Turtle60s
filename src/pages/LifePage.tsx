@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { PageHeader } from '../components/PageHeader'
+import type { LifeSection } from '../lib/routing'
 import { ArrowUpRightIcon } from '../components/Icons'
 import type {
   BingWallpaper,
@@ -268,15 +269,19 @@ function goldLabel(name: string): string {
     .replace('黄金_', '黄金 ')
 }
 
-function GoldContent({ gold }: { gold?: GoldData }) {
-  const metals = gold?.metals ?? []
+function goldMetalsFor(gold?: GoldData) {
   const seen = new Set<string>()
-  const goldMetals = metals.filter((metal) => {
+  return (gold?.metals ?? []).filter((metal) => {
     if (!metal.name.includes('金') || metal.name === '黄金价格') return false
     if (seen.has(metal.name)) return false
     seen.add(metal.name)
     return true
   })
+}
+
+function GoldContent({ gold }: { gold?: GoldData }) {
+  const metals = gold?.metals ?? []
+  const goldMetals = goldMetalsFor(gold)
   const primary =
     goldMetals.find((metal) => metal.name === '今日金价') ?? goldMetals[0]
   const others = goldMetals
@@ -491,7 +496,7 @@ const MARKET_TABS: Array<{ key: MarketTab; label: string }> = [
   { key: 'exchange', label: '汇率' },
 ]
 
-function MarketPanel({
+function MarketChannel({
   gold,
   silver,
   copper,
@@ -505,23 +510,17 @@ function MarketPanel({
   exchange?: ExchangeData
 }) {
   const [active, setActive] = useState<MarketTab>('gold')
+  const counts: Record<MarketTab, number> = {
+    gold: goldMetalsFor(gold).length,
+    silver: silver?.items.length ?? 0,
+    copper: copper?.items.length ?? 0,
+    oil: oil?.items.length ?? 0,
+    exchange: exchange?.items.length ?? 0,
+  }
 
   return (
-    <section
-      className="panel life-panel market-panel"
-      aria-labelledby="market-title"
-    >
-      <header className="panel-head panel-head-tight">
-        <div>
-          <p className="eyebrow">MARKET / DAILY</p>
-          <h2 id="market-title" className="panel-title panel-title-dark">
-            行情
-          </h2>
-        </div>
-        <span className="panel-count">{MARKET_TABS.length} 类</span>
-      </header>
-
-      <div className="market-tabs" role="tablist" aria-label="行情类别">
+    <>
+      <div className="page-tabs life-market-tabs" role="tablist" aria-label="行情类别">
         {MARKET_TABS.map((tab) => {
           const isActive = tab.key === active
           return (
@@ -532,44 +531,47 @@ function MarketPanel({
               role="tab"
               aria-selected={isActive}
               aria-controls={`market-panel-${tab.key}`}
-              className={`market-tab ${isActive ? 'market-tab-active' : ''}`}
+              className={`page-tab ${isActive ? 'page-tab-active' : ''}`}
               onClick={() => setActive(tab.key)}
             >
               {tab.label}
+              <span className="page-tab-count">{counts[tab.key]}</span>
             </button>
           )
         })}
       </div>
 
-      <div
+      <section
         id={`market-panel-${active}`}
-        className="market-content"
+        className="panel life-panel market-panel"
         role="tabpanel"
         aria-labelledby={`market-tab-${active}`}
       >
-        {active === 'gold' ? <GoldContent gold={gold} /> : null}
-        {active === 'silver' ? (
-          <MetalQuotesContent
-            data={silver}
-            source="金价网"
-            emptyText="银价暂时没有拿到，晚点刷新看看。"
-          />
-        ) : null}
-        {active === 'copper' ? (
-          <MetalQuotesContent
-            data={copper}
-            source={
-              copper?.items.some((item) => item.name.includes('COMEX'))
-                ? '长江有色 / Yahoo'
-                : '长江有色'
-            }
-            emptyText="铜价暂时没有拿到，晚点刷新看看。"
-          />
-        ) : null}
-        {active === 'oil' ? <OilContent oil={oil} /> : null}
-        {active === 'exchange' ? <ExchangeContent exchange={exchange} /> : null}
-      </div>
-    </section>
+        <div className="market-content">
+          {active === 'gold' ? <GoldContent gold={gold} /> : null}
+          {active === 'silver' ? (
+            <MetalQuotesContent
+              data={silver}
+              source="金价网"
+              emptyText="银价暂时没有拿到，晚点刷新看看。"
+            />
+          ) : null}
+          {active === 'copper' ? (
+            <MetalQuotesContent
+              data={copper}
+              source={
+                copper?.items.some((item) => item.name.includes('COMEX'))
+                  ? '长江有色 / Yahoo'
+                  : '长江有色'
+              }
+              emptyText="铜价暂时没有拿到，晚点刷新看看。"
+            />
+          ) : null}
+          {active === 'oil' ? <OilContent oil={oil} /> : null}
+          {active === 'exchange' ? <ExchangeContent exchange={exchange} /> : null}
+        </div>
+      </section>
+    </>
   )
 }
 
@@ -602,25 +604,58 @@ function QuotePanel({ hitokoto }: { hitokoto?: Hitokoto }) {
   )
 }
 
-export function LifePage({ issue }: { issue: Issue }) {
+const LIFE_CHANNELS: Array<{ key: LifeSection; label: string }> = [
+  { key: 'weather', label: '天气' },
+  { key: 'history', label: '历史' },
+  { key: 'market', label: '行情' },
+  { key: 'other', label: '其他' },
+]
+
+export function LifePage({
+  issue,
+  section,
+}: {
+  issue: Issue
+  section: LifeSection
+}) {
   return (
     <>
-      <PageHeader
-        issue={issue}
-        title="生活"
-      />
+      <PageHeader issue={issue} title="生活" />
+
+      <nav className="page-tabs life-channel-tabs" aria-label="生活频道">
+        {LIFE_CHANNELS.map((item) => {
+          const isActive = item.key === section
+          return (
+            <a
+              key={item.key}
+              className={`page-tab ${isActive ? 'page-tab-active' : ''}`}
+              href={`#/life/${item.key}`}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          )
+        })}
+      </nav>
+
       <main>
-        <WeatherPanel cities={issue.weather} />
-        <HistoryPanel history={issue.history} />
-        <MarketPanel
-          gold={issue.gold}
-          silver={issue.silver}
-          copper={issue.copper}
-          oil={issue.oil}
-          exchange={issue.exchange}
-        />
-        <BingPanel bing={issue.bing} />
-        <QuotePanel hitokoto={issue.hitokoto} />
+        {section === 'weather' ? (
+          <>
+            <WeatherPanel cities={issue.weather} />
+            <QuotePanel hitokoto={issue.hitokoto} />
+          </>
+        ) : null}
+        {section === 'history' ? <HistoryPanel history={issue.history} /> : null}
+        {section === 'market' ? (
+          <MarketChannel
+            gold={issue.gold}
+            silver={issue.silver}
+            copper={issue.copper}
+            oil={issue.oil}
+            exchange={issue.exchange}
+          />
+        ) : null}
+        {section === 'other' ? <BingPanel bing={issue.bing} /> : null}
       </main>
     </>
   )

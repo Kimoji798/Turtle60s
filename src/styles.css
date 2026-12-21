@@ -1441,12 +1441,14 @@ a.history-title:hover {
   letter-spacing: 0.02em;
 }
 
-.news-group-tabs {
+.news-group-tabs,
+.life-channel-tabs {
   gap: 7px;
   margin-bottom: 8px;
 }
 
-.news-group-tabs .page-tab {
+.news-group-tabs .page-tab,
+.life-channel-tabs .page-tab {
   flex: 1 1 0;
   min-height: 42px;
   justify-content: center;
@@ -1455,14 +1457,20 @@ a.history-title:hover {
   font-weight: 700;
 }
 
-.news-channel-tabs {
+.life-channel-tabs {
+  margin-bottom: 18px;
+}
+
+.news-channel-tabs,
+.life-market-tabs {
   gap: 18px;
   margin-bottom: 18px;
   padding: 0 4px;
   border-bottom: 1px solid var(--border);
 }
 
-.news-channel-tabs .page-tab {
+.news-channel-tabs .page-tab,
+.life-market-tabs .page-tab {
   min-height: 34px;
   padding: 8px 1px 9px;
   border: 0;
@@ -1475,18 +1483,21 @@ a.history-title:hover {
   box-shadow: none;
 }
 
-.news-channel-tabs .page-tab-active {
+.news-channel-tabs .page-tab-active,
+.life-market-tabs .page-tab-active {
   border-color: var(--deep);
   background: transparent;
   color: var(--deep);
   box-shadow: none;
 }
 
-.news-channel-tabs .page-tab-count {
+.news-channel-tabs .page-tab-count,
+.life-market-tabs .page-tab-count {
   background: rgba(31, 42, 37, 0.06);
 }
 
-.news-channel-tabs .page-tab-active .page-tab-count {
+.news-channel-tabs .page-tab-active .page-tab-count,
+.life-market-tabs .page-tab-active .page-tab-count {
   background: rgba(23, 74, 58, 0.12);
   color: var(--deep);
 }
@@ -1776,41 +1787,6 @@ a.history-title:hover {
 .gold-cell .life-delta {
   font-size: 9.5px;
   line-height: 1.4;
-}
-
-.market-tabs {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  margin: 0 -4px 18px;
-  padding: 3px 4px 6px;
-  scrollbar-width: none;
-}
-
-.market-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.market-tab {
-  flex: 0 0 auto;
-  min-height: 34px;
-  padding: 7px 13px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.4);
-  color: var(--muted);
-  cursor: pointer;
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.market-tab-active {
-  border-color: var(--deep);
-  background: var(--deep);
-  color: var(--cream);
-  box-shadow: 0 7px 16px rgba(23, 74, 58, 0.14);
 }
 
 .market-content {

@@ -220,7 +220,7 @@ export default function App() {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [route.page, route.newsSection])
+  }, [route.page, route.newsSection, route.lifeSection])
 
   useEffect(() => {
     if (!displayedIssue) return
@@ -411,7 +411,12 @@ export default function App() {
 
             {route.page === 'light' ? <LightPage issue={displayedIssue} /> : null}
 
-            {route.page === 'life' ? <LifePage issue={displayedIssue} /> : null}
+            {route.page === 'life' ? (
+              <LifePage
+                issue={displayedIssue}
+                section={route.lifeSection ?? 'weather'}
+              />
+            ) : null}
 
             {route.page === 'more' ? (
               <MorePage

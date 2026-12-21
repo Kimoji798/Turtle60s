@@ -4,10 +4,21 @@ import { isNewsChannelKey } from './news'
 
 export type AppPage = 'today' | 'news' | 'light' | 'life' | 'more'
 export type NewsSection = NewsChannelKey
+export type LifeSection = 'weather' | 'history' | 'market' | 'other'
 
 export interface AppRoute {
   page: AppPage
   newsSection: NewsSection | null
+  lifeSection: LifeSection | null
+}
+
+function isLifeSection(value: string | undefined): value is LifeSection {
+  return (
+    value === 'weather' ||
+    value === 'history' ||
+    value === 'market' ||
+    value === 'other'
+  )
 }
 
 function parseHash(hash: string): AppRoute {
@@ -19,14 +30,22 @@ function parseHash(hash: string): AppRoute {
     return {
       page: 'news',
       newsSection: isNewsChannelKey(section) ? section : 'domestic',
+      lifeSection: null,
     }
   }
 
-  if (segments[0] === 'light') return { page: 'light', newsSection: null }
-  if (segments[0] === 'life') return { page: 'life', newsSection: null }
-  if (segments[0] === 'more') return { page: 'more', newsSection: null }
+  if (segments[0] === 'light') return { page: 'light', newsSection: null, lifeSection: null }
+  if (segments[0] === 'life') {
+    const section = segments[1]
+    return {
+      page: 'life',
+      newsSection: null,
+      lifeSection: isLifeSection(section) ? section : 'weather',
+    }
+  }
+  if (segments[0] === 'more') return { page: 'more', newsSection: null, lifeSection: null }
 
-  return { page: 'today', newsSection: null }
+  return { page: 'today', newsSection: null, lifeSection: null }
 }
 
 export function readRoute(): AppRoute {
