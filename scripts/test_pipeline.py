@@ -158,6 +158,29 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(result["link"], "https://m.singduck.cn/user-piece/cont_abc")
         self.assertEqual(result["extra"], "第一行\n第二行")
 
+    def test_weather_forecast_parser(self) -> None:
+        payload = {
+            "daily": {
+                "time": [
+                    "2026-12-21",
+                    "2026-12-22",
+                    "2026-12-23",
+                    "2026-12-24",
+                    "2026-12-25",
+                    "2026-12-26",
+                ],
+                "weather_code": [3, 3, 2, 1, 0, 71],
+                "temperature_2m_max": [1, 4.6, 6.3, 6.6, 3.2, 3.9],
+                "temperature_2m_min": [-2, -5.4, -2.5, -0.1, -2.9, -4.3],
+            }
+        }
+        forecast = fetch_issue.normalize_weather_forecast(payload, dt.date(2026, 12, 21))
+        self.assertEqual(len(forecast), 5)
+        self.assertEqual(forecast[0]["date"], "2026-12-22")
+        self.assertEqual(forecast[0]["weekday"], "周二")
+        self.assertEqual(forecast[0]["condition"], "阴")
+        self.assertEqual(forecast[0]["high"], 4)
+
     def test_weather_parser_picks_todays_forecast(self) -> None:
         city = {"name": "绥德", "province": "陕西省", "city": "榆林市", "county": "绥德县"}
         payload = {

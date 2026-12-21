@@ -64,12 +64,22 @@ function Delta({
 }
 
 function WeatherPanel({ cities }: { cities?: WeatherCity[] }) {
+  const [showForecast, setShowForecast] = useState(false)
   const weather = cities ?? []
   const updated = weather
     .map((city) => city.updated)
     .filter((value): value is string => Boolean(value))
     .sort()
     .at(-1)
+  const forecastDates = Array.from(
+    new Set(
+      weather.flatMap((city) => (city.forecast ?? []).map((day) => day.date)),
+    ),
+  ).sort()
+  const weekdayFor = (date: string) =>
+    weather
+      .flatMap((city) => city.forecast ?? [])
+      .find((day) => day.date === date)?.weekday ?? ''
 
   return (
     <section className="panel life-panel" aria-labelledby="weather-title">
@@ -81,56 +91,115 @@ function WeatherPanel({ cities }: { cities?: WeatherCity[] }) {
           </h2>
         </div>
         {weather.length > 0 ? (
-          <span className="panel-count">{weather.length} 城</span>
+          <div className="weather-actions">
+            {forecastDates.length > 0 ? (
+              <button
+                type="button"
+                className="pill weather-toggle"
+                aria-pressed={showForecast}
+                onClick={() => setShowForecast((value) => !value)}
+              >
+                {showForecast ? '看当前' : `未来 ${forecastDates.length} 天`}
+              </button>
+            ) : null}
+            <span className="panel-count">{weather.length} 城</span>
+          </div>
         ) : null}
       </header>
 
       {weather.length > 0 ? (
         <>
-          <div className="weather-list">
-            {weather.map((city) => (
-              <article className="weather-row" key={city.name}>
-                <div className="weather-row-top">
-                  <div className="weather-city-wrap">
-                    <div>
-                      <h3 className="weather-city">{city.name}</h3>
-                      <p className="weather-condition">{city.condition}</p>
+          {showForecast && forecastDates.length > 0 ? (
+            <div className="weather-forecast">
+              <div className="weather-forecast-head" aria-hidden="true">
+                <span>日期</span>
+                {weather.map((city) => (
+                  <span key={city.name}>{city.name}</span>
+                ))}
+              </div>
+              {forecastDates.map((date) => (
+                <div className="weather-forecast-row" key={date}>
+                  <span className="weather-forecast-date">
+                    <strong>{date.slice(5).replace('-', '/')}</strong>
+                    <small>{weekdayFor(date)}</small>
+                  </span>
+                  {weather.map((city) => {
+                    const day = city.forecast?.find((item) => item.date === date)
+                    return (
+                      <span className="weather-forecast-cell" key={city.name}>
+                        {day ? (
+                          <>
+                            <span className="weather-forecast-condition">
+                              {day.condition}
+                            </span>
+                            <span className="weather-forecast-range">
+                              {day.low}° / {day.high}°
+                            </span>
+                          </>
+                        ) : (
+                          <span className="weather-forecast-condition">—</span>
+                        )}
+                      </span>
+                    )
+                  })}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="weather-list">
+              {weather.map((city) => (
+                <article className="weather-row" key={city.name}>
+                  <div className="weather-row-top">
+                    <div className="weather-city-wrap">
+                      <div>
+                        <h3 className="weather-city">{city.name}</h3>
+                        <p className="weather-condition">{city.condition}</p>
+                      </div>
+                    </div>
+                    <div className="weather-temp-wrap">
+                      <strong className="weather-temp">{city.temperature}°</strong>
+                      {typeof city.low === 'number' &&
+                      typeof city.high === 'number' ? (
+                        <span className="weather-range">
+                          {city.low}° / {city.high}°
+                        </span>
+                      ) : null}
                     </div>
                   </div>
-                  <div className="weather-temp-wrap">
-                    <strong className="weather-temp">{city.temperature}°</strong>
-                    {typeof city.low === 'number' &&
-                    typeof city.high === 'number' ? (
-                      <span className="weather-range">
-                        {city.low}° / {city.high}°
+
+                  <div className="weather-meta">
+                    {typeof city.humidity === 'number' ? (
+                      <span>湿度 {city.humidity}%</span>
+                    ) : null}
+                    {city.windDirection || city.windPower ? (
+                      <span>
+                        {city.windDirection}
+                        {city.windPower ? ` ${city.windPower}级` : ''}
+                      </span>
+                    ) : null}
+                    {typeof city.aqi === 'number' ? (
+                      <span>
+                        AQI {city.aqi}
+                        {city.airQuality ? ` · ${city.airQuality}` : ''}
                       </span>
                     ) : null}
                   </div>
-                </div>
-
-                <div className="weather-meta">
-                  {typeof city.humidity === 'number' ? (
-                    <span>湿度 {city.humidity}%</span>
-                  ) : null}
-                  {city.windDirection || city.windPower ? (
-                    <span>
-                      {city.windDirection}
-                      {city.windPower ? ` ${city.windPower}级` : ''}
-                    </span>
-                  ) : null}
-                  {typeof city.aqi === 'number' ? (
-                    <span>
-                      AQI {city.aqi}
-                      {city.airQuality ? ` · ${city.airQuality}` : ''}
-                    </span>
-                  ) : null}
-                </div>
-              </article>
-            ))}
-          </div>
+                </article>
+              ))}
+            </div>
+          )}
           <div className="panel-foot">
-            <span>腾讯天气</span>
-            {updated ? <span>更新 {updated}</span> : null}
+            {showForecast && forecastDates.length > 0 ? (
+              <>
+                <span>Open-Meteo · 未来预报</span>
+                <span>{forecastDates[0]?.slice(5).replace('-', '/')} 起</span>
+              </>
+            ) : (
+              <>
+                <span>腾讯天气</span>
+                {updated ? <span>更新 {updated}</span> : null}
+              </>
+            )}
           </div>
         </>
       ) : (

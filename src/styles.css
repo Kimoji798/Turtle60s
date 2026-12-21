@@ -1021,8 +1021,31 @@ button {
   width: 100%;
 }
 
+.more-archive-list {
+  display: grid;
+  margin: 2px 0 14px;
+}
+
+.more-archive-row {
+  padding: 12px 2px;
+  border-radius: 0;
+}
+
+.more-archive-row:last-child {
+  border-bottom: 0;
+}
+
+.more-archive-row .archive-date {
+  font-size: 19px;
+}
+
+.more-archive-row .archive-weekday {
+  font-size: 11px;
+}
+
 .more-button {
   width: 100%;
+  margin-top: 4px;
 }
 
 .joke-refresh {
@@ -1195,6 +1218,96 @@ button {
 .light-audio {
   width: 100%;
   margin-top: 14px;
+}
+
+.weather-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.weather-toggle {
+  min-height: 30px;
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+.weather-forecast {
+  display: grid;
+  margin-top: 2px;
+}
+
+.weather-forecast-head,
+.weather-forecast-row {
+  display: grid;
+  grid-template-columns: 56px repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 6px;
+}
+
+.weather-forecast-head {
+  padding: 0 0 8px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--muted-light);
+  font-size: 10px;
+  text-align: center;
+}
+
+.weather-forecast-head span:first-child {
+  text-align: left;
+}
+
+.weather-forecast-row {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.weather-forecast-row:last-child {
+  border-bottom: 0;
+}
+
+.weather-forecast-date {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--muted);
+  font-size: 9.5px;
+  line-height: 1.3;
+}
+
+.weather-forecast-date strong {
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.weather-forecast-cell {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.weather-forecast-condition {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--ink);
+  font-size: 10.5px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weather-forecast-range {
+  color: var(--muted);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .weather-list {

@@ -53,8 +53,8 @@ export function IssueFooter({
             资讯分组和热榜来自 60s API 及其公开镜像（Hacker News 走官方接口）；
             段子来自 60s 段子接口，失败时使用本地精选；金价、银价来自 60s 和金价网；
             铜价来自长江有色和 Yahoo；陕西油价来自 60s 和油价调整历史；
-            汇率前值来自 Frankfurter；
-            历史、三地天气、必应壁纸和每日一言来自公开内容源。
+            汇率前值来自 Frankfurter；三地天气来自腾讯，未来预报来自 Open-Meteo；
+            历史、必应壁纸和每日一言来自公开内容源。
           </p>
 
           <ul className="source-list">

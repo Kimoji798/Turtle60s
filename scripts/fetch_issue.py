@@ -81,10 +81,43 @@ HITOKOTO_RAW_URL = (
 SIXTY_MODULE_BASE = "https://raw.githubusercontent.com/vikiboss/60s/main/src/modules"
 V50_POOL_URL = "https://raw.githubusercontent.com/vikiboss/v50/main/static/v50.json"
 TENCENT_WEATHER_API = "https://i.news.qq.com/weather/common"
+OPEN_METEO_WEATHER_API = "https://api.open-meteo.com/v1/forecast"
+WEATHER_FORECAST_DAYS = 5
+WEATHER_WEEKDAYS = ("周一", "周二", "周三", "周四", "周五", "周六", "周日")
+WEATHER_CODE_LABELS = {
+    0: "晴",
+    1: "晴间多云",
+    2: "多云",
+    3: "阴",
+    45: "雾",
+    48: "雾凇",
+    51: "小毛毛雨",
+    53: "毛毛雨",
+    55: "大毛毛雨",
+    56: "冻毛毛雨",
+    57: "强冻毛毛雨",
+    61: "小雨",
+    63: "中雨",
+    65: "大雨",
+    66: "冻雨",
+    67: "强冻雨",
+    71: "小雪",
+    73: "中雪",
+    75: "大雪",
+    77: "雪粒",
+    80: "阵雨",
+    81: "强阵雨",
+    82: "暴雨",
+    85: "阵雪",
+    86: "强阵雪",
+    95: "雷雨",
+    96: "雷雨伴冰雹",
+    99: "强雷雨伴冰雹",
+}
 WEATHER_CITIES = (
-    {"name": "西安", "province": "陕西省", "city": "西安市", "county": ""},
-    {"name": "汉中", "province": "陕西省", "city": "汉中市", "county": ""},
-    {"name": "绥德", "province": "陕西省", "city": "榆林市", "county": "绥德县"},
+    {"name": "西安", "province": "陕西省", "city": "西安市", "county": "", "latitude": 34.3416, "longitude": 108.9398},
+    {"name": "汉中", "province": "陕西省", "city": "汉中市", "county": "", "latitude": 33.0676, "longitude": 107.0238},
+    {"name": "绥德", "province": "陕西省", "city": "榆林市", "county": "绥德县", "latitude": 37.5077, "longitude": 110.26},
 )
 LIGHT_POOL_FILE = DATA_DIR / "light.json"
 CHEMISTRY_POOL_FILE = Path(__file__).resolve().parent / "chemistry_pool.json"
@@ -776,6 +809,67 @@ def normalize_weather_payload(
     }
 
 
+def normalize_weather_forecast(payload: object, target: dt.date) -> list[dict]:
+    if not isinstance(payload, dict):
+        return []
+    daily = payload.get("daily")
+    if not isinstance(daily, dict):
+        return []
+    times = daily.get("time")
+    codes = daily.get("weather_code")
+    highs = daily.get("temperature_2m_max")
+    lows = daily.get("temperature_2m_min")
+    if not all(isinstance(items, list) for items in (times, codes, highs, lows)):
+        return []
+
+    days: list[dict] = []
+    for index, date_text in enumerate(times):
+        try:
+            day = dt.date.fromisoformat(str(date_text))
+        except ValueError:
+            continue
+        if day <= target:
+            continue
+        if index >= len(codes) or index >= len(highs) or index >= len(lows):
+            continue
+        high = try_int(highs[index])
+        low = try_int(lows[index])
+        if high is None or low is None:
+            continue
+        code = try_int(codes[index])
+        days.append(
+            {
+                "date": day.isoformat(),
+                "weekday": WEATHER_WEEKDAYS[day.weekday()],
+                "condition": WEATHER_CODE_LABELS.get(code, "多云"),
+                "high": high,
+                "low": low,
+            }
+        )
+        if len(days) >= WEATHER_FORECAST_DAYS:
+            break
+    return days
+
+
+def fetch_weather_forecast(city: dict, target: dt.date) -> list[dict]:
+    params = {
+        "latitude": city["latitude"],
+        "longitude": city["longitude"],
+        "daily": "weather_code,temperature_2m_max,temperature_2m_min",
+        "timezone": "Asia/Shanghai",
+        "forecast_days": WEATHER_FORECAST_DAYS + 1,
+    }
+    raw = http_get(
+        f"{OPEN_METEO_WEATHER_API}?{urllib.parse.urlencode(params)}",
+        accept="application/json",
+        timeout=20,
+        retries=1,
+        headers={"User-Agent": BROWSER_USER_AGENT},
+    )
+    payload = json.loads(raw.decode("utf-8-sig"))
+    return normalize_weather_forecast(payload, target)
+
+
 def fetch_weather(target: dt.date) -> tuple[list[dict], str]:
     cities: list[dict] = []
     for city in WEATHER_CITIES:
@@ -803,6 +897,18 @@ def fetch_weather(target: dt.date) -> tuple[list[dict], str]:
             data = normalize_weather_payload(payload, city, target)
             if data is None:
                 raise ValueError("天气数据返回格式不正确")
+            try:
+                forecast = fetch_weather_forecast(city, target)
+                if forecast:
+                    data["forecast"] = forecast
+            except (
+                urllib.error.HTTPError,
+                urllib.error.URLError,
+                TimeoutError,
+                OSError,
+                ValueError,
+            ) as forecast_error:
+                print(f"{city['name']}未来天气预报不可用（{type(forecast_error).__name__}）。", flush=True)
             cities.append(data)
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
             print(f"{city['name']}天气接口不可用（{type(error).__name__}）。", flush=True)

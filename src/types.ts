@@ -161,6 +161,14 @@ export interface ExchangeData {
   items: ExchangeItem[]
 }
 
+export interface WeatherForecastDay {
+  date: string
+  weekday: string
+  condition: string
+  high: number
+  low: number
+}
+
 export interface WeatherCity {
   name: string
   location: string
@@ -175,6 +183,7 @@ export interface WeatherCity {
   airQuality?: string
   updated?: string | null
   updatedAt?: string | null
+  forecast?: WeatherForecastDay[]
 }
 
 export interface Issue {

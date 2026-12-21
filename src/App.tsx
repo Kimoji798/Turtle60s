@@ -258,6 +258,12 @@ export default function App() {
     }
   }, [archiveIndex, showToast])
 
+  useEffect(() => {
+    if (route.page === 'more') {
+      void ensureArchiveIndex()
+    }
+  }, [ensureArchiveIndex, route.page])
+
   const openArchive = useCallback(() => {
     setSheet('archive')
     void ensureArchiveIndex()
@@ -280,6 +286,7 @@ export default function App() {
       if (latestRef.current?.date === date) {
         setViewDate(null)
         setSheet(null)
+        window.location.hash = '#/today'
         return
       }
 
@@ -295,6 +302,7 @@ export default function App() {
         viewDateRef.current = date
         setViewDate(date)
         setSheet(null)
+        window.location.hash = '#/today'
       } catch {
         if (archiveRequestRef.current === requestId) {
           showToast(`${dateLabel(date)} 这一期暂时打不开`)
@@ -422,6 +430,12 @@ export default function App() {
               <MorePage
                 issue={displayedIssue}
                 standalone={standalone}
+                entries={archiveEntries}
+                loadingArchive={archiveLoading}
+                pendingDate={archivePendingDate}
+                latestDate={latest?.date ?? null}
+                today={today}
+                onSelectArchive={(date) => void selectArchive(date)}
                 onCopy={() => void handleCopy()}
                 onInstall={() => void handleInstall()}
                 onOpenArchive={openArchive}
