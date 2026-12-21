@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "generatedAt": "2026-12-21T21:44:27+08:00",
+  "generatedAt": "2026-12-21T21:50:06+08:00",
   "pools": {
     "duanzi": [
       {
@@ -25,6 +25,22 @@
       },
       {
         "text": "你的臭脚被毒蛇咬了，抢救了6个小时，毒蛇终于救了过来。",
+        "source": "60s 段子"
+      },
+      {
+        "text": "如果婚姻是爱情的坟墓，一年一次的结婚周年庆祝，便是在“扫墓” 了。",
+        "source": "60s 段子"
+      },
+      {
+        "text": "小学的英语水平支撑到现在，越来越力不从心了。",
+        "source": "60s 段子"
+      },
+      {
+        "text": "不要以为老天在折磨你，而事实上，老天根本就不在意你。",
+        "source": "60s 段子"
+      },
+      {
+        "text": "朋友说借二十块钱回头给你，借完钱之后我才知道，有些人一转身就是一辈子。",
         "source": "60s 段子"
       }
     ],
@@ -64,6 +80,30 @@
         "title": "冷笑话",
         "body": "藕的生长周期是200天，而鸡只需要50多天就能从小鸡变成鸡腿、鸡排、鸡胸肉，短时间内鸡变藕不变。",
         "meta": "Dad Joke · 第 156 条"
+      },
+      {
+        "category": "dad-joke",
+        "title": "冷笑话",
+        "body": "知了掉进泉水淹死，也算泉下有知了。",
+        "meta": "Dad Joke · 第 157 条"
+      },
+      {
+        "category": "dad-joke",
+        "title": "冷笑话",
+        "body": "当你越久不洗澡，你就会越南文（越难闻）。",
+        "meta": "Dad Joke · 第 158 条"
+      },
+      {
+        "category": "dad-joke",
+        "title": "冷笑话",
+        "body": "比天上的星星小一点的是什么？是鸿星。因为星八克，鸿星二克。",
+        "meta": "Dad Joke · 第 159 条"
+      },
+      {
+        "category": "dad-joke",
+        "title": "冷笑话",
+        "body": "煎蛋爱上了荷包蛋，它拿着吉他，走到荷包蛋家楼下唱：“这是一首煎蛋（简单）的小情歌”。",
+        "meta": "Dad Joke · 第 160 条"
       }
     ],
     "answer": [
@@ -108,6 +148,34 @@
         "body": "绝对不",
         "meta": "答案之书 · 第 84 条",
         "extra": "Absolutely not"
+      },
+      {
+        "category": "answer",
+        "title": "答案之书",
+        "body": "等待",
+        "meta": "答案之书 · 第 85 条",
+        "extra": "Wait"
+      },
+      {
+        "category": "answer",
+        "title": "答案之书",
+        "body": "别犯傻了",
+        "meta": "答案之书 · 第 86 条",
+        "extra": "Don't be foolish"
+      },
+      {
+        "category": "answer",
+        "title": "答案之书",
+        "body": "可能吧",
+        "meta": "答案之书 · 第 87 条",
+        "extra": "Maybe"
+      },
+      {
+        "category": "answer",
+        "title": "答案之书",
+        "body": "表示怀疑",
+        "meta": "答案之书 · 第 88 条",
+        "extra": "Express doubt"
       }
     ],
     "luck": [
@@ -140,6 +208,26 @@
         "category": "luck",
         "title": "末小吉",
         "body": "放松的日子 悠哉地度过吧"
+      },
+      {
+        "category": "luck",
+        "title": "凶",
+        "body": "看起来不会有天上掉馅饼的事发生"
+      },
+      {
+        "category": "luck",
+        "title": "小凶",
+        "body": "精打细算的购物似乎能减少消费"
+      },
+      {
+        "category": "luck",
+        "title": "半凶",
+        "body": "是时候好好考虑当前的计划了！"
+      },
+      {
+        "category": "luck",
+        "title": "末凶",
+        "body": "今天带最低限度的钱出门吧"
       }
     ],
     "kfc": [
@@ -178,6 +266,30 @@
         "title": "疯狂星期四",
         "body": "网易和暴雪谈崩，代理商位置空缺，现在是千载难逢的好机会，和我融资一个亿拿下代理，一起发财！现在 V 我 50，我们肯德基详谈融资事宜",
         "meta": "v50 文案 · 第 67 条"
+      },
+      {
+        "category": "kfc",
+        "title": "疯狂星期四",
+        "body": "你觉得这个群有什么问题？ ○违法违禁 ○低俗 ○赌博诈骗 ○血腥暴力 ○人身攻击 ○青少年不良信息 ●没有人请吃肯德基 ○有其他问题",
+        "meta": "v50 文案 · 第 68 条"
+      },
+      {
+        "category": "kfc",
+        "title": "疯狂星期四",
+        "body": "我不知道什么文案，不知道什么 KFC，也许今天是疯狂星期四但你不会 v 我 50，但你要记住：今天是 ame 水人波高地四周年纪念日！",
+        "meta": "v50 文案 · 第 69 条"
+      },
+      {
+        "category": "kfc",
+        "title": "疯狂星期四",
+        "body": "守法朝朝忧闷，强梁夜夜欢歌。 损人利己骑马骡，正直公平挨饿。 修桥补路瞎眼，杀人放火儿多。 我到西天问我佛，佛说：v 我 50 香火。",
+        "meta": "v50 文案 · 第 70 条"
+      },
+      {
+        "category": "kfc",
+        "title": "疯狂星期四",
+        "body": "你们看微博热搜了吗？李易峰居然放出来了，我一个朋友在北京的派出所上班，说李易峰本来已经开始劳改了，结果今天没去，旷工了，因为峰旷星期四",
+        "meta": "v50 文案 · 第 71 条"
       }
     ],
     "fabing": [
@@ -216,27 +328,61 @@
         "title": "发病文学",
         "body": "主人，香香的软软的，唉嘿嘿嘿🥵🥵🥵",
         "meta": "互联网整活文案"
+      },
+      {
+        "category": "fabing",
+        "title": "发病文学",
+        "body": "我对主人的爱就像钟薛高，即使炽热也从未消融",
+        "meta": "互联网整活文案"
+      },
+      {
+        "category": "fabing",
+        "title": "发病文学",
+        "body": "主人我遇见你就像东北人吃面，毫无剩蒜😭😭",
+        "meta": "互联网整活文案"
+      },
+      {
+        "category": "fabing",
+        "title": "发病文学",
+        "body": "主人你能做我的显示器吗，这样我就可以设你比例了",
+        "meta": "互联网整活文案"
+      },
+      {
+        "category": "fabing",
+        "title": "发病文学",
+        "body": "主人，你玩游戏吗？我帮你首充好不好🤤🤤🤤",
+        "meta": "互联网整活文案"
       }
     ],
     "changya": [
+      {
+        "category": "changya",
+        "title": "勇气大爆发",
+        "body": "原唱：土豆王国小乐队",
+        "meta": "翻唱：茉 莉 𝑺𝑵𝒁𝒀 • · 时长 0:34",
+        "extra": "心里种下一颗种子 哒啦滴哒啦\n他能实现小小愿望 有神奇魔法\n听说每个小孩都想要得到他\n准备好啦 哦哟 一起探索吧",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230315_1502712509_04eaa9e218a6.mp3?auth_key=1798120206-0-0-88fc279f55bcfde6273acccd1e39600d",
+        "link": "https://m.singduck.cn/user-piece/cont_Koj3bFjg9iTHHFVwp",
+        "linkLabel": "在线收听"
+      },
       {
         "category": "changya",
         "title": "一格格",
         "body": "原唱：卫兰",
         "meta": "翻唱：Faa · 时长 0:30",
         "extra": "缠住吻住春风吹住我吗\n缠住吻住郁金香是你吗\n缠住吻住诗画歌颂爱吗\n拍祝福祝福恋爱定格",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230319_1676502390_c65abde47a17.mp3?auth_key=1798119867-0-0-17dff08469e53505aa67bb1ad5b21184",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230319_1676502390_c65abde47a17.mp3?auth_key=1798120206-0-0-766264162d0d9b769bfdc497183c9512",
         "link": "https://m.singduck.cn/user-piece/cont_jov3lixipX1myTZJ8",
         "linkLabel": "在线收听"
       },
       {
         "category": "changya",
-        "title": "爱如火",
-        "body": "原唱：那艺娜",
-        "meta": "翻唱：逃离德令哈💢 · 时长 0:21",
-        "extra": "心在跳是爱情如烈火\n你在笑疯狂的人是我\n爱如火会温暖了心窝\n我看见爱的火焰闪烁",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230301_1388528688_c7dc5bb7f09b.mp3?auth_key=1798119867-0-0-1df968daab18f0a3db91013f9ab7bdf1",
-        "link": "https://m.singduck.cn/user-piece/cont_bop2h0lm9HqkTZk5l",
+        "title": "我会等",
+        "body": "原唱：承桓",
+        "meta": "翻唱：𝐸𝐶-𝑆𝐿蘑古力🍄 · 时长 0:18",
+        "extra": "我会等枯树生出芽\n开出新的花\n看着阳光刺破黑暗\n第一缕朝霞",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230329_1863620896_dc0e5cdd409d.mp3?auth_key=1798120206-0-0-18eab06a2ffd8631805e44d21bb47426",
+        "link": "https://m.singduck.cn/user-piece/cont_QoM37qUJxRJg5ZR5U",
         "linkLabel": "在线收听"
       },
       {
@@ -245,18 +391,18 @@
         "body": "原唱：王蓝茵",
         "meta": "翻唱：𝑮𝑺_迷鹿_ · 时长 0:35",
         "extra": "我想我会开始想念你\n可是我刚刚才遇见了你\n我怀疑这奇遇只是个恶作剧\n我想我已慢慢喜欢你",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/220929_965696173_b822a290c553.mp3?auth_key=1798119867-0-0-e6463aaad3657765305aa480b6618b3c",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/220929_965696173_b822a290c553.mp3?auth_key=1798120206-0-0-151bd8a4d5fedd4c5078daab43997ccf",
         "link": "https://m.singduck.cn/user-piece/cont_toGZlBfZbukck2sHb",
         "linkLabel": "在线收听"
       },
       {
         "category": "changya",
-        "title": "勇气大爆发",
-        "body": "原唱：土豆王国小乐队",
-        "meta": "翻唱：茉 莉 𝑺𝑵𝒁𝒀 • · 时长 0:34",
-        "extra": "心里种下一颗种子 哒啦滴哒啦\n他能实现小小愿望 有神奇魔法\n听说每个小孩都想要得到他\n准备好啦 哦哟 一起探索吧",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230315_1502712509_04eaa9e218a6.mp3?auth_key=1798119867-0-0-3bf4db7ad19560229366c22052f46afd",
-        "link": "https://m.singduck.cn/user-piece/cont_Koj3bFjg9iTHHFVwp",
+        "title": "兰亭序",
+        "body": "原唱：周杰伦",
+        "meta": "翻唱：着了魔. · 时长 0:31",
+        "extra": "无关风月 我题序等你回\n悬笔一绝 那岸边浪千叠\n情字何解 怎落笔都不对\n而我独缺 你一生的了解",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230207_1619275377_09b6e2425682.mp3?auth_key=1798120206-0-0-e6bef17e54687e2283a5d63ebff7ff08",
+        "link": "https://m.singduck.cn/user-piece/cont_7o62vihNpccBDyDPv",
         "linkLabel": "在线收听"
       }
     ],
@@ -356,6 +502,70 @@
             "name": "互补色"
           }
         ]
+      },
+      {
+        "category": "color",
+        "title": "黛蓝",
+        "body": "#2F4F6F",
+        "meta": "rgb(47, 79, 111)",
+        "swatches": [
+          {
+            "hex": "#2F4F6F",
+            "name": "黛蓝"
+          },
+          {
+            "hex": "#6F4F2F",
+            "name": "互补色"
+          }
+        ]
+      },
+      {
+        "category": "color",
+        "title": "朱砂",
+        "body": "#B83B3B",
+        "meta": "rgb(184, 59, 59)",
+        "swatches": [
+          {
+            "hex": "#B83B3B",
+            "name": "朱砂"
+          },
+          {
+            "hex": "#3BB8B8",
+            "name": "互补色"
+          }
+        ]
+      },
+      {
+        "category": "color",
+        "title": "竹青",
+        "body": "#5F8A5A",
+        "meta": "rgb(95, 138, 90)",
+        "swatches": [
+          {
+            "hex": "#5F8A5A",
+            "name": "竹青"
+          },
+          {
+            "hex": "#855A8A",
+            "name": "互补色"
+          }
+        ]
+      },
+      {
+        "category": "color",
+        "title": "杏黄",
+        "body": "#E7A93A",
+        "meta": "rgb(231, 169, 58)",
+        "swatches": [
+          {
+            "hex": "#E7A93A",
+            "name": "杏黄"
+          },
+          {
+            "hex": "#3A78E7",
+            "name": "互补色"
+          }
+        ]
       }
     ],
     "chemical": [
@@ -418,6 +628,46 @@
         "image": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5234/PNG",
         "meta": "分子量 58.44",
         "extra": "Sodium Chloride"
+      },
+      {
+        "category": "chemical",
+        "title": "尿素",
+        "body": "分子式：CH4N2O",
+        "link": "https://pubchem.ncbi.nlm.nih.gov/compound/1176",
+        "linkLabel": "在 PubChem 查看",
+        "image": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/1176/PNG",
+        "meta": "分子量 60.056",
+        "extra": "Urea"
+      },
+      {
+        "category": "chemical",
+        "title": "苯",
+        "body": "分子式：C6H6",
+        "link": "https://pubchem.ncbi.nlm.nih.gov/compound/241",
+        "linkLabel": "在 PubChem 查看",
+        "image": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/241/PNG",
+        "meta": "分子量 78.11",
+        "extra": "Benzene"
+      },
+      {
+        "category": "chemical",
+        "title": "甲苯",
+        "body": "分子式：C7H8",
+        "link": "https://pubchem.ncbi.nlm.nih.gov/compound/1140",
+        "linkLabel": "在 PubChem 查看",
+        "image": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/1140/PNG",
+        "meta": "分子量 92.14",
+        "extra": "Toluene"
+      },
+      {
+        "category": "chemical",
+        "title": "丙酮",
+        "body": "分子式：C3H6O",
+        "link": "https://pubchem.ncbi.nlm.nih.gov/compound/180",
+        "linkLabel": "在 PubChem 查看",
+        "image": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/180/PNG",
+        "meta": "分子量 58.08",
+        "extra": "Acetone"
       }
     ]
   }

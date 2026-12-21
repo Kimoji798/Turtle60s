@@ -63,7 +63,7 @@ WEATHER_CITIES = (
 )
 LIGHT_POOL_FILE = DATA_DIR / "light.json"
 CHEMISTRY_POOL_FILE = Path(__file__).resolve().parent / "chemistry_pool.json"
-LIGHT_POOL_SIZE = 6
+LIGHT_POOL_SIZE = 10
 CHANGYA_SEEDS = (
     "7o62vihNpccBDyDPv",
     "7onVzoWsr2m12T3Jn",
@@ -860,7 +860,7 @@ def normalize_changya_piece(item: object) -> dict | None:
     return {key: value for key, value in light_item.items() if value is not None}
 
 
-def fetch_changya_pool(target: dt.date, count: int = 4) -> list[dict]:
+def fetch_changya_pool(target: dt.date, count: int = 5) -> list[dict]:
     pool: list[dict] = []
     seen: set[str] = set()
     start = target.toordinal() % len(CHANGYA_SEEDS)
