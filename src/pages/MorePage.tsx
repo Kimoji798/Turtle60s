@@ -23,7 +23,6 @@ export function MorePage({
       <PageHeader
         issue={issue}
         title="更多"
-        lead="往期、安装和数据来源都在这里。"
       />
       <main>
         <section className="panel more-panel" aria-labelledby="more-archive-title">

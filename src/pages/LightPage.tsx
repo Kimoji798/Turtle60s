@@ -55,7 +55,6 @@ export function LightPage({ issue }: { issue: Issue }) {
       <PageHeader
         issue={issue}
         title="轻松"
-        lead="每日一条段子，再加一个可以随手换的随机盒子。"
       />
       <main>
         <JokeCard

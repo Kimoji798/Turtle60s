@@ -378,7 +378,6 @@ export function LifePage({ issue }: { issue: Issue }) {
       <PageHeader
         issue={issue}
         title="生活"
-        lead="三地天气、历史上的今天、一张壁纸、金价和一句话。"
       />
       <main>
         <WeatherPanel cities={issue.weather} />

@@ -31,7 +31,6 @@ export function NewsPage({ issue, section }: NewsPageProps) {
       <PageHeader
         issue={issue}
         title="资讯"
-        lead="新闻、热榜、榜单和科技，分组看更清楚。"
       />
 
       <nav

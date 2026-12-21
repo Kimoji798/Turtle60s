@@ -51,9 +51,9 @@ export const NEWS_GROUPS: NewsGroupDef[] = [
   group('news', '新闻', 'domestic', [
     channel('domestic', '国内', 'news'),
     channel('world', '国外', 'news'),
+    channel('weibo', '微博', 'news'),
   ]),
-  group('hot', '热榜', 'weibo', [
-    channel('weibo', '微博', 'hot'),
+  group('hot', '热榜', 'zhihu', [
     channel('zhihu', '知乎', 'hot'),
     channel('douyin', '抖音', 'hot'),
     channel('bili', 'B站', 'hot'),
