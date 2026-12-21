@@ -1,7 +1,10 @@
-import type { CSSProperties } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import type { Issue, Story } from '../types'
 import { dailyThemeFor } from '../lib/dailyTheme'
+import { refreshTimeLabel } from '../lib/dates'
+import { fetchLiveWeibo } from '../lib/liveNews'
 import { formatHotValue } from '../lib/format'
+import { useLiveData } from '../lib/useLiveData'
 import { ArrowUpRightIcon, RefreshIcon } from './Icons'
 
 export function DigestCard({ issue }: { issue: Issue }) {
@@ -119,9 +122,30 @@ export function StorySection({ title, kicker, stories, emptyText }: StorySection
 
 interface WeiboSectionProps {
   items: Issue['weibo']
+  live?: boolean
+  initialRefreshedAt?: string | null
+  onLiveCount?: (count: number) => void
 }
 
-export function WeiboSection({ items }: WeiboSectionProps) {
+export function WeiboSection({
+  items,
+  live = false,
+  initialRefreshedAt,
+  onLiveCount,
+}: WeiboSectionProps) {
+  const liveState = useLiveData<Issue['weibo']>({
+    initial: items,
+    initialRefreshedAt,
+    cacheKey: live ? 'live:weibo' : '',
+    load: fetchLiveWeibo,
+    enabled: live,
+  })
+  const displayItems = live ? liveState.data : items
+
+  useEffect(() => {
+    if (live) onLiveCount?.(displayItems.length)
+  }, [displayItems.length, live, onLiveCount])
+
   return (
     <section className="panel" aria-labelledby="weibo-title">
       <header className="panel-head panel-head-tight">
@@ -130,12 +154,44 @@ export function WeiboSection({ items }: WeiboSectionProps) {
             微博热榜
           </h2>
         </div>
-        {items.length > 0 ? <span className="panel-count">Top {items.length}</span> : null}
+        <div className="channel-tools">
+          {displayItems.length > 0 ? (
+            <span className="panel-count">Top {displayItems.length}</span>
+          ) : null}
+          {live ? (
+            <button
+              type="button"
+              className="pill live-refresh"
+              onClick={liveState.refresh}
+              disabled={liveState.refreshing}
+              aria-label="刷新微博热榜"
+            >
+              <RefreshIcon
+                className={liveState.refreshing ? 'is-spinning' : undefined}
+                size={14}
+              />
+              刷新
+            </button>
+          ) : null}
+        </div>
       </header>
 
-      {items.length > 0 ? (
+      {live ? (
+        <div className="live-refresh-meta" aria-live="polite">
+          <span>
+            {liveState.refreshing
+              ? '正在刷新…'
+              : liveState.error
+                ? '刷新失败'
+                : '实时更新'}
+          </span>
+          <span>最近刷新 {refreshTimeLabel(liveState.refreshedAt)}</span>
+        </div>
+      ) : null}
+
+      {displayItems.length > 0 ? (
         <div className="hot-list">
-          {items.map((item, index) => (
+          {displayItems.map((item, index) => (
             <a
               key={`${item.title}-${index}`}
               className={`hot-row ${index < 3 ? 'hot-row-top' : ''}`}
@@ -149,9 +205,12 @@ export function WeiboSection({ items }: WeiboSectionProps) {
             </a>
           ))}
         </div>
+      ) : liveState.refreshing ? (
+        <p className="empty-state">正在刷新微博热榜…</p>
       ) : (
         <p className="empty-state">微博热榜暂时没有拿到，晚点刷新看看。</p>
       )}
+
     </section>
   )
 }

@@ -1,26 +1,56 @@
 import { useEffect, useId, useState } from 'react'
-import type { ChannelData } from '../types'
-import { ArrowUpRightIcon } from './Icons'
+import type { ChannelData, ChannelItem } from '../types'
+import { refreshTimeLabel } from '../lib/dates'
+import { fetchLiveChannel } from '../lib/liveNews'
+import type { LiveChannelKey } from '../lib/liveNews'
+import { useLiveData } from '../lib/useLiveData'
+import { ArrowUpRightIcon, RefreshIcon } from './Icons'
 
 interface ChannelPanelProps {
   channel?: ChannelData
   fallbackLabel: string
   emptyText?: string
+  live?: boolean
+  liveChannelKey?: LiveChannelKey
+  initialRefreshedAt?: string | null
+  onLiveCount?: (count: number) => void
 }
 
 export function ChannelPanel({
   channel,
   fallbackLabel,
   emptyText,
+  live = false,
+  liveChannelKey,
+  initialRefreshedAt,
+  onLiveCount,
 }: ChannelPanelProps) {
   const headingId = useId()
   const [viewKey, setViewKey] = useState<string | null>(null)
   const views = channel?.views ?? []
   const activeView = views.find((view) => view.key === viewKey) ?? views[0]
+  const liveState = useLiveData<ChannelItem[]>({
+    initial: activeView?.items ?? [],
+    initialRefreshedAt,
+    cacheKey:
+      live && liveChannelKey && activeView
+        ? `live:${liveChannelKey}:${activeView.key}`
+        : '',
+    load: () =>
+      liveChannelKey && activeView
+        ? fetchLiveChannel(liveChannelKey, activeView.key)
+        : Promise.resolve([]),
+    enabled: Boolean(live && liveChannelKey && activeView),
+  })
+  const displayItems = live && activeView ? liveState.data : activeView?.items ?? []
 
   useEffect(() => {
     setViewKey(null)
   }, [channel])
+
+  useEffect(() => {
+    if (live) onLiveCount?.(displayItems.length)
+  }, [displayItems.length, live, onLiveCount])
 
   return (
     <section className="panel channel-panel" aria-labelledby={headingId}>
@@ -47,16 +77,44 @@ export function ChannelPanel({
               </select>
             ) : (
               <span className="panel-count">
-                {activeView.label} · {activeView.items.length} 条
+                {activeView.label} · {displayItems.length} 条
               </span>
             )}
+            {live ? (
+              <button
+                type="button"
+                className="pill live-refresh"
+                onClick={liveState.refresh}
+                disabled={liveState.refreshing}
+                aria-label={`刷新${channel.label}`}
+              >
+                <RefreshIcon
+                  className={liveState.refreshing ? 'is-spinning' : undefined}
+                  size={14}
+                />
+                刷新
+              </button>
+            ) : null}
           </div>
         ) : null}
       </header>
 
-      {channel && activeView && activeView.items.length > 0 ? (
+      {live && channel && activeView ? (
+        <div className="live-refresh-meta" aria-live="polite">
+          <span>
+            {liveState.refreshing
+              ? '正在刷新…'
+              : liveState.error
+                ? '刷新失败'
+                : '实时更新'}
+          </span>
+          <span>最近刷新 {refreshTimeLabel(liveState.refreshedAt)}</span>
+        </div>
+      ) : null}
+
+      {channel && activeView && displayItems.length > 0 ? (
         <div className="channel-list">
-          {activeView.items.map((item, index) => {
+          {displayItems.map((item, index) => {
             const content = (
               <>
                 <span className="channel-rank">{index + 1}</span>
@@ -93,11 +151,14 @@ export function ChannelPanel({
             )
           })}
         </div>
+      ) : liveState.refreshing ? (
+        <p className="empty-state">正在刷新…</p>
       ) : (
         <p className="empty-state">
           {emptyText ?? `${fallbackLabel}暂时没有拿到，晚点刷新看看。`}
         </p>
       )}
+
     </section>
   )
 }

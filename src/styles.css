@@ -2636,3 +2636,25 @@ a.history-title:hover {
 [data-theme='dark'] .joke-source {
   color: var(--muted);
 }
+
+.live-refresh {
+  min-height: 32px;
+  padding: 6px 10px;
+  font-size: 11px;
+}
+
+.live-refresh-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: -2px 0 10px;
+  color: var(--muted-light);
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+.live-refresh-meta span:first-child {
+  color: var(--brand-deep);
+  font-weight: 600;
+}

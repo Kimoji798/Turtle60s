@@ -40,3 +40,19 @@ export function archiveDateLabel(date: string): string {
 export function longDateLabel(date: string, weekday: string): string {
   return `${dateLabel(date)} · ${weekday}`
 }
+
+const clockFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: SHANGHAI_TIME_ZONE,
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+})
+
+export function refreshTimeLabel(value?: string | null): string {
+  if (!value) return '—'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '—'
+  const time = clockFormatter.format(date)
+  const day = todayInShanghai(date)
+  return day === todayInShanghai() ? time : `${day.slice(5)} ${time}`
+}

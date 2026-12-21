@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ChannelPanel } from '../components/ChannelPanel'
 import { PageHeader } from '../components/PageHeader'
 import { StorySection, WeiboSection } from '../components/IssueSections'
@@ -7,6 +8,7 @@ import {
   newsGroupForChannel,
 } from '../lib/news'
 import type { NewsChannelKey } from '../lib/news'
+import { isLiveChannel, mergeLiveChannelDefaults } from '../lib/liveNews'
 import type { NewsSection } from '../lib/routing'
 import type { Issue } from '../types'
 
@@ -15,7 +17,12 @@ interface NewsPageProps {
   section: NewsSection
 }
 
-function countForChannel(issue: Issue, key: NewsChannelKey): number {
+function countForChannel(
+  issue: Issue,
+  key: NewsChannelKey,
+  liveCounts: Partial<Record<NewsChannelKey, number>>,
+): number {
+  if (liveCounts[key] !== undefined) return liveCounts[key] as number
   if (key === 'domestic') return issue.domestic.length
   if (key === 'world') return issue.international.length
   if (key === 'weibo') return issue.weibo.length
@@ -25,6 +32,34 @@ function countForChannel(issue: Issue, key: NewsChannelKey): number {
 export function NewsPage({ issue, section }: NewsPageProps) {
   const activeGroup = newsGroupForChannel(section)
   const activeChannel = NEWS_CHANNEL_MAP[section]
+  const liveChannel = isLiveChannel(section) ? section : null
+  const [liveCounts, setLiveCounts] = useState<
+    Partial<Record<NewsChannelKey, number>>
+  >({})
+
+  useEffect(() => {
+    setLiveCounts({})
+  }, [issue.date])
+
+  const handleLiveCount = useCallback(
+    (key: NewsChannelKey, count: number) => {
+      setLiveCounts((previous) =>
+        previous[key] === count ? previous : { ...previous, [key]: count },
+      )
+    },
+    [],
+  )
+
+  const channel = useMemo(() => {
+    if (liveChannel) {
+      return mergeLiveChannelDefaults(
+        liveChannel,
+        activeChannel.label,
+        issue.channels?.[section],
+      )
+    }
+    return issue.channels?.[section]
+  }, [activeChannel.label, issue, liveChannel, section])
 
   return (
     <>
@@ -67,7 +102,7 @@ export function NewsPage({ issue, section }: NewsPageProps) {
             >
               {item.label}
               <span className="page-tab-count">
-                {countForChannel(issue, item.key)}
+                {countForChannel(issue, item.key, liveCounts)}
               </span>
             </a>
           )
@@ -93,15 +128,26 @@ export function NewsPage({ issue, section }: NewsPageProps) {
           />
         ) : null}
 
-        {section === 'weibo' ? <WeiboSection items={issue.weibo} /> : null}
+        {section === 'weibo' ? (
+          <WeiboSection
+            items={issue.weibo}
+            live
+            initialRefreshedAt={issue.generatedAt}
+            onLiveCount={(count) => handleLiveCount('weibo', count)}
+          />
+        ) : null}
 
         {section !== 'domestic' &&
         section !== 'world' &&
         section !== 'weibo' ? (
           <ChannelPanel
-            channel={issue.channels?.[section]}
+            channel={channel}
             fallbackLabel={activeChannel.label}
             emptyText="今天暂缺，明天抓取时会自动重试。"
+            live={liveChannel !== null}
+            liveChannelKey={liveChannel ?? undefined}
+            initialRefreshedAt={issue.generatedAt}
+            onLiveCount={(count) => handleLiveCount(section, count)}
           />
         ) : null}
       </main>
