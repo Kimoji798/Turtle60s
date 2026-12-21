@@ -13,6 +13,8 @@ export type LiveChannelKey =
   | 'rednote'
   | 'dongchedi'
   | 'tieba'
+  | 'toutiao'
+  | 'baidu-hot'
   | 'maoyan'
 
 interface LiveChannelConfig {
@@ -51,6 +53,14 @@ const LIVE_CHANNEL_CONFIG: Record<LiveChannelKey, LiveChannelConfig> = {
   tieba: {
     views: [{ key: 'hot', label: '热榜' }],
     path: () => 'baidu/tieba',
+  },
+  toutiao: {
+    views: [{ key: 'hot', label: '热榜' }],
+    path: () => 'toutiao',
+  },
+  'baidu-hot': {
+    views: [{ key: 'hot', label: '热搜' }],
+    path: () => 'baidu/hot',
   },
   maoyan: {
     views: [
@@ -120,12 +130,11 @@ export function mergeLiveChannelDefaults(
 ): ChannelData {
   const config = LIVE_CHANNEL_CONFIG[channel]
   const existing = current?.views ?? []
-  const views: ChannelView[] = config.views.map((definition) => {
-    const found = existing.find((view) => view.key === definition.key)
-    return found ?? { ...definition, items: [] }
-  })
-  for (const view of existing) {
-    if (!views.some((item) => item.key === view.key)) views.push(view)
+  const views: ChannelView[] = [...existing]
+  for (const definition of config.views) {
+    if (!views.some((item) => item.key === definition.key)) {
+      views.push({ ...definition, items: [] })
+    }
   }
   return { label: current?.label ?? label, views }
 }
@@ -252,6 +261,19 @@ function normalizeChannelItems(
         row.title,
         row.url,
         row.score_desc ? `讨论 ${row.score_desc}` : undefined,
+        row.desc,
+      )
+    } else if (channel === 'toutiao') {
+      entry = channelEntry(
+        row.title,
+        row.link,
+        row.hot_value !== undefined ? `热度 ${row.hot_value}` : undefined,
+      )
+    } else if (channel === 'baidu-hot') {
+      entry = channelEntry(
+        row.title,
+        row.url,
+        row.score_desc ? `热度 ${row.score_desc}` : undefined,
         row.desc,
       )
     }

@@ -131,6 +131,7 @@ export function NewsPage({ issue, section }: NewsPageProps) {
         {section === 'weibo' ? (
           <WeiboSection
             items={issue.weibo}
+            entertainment={issue.weiboEntertainment}
             live
             initialRefreshedAt={issue.generatedAt}
             onLiveCount={(count) => handleLiveCount('weibo', count)}

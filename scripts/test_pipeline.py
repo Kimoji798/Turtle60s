@@ -381,6 +381,37 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(items[0]["meta"], "123 万热度")
         self.assertEqual(items[0]["subtitle"], "测试详情")
 
+    def test_new_hot_list_normalization(self) -> None:
+        toutiao = fetch_issue.normalize_channel_items(
+            "toutiao",
+            "hot",
+            [
+                {
+                    "title": "测试头条",
+                    "hot_value": 123456,
+                    "link": "https://www.toutiao.com/trending/1",
+                }
+            ],
+        )
+        self.assertEqual(toutiao[0]["title"], "测试头条")
+        self.assertEqual(toutiao[0]["meta"], "热度 123456")
+        self.assertEqual(toutiao[0]["url"], "https://www.toutiao.com/trending/1")
+
+        baidu = fetch_issue.normalize_channel_items(
+            "baidu-hot",
+            "hot",
+            [
+                {
+                    "title": "测试百度热搜",
+                    "score_desc": "88.8w",
+                    "desc": "百度热搜摘要",
+                    "url": "https://www.baidu.com/s?wd=test",
+                }
+            ],
+        )
+        self.assertEqual(baidu[0]["meta"], "热度 88.8w")
+        self.assertEqual(baidu[0]["subtitle"], "百度热搜摘要")
+
     def test_gold_normalization_and_table_parser(self) -> None:
         gold = fetch_issue.normalize_gold(
             {

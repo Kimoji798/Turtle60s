@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import type { Issue, Story } from '../types'
 import { dailyThemeFor } from '../lib/dailyTheme'
 import { refreshTimeLabel } from '../lib/dates'
@@ -122,6 +122,7 @@ export function StorySection({ title, kicker, stories, emptyText }: StorySection
 
 interface WeiboSectionProps {
   items: Issue['weibo']
+  entertainment?: Issue['weibo']
   live?: boolean
   initialRefreshedAt?: string | null
   onLiveCount?: (count: number) => void
@@ -129,18 +130,20 @@ interface WeiboSectionProps {
 
 export function WeiboSection({
   items,
+  entertainment,
   live = false,
   initialRefreshedAt,
   onLiveCount,
 }: WeiboSectionProps) {
+  const [view, setView] = useState<'hot' | 'ent'>('hot')
   const liveState = useLiveData<Issue['weibo']>({
     initial: items,
     initialRefreshedAt,
     cacheKey: live ? 'live:weibo' : '',
     load: fetchLiveWeibo,
-    enabled: live,
+    enabled: live && view === 'hot',
   })
-  const displayItems = live ? liveState.data : items
+  const displayItems = view === 'ent' ? entertainment ?? [] : live ? liveState.data : items
 
   useEffect(() => {
     if (live) onLiveCount?.(displayItems.length)
@@ -151,14 +154,25 @@ export function WeiboSection({
       <header className="panel-head panel-head-tight">
         <div>
           <h2 id="weibo-title" className="panel-title panel-title-dark">
-            微博热榜
+            微博
           </h2>
         </div>
         <div className="channel-tools">
-          {displayItems.length > 0 ? (
+          {entertainment && entertainment.length > 0 ? (
+            <select
+              className="channel-view-select"
+              aria-label="微博榜单"
+              value={view}
+              onChange={(event) => setView(event.target.value as 'hot' | 'ent')}
+            >
+              <option value="hot">热搜</option>
+              <option value="ent">文娱</option>
+            </select>
+          ) : null}
+          {displayItems.length > 0 && !entertainment?.length ? (
             <span className="panel-count">Top {displayItems.length}</span>
           ) : null}
-          {live ? (
+          {live && view === 'hot' ? (
             <button
               type="button"
               className="pill live-refresh"
@@ -176,7 +190,7 @@ export function WeiboSection({
         </div>
       </header>
 
-      {live ? (
+      {live && view === 'hot' ? (
         <div className="live-refresh-meta" aria-live="polite">
           <span>
             {liveState.refreshing

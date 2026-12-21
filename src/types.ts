@@ -195,6 +195,7 @@ export interface Issue {
   domestic: Story[]
   international: Story[]
   weibo: WeiboItem[]
+  weiboEntertainment?: WeiboItem[]
   joke: Joke
   image: string | null
   sourceUpdatedAt: string | null

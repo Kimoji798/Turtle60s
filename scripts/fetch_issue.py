@@ -58,6 +58,27 @@ BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 )
+WEIBO_BOARD_URL = "https://s.weibo.com/top/summary?cate="
+WEIBO_BOARD_COOKIE = (
+    "WEIBOCN_FROM=1110006030; "
+    "SUB=_2AkMe1h3tf8NxqwFRmvsXxG7ia4h2wwrEieKoiuw2JRM3HRl-yT9kqnc9tRB6NVYzAmxCM1izZSWe9-xcPQmmL_NGEnIl; "
+    "SUBP=0033WrSXqPxfM72-Ws9jqgMF55529P9D9WhR9EPgz3BDPWy-YHwFuiIb; "
+    "MLOGIN=0; _T_WM=38152265571; XSRF-TOKEN=86baeb"
+)
+DOUYIN_ENTERTAINMENT_URL = (
+    "https://so-landing.douyin.com/aweme/v1/hot/search/list/"
+    "?aid=581610&detail_list=1&board_type=2&board_sub_type=2"
+    "&need_board_tab=false&need_covid_tab=false&version_code=32.3.0"
+)
+BILIBILI_ENTERTAINMENT_URL = (
+    "https://api.bilibili.com/x/web-interface/ranking/v2?rid=5&type=all&period=3"
+)
+GITHUB_TRENDING_URL = "https://github.com/trending?since=daily"
+HUPU_HOT_URL = "https://bbs.hupu.com/all-gambia"
+STOCK_QUOTES_URL = (
+    "https://qt.gtimg.cn/q=s_sh000001,s_sz399001,s_sz399006,s_sh000300,s_sh000905"
+)
+MAOYAN_GLOBAL_URL = "https://piaofang.maoyan.com/i/globalBox/historyRank"
 BAIDU_HISTORY_BASE = "https://baike.baidu.com/cms/home/eventsOnHistory"
 BING_IMAGE_API = "https://global.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&setmkt=zh-cn"
 OIL_REGION = "陕西"
@@ -1244,13 +1265,372 @@ def build_light_pool(target: dt.date) -> dict:
     }
 
 
+FINANCE_FEEDS = {
+    "36kr": FeedSpec("36kr", "36氪", "https://www.36kr.com/feed"),
+    "sina-finance": FeedSpec(
+        "sina-finance",
+        "新浪财经",
+        "https://rss.sina.com.cn/roll/finance/hot_roll.xml",
+    ),
+}
+
+
+def fetch_weibo_board_entries(cate: str) -> list[dict]:
+    cookie = WEIBO_BOARD_COOKIE
+    raw = http_get(
+        f"{WEIBO_BOARD_URL}{cate}",
+        accept="text/html",
+        timeout=25,
+        retries=1,
+        headers={
+            "User-Agent": BROWSER_USER_AGENT,
+            "Referer": "https://s.weibo.com/",
+            "Cookie": cookie,
+        },
+    )
+    text = raw.decode("utf-8", errors="ignore")
+    entries: list[dict] = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", text, re.S):
+        rank_match = re.search(r'<td class="td-01[^"]*">\s*(.*?)\s*</td>', row, re.S)
+        if not rank_match or not re.fullmatch(r"\d+", clean_inline(rank_match.group(1))):
+            continue
+        link_match = re.search(
+            r'<td class="td-02">.*?<a href="([^"]+)"[^>]*>(.*?)</a>',
+            row,
+            re.S,
+        )
+        if not link_match:
+            continue
+        title = clean_inline(link_match.group(2))
+        href = html.unescape(link_match.group(1)).strip()
+        if not title:
+            continue
+        url = f"https://s.weibo.com{href}" if href.startswith("/") else href
+        heat_match = re.search(r'<td class="td-02">.*?<span>\s*([\d,]+)\s*</span>', row, re.S)
+        hot_value = None
+        if heat_match:
+            try:
+                hot_value = int(heat_match.group(1).replace(",", ""))
+            except ValueError:
+                hot_value = None
+        entries.append(
+            {
+                "title": truncate(title, 140),
+                "url": url,
+                "hotValue": hot_value,
+            }
+        )
+        if len(entries) >= 10:
+            break
+    return entries
+
+
+def fetch_weibo_entertainment() -> list[dict]:
+    return fetch_weibo_board_entries("entertainment")
+
+
+def fetch_weibo_headlines() -> list[dict]:
+    items: list[dict] = []
+    for entry in fetch_weibo_board_entries("socialevent"):
+        meta = (
+            f"热度 {entry['hotValue']}"
+            if isinstance(entry.get("hotValue"), int)
+            else ""
+        )
+        normalized = channel_entry(entry.get("title"), entry.get("url"), meta)
+        if normalized:
+            items.append(normalized)
+    return items
+
+
+def fetch_douyin_entertainment() -> list[dict]:
+    raw = http_get(
+        DOUYIN_ENTERTAINMENT_URL,
+        accept="application/json",
+        timeout=25,
+        retries=1,
+        headers={"User-Agent": BROWSER_USER_AGENT},
+    )
+    payload = json.loads(raw.decode("utf-8-sig"))
+    rows = payload.get("data", {}).get("word_list", [])
+    if not isinstance(rows, list):
+        return []
+    items: list[dict] = []
+    for row in rows[:10]:
+        if not isinstance(row, dict):
+            continue
+        title = clean_inline(row.get("word"))
+        if not title:
+            continue
+        link = f"https://www.douyin.com/search/{urllib.parse.quote(title)}"
+        hot_value = row.get("hot_value")
+        meta = f"热度 {hot_value}" if hot_value is not None else ""
+        entry = channel_entry(title, link, meta)
+        if entry:
+            items.append(entry)
+    return items
+
+
+def fetch_bilibili_entertainment() -> list[dict]:
+    raw = http_get(
+        BILIBILI_ENTERTAINMENT_URL,
+        accept="application/json",
+        timeout=25,
+        retries=1,
+        headers={"User-Agent": BROWSER_USER_AGENT},
+    )
+    payload = json.loads(raw.decode("utf-8-sig"))
+    rows = payload.get("data", {}).get("list", [])
+    if not isinstance(rows, list):
+        return []
+    items: list[dict] = []
+    for row in rows[:10]:
+        if not isinstance(row, dict):
+            continue
+        title = clean_inline(row.get("title"))
+        bvid = clean_inline(row.get("bvid"))
+        if not title or not bvid:
+            continue
+        owner = row.get("owner") if isinstance(row.get("owner"), dict) else {}
+        stat = row.get("stat") if isinstance(row.get("stat"), dict) else {}
+        views = stat.get("view")
+        meta = f"播放 {views}" if isinstance(views, (int, float)) else ""
+        entry = channel_entry(
+            title,
+            f"https://www.bilibili.com/video/{bvid}",
+            meta,
+            owner.get("name"),
+        )
+        if entry:
+            items.append(entry)
+    return items
+
+
+def fetch_maoyan_global() -> list[dict]:
+    raw = http_get(
+        MAOYAN_GLOBAL_URL,
+        accept="text/html",
+        timeout=25,
+        retries=1,
+        headers={
+            "User-Agent": BROWSER_USER_AGENT,
+            "Referer": "https://piaofang.maoyan.com/",
+        },
+    )
+    text = raw.decode("utf-8", errors="ignore").replace("undefined", "null")
+    match = re.search(r"var props = (\{.*?\});", text, re.S)
+    if not match:
+        return []
+    payload = json.loads(match.group(1))
+    rows = payload.get("data", {}).get("detail", {}).get("list", [])
+    if not isinstance(rows, list):
+        return []
+    items: list[dict] = []
+    for row in rows[:10]:
+        if not isinstance(row, dict):
+            continue
+        title = clean_inline(row.get("movieName"))
+        if not title:
+            continue
+        raw_value = row.get("rawValue")
+        box_desc = ""
+        if isinstance(raw_value, (int, float)):
+            if raw_value >= 100_000_000:
+                box_desc = f"{raw_value / 100_000_000:.2f}亿"
+            elif raw_value >= 10_000:
+                box_desc = f"{raw_value / 10_000:.2f}万"
+            else:
+                box_desc = f"{raw_value:g}"
+        release = clean_inline(row.get("releaseTime"))
+        movie_id = row.get("movieId")
+        url = f"https://piaofang.maoyan.com/movie/{movie_id}" if movie_id else None
+        entry = channel_entry(
+            title,
+            url,
+            f"全球票房 {box_desc}" if box_desc else "",
+            f"{release} 年" if release else "",
+        )
+        if entry:
+            items.append(entry)
+    return items
+
+
+def fetch_github_trending() -> list[dict]:
+    raw = http_get(
+        GITHUB_TRENDING_URL,
+        accept="text/html",
+        timeout=25,
+        retries=1,
+        headers={
+            "User-Agent": BROWSER_USER_AGENT,
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+    )
+    text = raw.decode("utf-8", errors="ignore")
+    items: list[dict] = []
+    for article in re.findall(r'<article class="Box-row">(.*?)</article>', text, re.S)[:10]:
+        link_match = re.search(r'<h2[^>]*>.*?<a[^>]*href="([^"]+)"', article, re.S)
+        if not link_match:
+            continue
+        href = link_match.group(1).strip("/")
+        parts = href.split("/")
+        if len(parts) != 2:
+            continue
+        description = re.search(
+            r'<p class="col-9 color-fg-muted my-1[^"]*">(.*?)</p>',
+            article,
+            re.S,
+        )
+        stars_today = re.search(r"([\d,]+)\s*stars today", article)
+        language = re.search(
+            r'<span itemprop="programmingLanguage">(.*?)</span>', article, re.S
+        )
+        meta_parts = []
+        if stars_today:
+            meta_parts.append(f"★ {stars_today.group(1)} today")
+        if language:
+            meta_parts.append(clean_inline(language.group(1)))
+        entry = channel_entry(
+            href,
+            f"https://github.com/{href}",
+            " · ".join(part for part in meta_parts if part),
+            clean_text(description.group(1)) if description else "",
+        )
+        if entry:
+            items.append(entry)
+    return items
+
+
+def fetch_hupu_hot() -> list[dict]:
+    raw = http_get(
+        HUPU_HOT_URL,
+        accept="text/html",
+        timeout=25,
+        retries=1,
+        headers={"User-Agent": BROWSER_USER_AGENT},
+    )
+    text = raw.decode("utf-8", errors="ignore")
+    items: list[dict] = []
+    blocks = re.findall(
+        r'<div class="t-info">\s*<a href="([^"]+)"[^>]*class="[^"]*"[^>]*>\s*<span class="t-title">(.*?)</span>\s*</a>\s*<span class="t-lights">(.*?)</span>\s*<span class="t-replies">(.*?)</span>',
+        text,
+        re.S,
+    )
+    for href, title, lights, replies in blocks[:10]:
+        url = href if href.startswith("http") else f"https://bbs.hupu.com{href}"
+        meta = f"{clean_inline(lights)} · {clean_inline(replies)}"
+        entry = channel_entry(title, url, meta)
+        if entry:
+            items.append(entry)
+    return items
+
+
+def fetch_stock_indices() -> list[dict]:
+    raw = http_get(
+        STOCK_QUOTES_URL,
+        accept="text/plain",
+        timeout=20,
+        retries=1,
+        headers={"Referer": "https://finance.qq.com/"},
+    )
+    text = raw.decode("gbk", errors="ignore")
+    items: list[dict] = []
+    for symbol, body in re.findall(r'v_s_([a-z0-9]+)="([^"]*)"', text, re.S):
+        parts = body.split("~")
+        if len(parts) < 6:
+            continue
+        name = clean_inline(parts[1])
+        code = clean_inline(parts[2])
+        price = clean_inline(parts[3])
+        change = clean_inline(parts[4])
+        pct = clean_inline(parts[5])
+        entry = channel_entry(
+            name,
+            f"https://quote.eastmoney.com/zs{code}.html",
+            f"{price} · {pct}%",
+            f"涨跌 {change}",
+        )
+        if entry:
+            items.append(entry)
+    return items
+
+
+def fetch_sina_finance() -> list[dict]:
+    raw = http_get(
+        "https://feed.mix.sina.com.cn/api/roll/get?pageid=153&lid=2516&num=20&page=1",
+        accept="application/json",
+        timeout=25,
+        retries=1,
+        headers={"User-Agent": BROWSER_USER_AGENT},
+    )
+    payload = json.loads(raw.decode("utf-8-sig"))
+    rows = payload.get("result", {}).get("data", [])
+    if not isinstance(rows, list):
+        return []
+    items: list[dict] = []
+    for row in rows[:10]:
+        if not isinstance(row, dict):
+            continue
+        title = clean_inline(row.get("title"))
+        url = parse_url(row.get("url"))
+        if not title or not url:
+            continue
+        ctime = row.get("ctime")
+        meta = ""
+        if isinstance(ctime, (int, float)) or (
+            isinstance(ctime, str) and ctime.isdigit()
+        ):
+            meta = dt.datetime.fromtimestamp(
+                int(ctime), tz=dt.timezone.utc
+            ).astimezone(TZ).strftime("%m-%d %H:%M")
+        entry = channel_entry(title, url, meta or "新浪财经")
+        if entry:
+            items.append(entry)
+    return items
+
+
+def fetch_finance_channel(key: str, target: dt.date) -> list[dict]:
+    if key == "sina-finance":
+        return fetch_sina_finance()
+    spec = FINANCE_FEEDS.get(key)
+    if spec is None:
+        return []
+    items: list[dict] = []
+    for story in fetch_rss_stories(spec, target)[:10]:
+        entry = channel_entry(
+            story.get("title"),
+            story.get("url"),
+            story.get("timeLabel") or spec.label,
+            story.get("summary"),
+        )
+        if entry:
+            items.append(entry)
+    return items
+
+
 CHANNEL_SPECS = (
     ("zhihu", "知乎", (("hot", "热榜", "zhihu"),)),
-    ("douyin", "抖音", (("hot", "热榜", "douyin"),)),
-    ("bili", "B站", (("hot", "热榜", "bili"),)),
+    (
+        "douyin",
+        "抖音",
+        (
+            ("hot", "热榜", "douyin"),
+            ("ent", "娱乐", "douyin:ent"),
+        ),
+    ),
+    (
+        "bili",
+        "B站",
+        (
+            ("hot", "热榜", "bili"),
+            ("ent", "娱乐", "bili:ent"),
+        ),
+    ),
     ("rednote", "小红书", (("hot", "热榜", "rednote"),)),
     ("dongchedi", "懂车帝", (("hot", "热榜", "dongchedi"),)),
     ("tieba", "百度贴吧", (("hot", "热榜", "baidu/tieba"),)),
+    ("toutiao", "今日头条", (("hot", "热榜", "toutiao"),)),
+    ("baidu-hot", "百度热搜", (("hot", "热搜", "baidu/hot"),)),
     (
         "douban",
         "豆瓣",
@@ -1269,9 +1649,21 @@ CHANNEL_SPECS = (
             ("movie", "实时票房", "maoyan/realtime/movie"),
             ("tv", "电视收视", "maoyan/realtime/tv"),
             ("web", "网播热度", "maoyan/realtime/web"),
+            ("global", "全球票房", "maoyan:global"),
         ),
     ),
-    ("ncm", "网易云音乐", (("hot", "热歌榜", "ncm-rank/3778678"),)),
+    (
+        "ncm",
+        "网易云音乐",
+        (
+            ("hot", "热歌榜", "ncm-rank/3778678"),
+            ("soar", "飙升榜", "ncm-rank/19723756"),
+            ("new", "新歌榜", "ncm-rank/3779629"),
+            ("original", "原创榜", "ncm-rank/2884035"),
+            ("acg", "ACG榜", "ncm-rank/71385702"),
+            ("western", "欧美热歌榜", "ncm-rank/2809513713"),
+        ),
+    ),
     (
         "it-news",
         "IT之家",
@@ -1292,6 +1684,11 @@ CHANNEL_SPECS = (
             ("best", "Best", "hn:best"),
         ),
     ),
+    ("hupu", "虎扑", (("hot", "步行街热帖", "hupu:hot"),)),
+    ("github", "GitHub", (("trending", "Trending", "github:trending"),)),
+    ("36kr", "36氪", (("latest", "最新", "rss:36kr"),)),
+    ("sina-finance", "新浪财经", (("latest", "要闻", "rss:sina-finance"),)),
+    ("stock", "股票", (("indices", "主要指数", "stock:indices"),)),
 )
 
 
@@ -1469,7 +1866,22 @@ def normalize_channel_items(channel: str, view: str, data: object) -> list[dict]
         if not isinstance(row, dict):
             continue
         entry = None
-        if channel == "zhihu":
+        if channel == "toutiao":
+            hot_value = row.get("hot_value")
+            entry = channel_entry(
+                row.get("title"),
+                row.get("link"),
+                meta=f"热度 {hot_value}" if hot_value is not None else "",
+            )
+        elif channel == "baidu-hot":
+            score = clean_inline(row.get("score_desc"))
+            entry = channel_entry(
+                row.get("title"),
+                row.get("url"),
+                meta=f"热度 {score}" if score else "",
+                subtitle=row.get("desc"),
+            )
+        elif channel == "zhihu":
             entry = channel_entry(
                 row.get("title"),
                 row.get("link"),
@@ -1561,9 +1973,24 @@ def fetch_channels(target: dt.date) -> tuple[dict, str]:
         try:
             if path.startswith("hn:"):
                 data = fetch_hn_view(path[3:])
+                items = normalize_channel_items(channel, view_key, data)
+            elif path == "douyin:ent":
+                items = fetch_douyin_entertainment()
+            elif path == "bili:ent":
+                items = fetch_bilibili_entertainment()
+            elif path == "maoyan:global":
+                items = fetch_maoyan_global()
+            elif path == "hupu:hot":
+                items = fetch_hupu_hot()
+            elif path == "github:trending":
+                items = fetch_github_trending()
+            elif path == "stock:indices":
+                items = fetch_stock_indices()
+            elif path.startswith("rss:"):
+                items = fetch_finance_channel(path[4:], target)
             else:
                 data = fetch_sixty_data(path, timeout=12)
-            items = normalize_channel_items(channel, view_key, data)
+                items = normalize_channel_items(channel, view_key, data)
             if not items:
                 return channel, view_key, view_label, [], f"{label} / {view_label} 暂时没有内容。"
             return channel, view_key, view_label, items, ""
@@ -2533,6 +2960,24 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
 
     print("正在抓取资讯频道、油价、汇率和金价…", flush=True)
     channels, channels_status = fetch_channels(target)
+    print("正在抓取微博文娱榜和要闻榜…", flush=True)
+    weibo_entertainment: list[dict] = []
+    try:
+        weibo_entertainment = fetch_weibo_entertainment()
+    except Exception as error:  # noqa: BLE001 - optional board
+        print(f"微博文娱榜抓取失败（{type(error).__name__}）。", flush=True)
+    try:
+        headlines = fetch_weibo_headlines()
+    except Exception as error:  # noqa: BLE001 - optional channel
+        print(f"微博要闻榜抓取失败（{type(error).__name__}）。", flush=True)
+        headlines = []
+    if headlines:
+        channels["headlines"] = {
+            "label": "要闻榜",
+            "views": [{"key": "hot", "label": "要闻榜", "items": headlines}],
+        }
+    elif channels_status == "ok":
+        channels_status = "partial"
     oil, oil_status = fetch_oil(target)
     exchange, exchange_status = fetch_exchange(target)
     gold, silver, gold_status = fetch_gold(exchange)
@@ -2645,6 +3090,8 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
         issue["bing"] = bing
     if channels:
         issue["channels"] = channels
+    if weibo_entertainment:
+        issue["weiboEntertainment"] = weibo_entertainment
     if gold is not None:
         issue["gold"] = gold
     if silver is not None:

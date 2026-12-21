@@ -29,18 +29,24 @@ export function ChannelPanel({
   const [viewKey, setViewKey] = useState<string | null>(null)
   const views = channel?.views ?? []
   const activeView = views.find((view) => view.key === viewKey) ?? views[0]
+  const liveEnabled = Boolean(
+    live &&
+      liveChannelKey &&
+      activeView &&
+      !(liveChannelKey === 'maoyan' && activeView.key === 'global'),
+  )
   const liveState = useLiveData<ChannelItem[]>({
     initial: activeView?.items ?? [],
     initialRefreshedAt,
     cacheKey:
-      live && liveChannelKey && activeView
+      liveEnabled && activeView
         ? `live:${liveChannelKey}:${activeView.key}`
         : '',
     load: () =>
       liveChannelKey && activeView
         ? fetchLiveChannel(liveChannelKey, activeView.key)
         : Promise.resolve([]),
-    enabled: Boolean(live && liveChannelKey && activeView),
+    enabled: liveEnabled,
   })
   const displayItems = live && activeView ? liveState.data : activeView?.items ?? []
 
@@ -80,7 +86,7 @@ export function ChannelPanel({
                 {activeView.label} · {displayItems.length} 条
               </span>
             )}
-            {live ? (
+            {liveEnabled ? (
               <button
                 type="button"
                 className="pill live-refresh"
@@ -99,7 +105,7 @@ export function ChannelPanel({
         ) : null}
       </header>
 
-      {live && channel && activeView ? (
+      {liveEnabled && channel && activeView ? (
         <div className="live-refresh-meta" aria-live="polite">
           <span>
             {liveState.refreshing

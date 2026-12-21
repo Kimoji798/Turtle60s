@@ -3,6 +3,7 @@ export type NewsGroupKey = 'news' | 'hot' | 'rank' | 'tech'
 export type NewsChannelKey =
   | 'domestic'
   | 'world'
+  | 'headlines'
   | 'weibo'
   | 'zhihu'
   | 'douyin'
@@ -10,12 +11,19 @@ export type NewsChannelKey =
   | 'rednote'
   | 'dongchedi'
   | 'tieba'
+  | 'toutiao'
+  | 'baidu-hot'
   | 'douban'
   | 'maoyan'
   | 'ncm'
+  | 'hupu'
   | 'it-news'
   | 'ai-news'
   | 'hacker-news'
+  | 'github'
+  | '36kr'
+  | 'sina-finance'
+  | 'stock'
 
 export interface NewsChannelDef {
   key: NewsChannelKey
@@ -51,6 +59,7 @@ export const NEWS_GROUPS: NewsGroupDef[] = [
   group('news', '新闻', 'domestic', [
     channel('domestic', '国内', 'news'),
     channel('world', '国外', 'news'),
+    channel('headlines', '要闻榜', 'news'),
     channel('weibo', '微博', 'news'),
   ]),
   group('hot', '热榜', 'zhihu', [
@@ -60,16 +69,23 @@ export const NEWS_GROUPS: NewsGroupDef[] = [
     channel('rednote', '小红书', 'hot'),
     channel('dongchedi', '懂车帝', 'hot'),
     channel('tieba', '百度贴吧', 'hot'),
+    channel('toutiao', '今日头条', 'hot'),
+    channel('baidu-hot', '百度热搜', 'hot'),
   ]),
   group('rank', '榜单', 'douban', [
     channel('douban', '豆瓣', 'rank'),
     channel('maoyan', '猫眼', 'rank'),
     channel('ncm', '网易云音乐', 'rank'),
+    channel('hupu', '虎扑', 'rank'),
   ]),
-  group('tech', '科技', 'it-news', [
+  group('tech', '财经科技', 'it-news', [
     channel('it-news', 'IT之家', 'tech'),
     channel('ai-news', 'AI资讯', 'tech'),
     channel('hacker-news', 'Hacker News', 'tech'),
+    channel('github', 'GitHub', 'tech'),
+    channel('36kr', '36氪', 'tech'),
+    channel('sina-finance', '新浪财经', 'tech'),
+    channel('stock', '股票', 'tech'),
   ]),
 ]
 
