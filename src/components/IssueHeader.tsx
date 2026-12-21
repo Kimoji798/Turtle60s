@@ -14,9 +14,6 @@ export function IssueHero({ issue, today, isArchive }: IssueHeroProps) {
     <section className="hero" aria-label="日报日期">
       <div className="hero-top">
         <div className="hero-copy">
-          <p className="eyebrow">
-            {isArchive ? 'ARCHIVE' : isToday ? 'DAILY BRIEF' : 'LATEST ISSUE'}
-          </p>
           <h1 className="hero-date">{dateLabel(issue.date)}</h1>
           <p className="hero-sub">
             {issue.weekday}

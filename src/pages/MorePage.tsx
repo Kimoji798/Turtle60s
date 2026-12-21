@@ -52,7 +52,6 @@ export function MorePage({
         <section className="panel more-panel" aria-labelledby="more-archive-title">
           <header className="panel-head panel-head-tight">
             <div>
-              <p className="eyebrow">ARCHIVE / PAST ISSUES</p>
               <h2 id="more-archive-title" className="panel-title panel-title-dark">
                 往期早报
               </h2>

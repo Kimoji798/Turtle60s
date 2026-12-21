@@ -40,7 +40,6 @@ export function ArchiveSheet({
       >
         <header className="sheet-head">
           <div>
-            <p className="eyebrow">ARCHIVE</p>
             <h2 id="archive-sheet-title">往期</h2>
             <p className="sheet-sub">
               {loading
@@ -122,7 +121,6 @@ export function InstallSheet({ onClose }: InstallSheetProps) {
       >
         <header className="sheet-head">
           <div>
-            <p className="eyebrow">INSTALL</p>
             <h2 id="install-sheet-title">添加到主屏幕</h2>
             <p className="sheet-sub">以后点图标，一分钟看完今天的早报。</p>
           </div>

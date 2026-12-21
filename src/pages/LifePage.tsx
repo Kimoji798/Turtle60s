@@ -83,25 +83,20 @@ function WeatherPanel({ cities }: { cities?: WeatherCity[] }) {
 
   return (
     <section className="panel life-panel" aria-label="天气">
-      <header className="panel-head panel-head-tight">
-        <div>
-          <p className="eyebrow">WEATHER / SANQIN</p>
-        </div>
-        {weather.length > 0 ? (
+      {forecastDates.length > 0 ? (
+        <header className="panel-head panel-head-tight weather-head">
           <div className="weather-actions">
-            {forecastDates.length > 0 ? (
-              <button
-                type="button"
-                className="pill weather-toggle"
-                aria-pressed={showForecast}
-                onClick={() => setShowForecast((value) => !value)}
-              >
-                {showForecast ? '看当前' : `未来 ${forecastDates.length} 天`}
-              </button>
-            ) : null}
+            <button
+              type="button"
+              className="pill weather-toggle"
+              aria-pressed={showForecast}
+              onClick={() => setShowForecast((value) => !value)}
+            >
+              {showForecast ? '看当前' : `未来 ${forecastDates.length} 天`}
+            </button>
           </div>
-        ) : null}
-      </header>
+        </header>
+      ) : null}
 
       {weather.length > 0 ? (
         <>
@@ -212,7 +207,6 @@ function HistoryPanel({ history }: { history?: HistoryData }) {
     <section className="panel life-panel" aria-labelledby="history-title">
       <header className="panel-head panel-head-tight">
         <div>
-          <p className="eyebrow">TODAY IN HISTORY</p>
           <h2 id="history-title" className="panel-title panel-title-dark">
             历史上的今天
           </h2>
@@ -266,7 +260,6 @@ function BingPanel({ bing }: { bing?: BingWallpaper }) {
     <section className="panel life-panel" aria-labelledby="bing-title">
       <header className="panel-head panel-head-tight">
         <div>
-          <p className="eyebrow">BING / DAILY WALLPAPER</p>
           <h2 id="bing-title" className="panel-title panel-title-dark">
             今日壁纸
           </h2>
@@ -625,7 +618,6 @@ function QuotePanel({ hitokoto }: { hitokoto?: Hitokoto }) {
     <section className="panel quote-panel" aria-labelledby="quote-title">
       <header className="panel-head panel-head-tight">
         <div>
-          <p className="eyebrow">DAILY QUOTE / ONE LINE</p>
           <h2 id="quote-title" className="panel-title panel-title-dark">
             每日一言
           </h2>

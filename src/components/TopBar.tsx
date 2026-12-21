@@ -14,7 +14,7 @@ export function TopBar({
       <div className="brand" aria-label="Turtle60s">
         <TurtleMark size={36} />
         <span className="brand-name">
-          Turtle<span>60s</span>
+          Turtle<span className="brand-60">60</span><span className="brand-s">s</span>
         </span>
       </div>
 

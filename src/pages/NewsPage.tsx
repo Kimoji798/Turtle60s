@@ -6,12 +6,20 @@ import {
   NEWS_GROUPS,
   newsGroupForChannel,
 } from '../lib/news'
+import type { NewsChannelKey } from '../lib/news'
 import type { NewsSection } from '../lib/routing'
 import type { Issue } from '../types'
 
 interface NewsPageProps {
   issue: Issue
   section: NewsSection
+}
+
+function countForChannel(issue: Issue, key: NewsChannelKey): number {
+  if (key === 'domestic') return issue.domestic.length
+  if (key === 'world') return issue.international.length
+  if (key === 'weibo') return issue.weibo.length
+  return issue.channels?.[key]?.views[0]?.items.length ?? 0
 }
 
 export function NewsPage({ issue, section }: NewsPageProps) {
@@ -58,6 +66,9 @@ export function NewsPage({ issue, section }: NewsPageProps) {
               aria-current={isActive ? 'page' : undefined}
             >
               {item.label}
+              <span className="page-tab-count">
+                {countForChannel(issue, item.key)}
+              </span>
             </a>
           )
         })}
@@ -90,7 +101,6 @@ export function NewsPage({ issue, section }: NewsPageProps) {
           <ChannelPanel
             channel={issue.channels?.[section]}
             fallbackLabel={activeChannel.label}
-            groupLabel={activeGroup.label}
             emptyText="今天暂缺，明天抓取时会自动重试。"
           />
         ) : null}

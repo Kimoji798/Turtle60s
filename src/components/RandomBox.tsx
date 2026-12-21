@@ -184,7 +184,6 @@ export function RandomBox({ pools, loading, error }: RandomBoxProps) {
     <section className="panel random-panel" aria-labelledby="random-title">
       <header className="panel-head panel-head-tight">
         <div>
-          <p className="eyebrow">DAILY / RANDOM</p>
           <h2 id="random-title" className="panel-title panel-title-dark">
             随机盒子
           </h2>

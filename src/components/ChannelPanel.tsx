@@ -5,14 +5,12 @@ import { ArrowUpRightIcon } from './Icons'
 interface ChannelPanelProps {
   channel?: ChannelData
   fallbackLabel: string
-  groupLabel: string
   emptyText?: string
 }
 
 export function ChannelPanel({
   channel,
   fallbackLabel,
-  groupLabel,
   emptyText,
 }: ChannelPanelProps) {
   const headingId = useId()
@@ -28,7 +26,6 @@ export function ChannelPanel({
     <section className="panel channel-panel" aria-labelledby={headingId}>
       <header className="panel-head panel-head-tight">
         <div>
-          <p className="eyebrow">{groupLabel} / CHANNEL</p>
           <h2 id={headingId} className="panel-title panel-title-dark">
             {channel?.label ?? fallbackLabel}
           </h2>

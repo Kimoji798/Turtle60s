@@ -107,10 +107,6 @@ button {
   text-transform: uppercase;
 }
 
-.eyebrow-light {
-  color: rgba(248, 241, 227, 0.57);
-}
-
 .topbar {
   display: flex;
   align-items: center;
@@ -137,7 +133,7 @@ button {
 }
 
 .brand-name {
-  color: var(--brand);
+  color: var(--deep);
   font-size: 20px;
   font-weight: 750;
   letter-spacing: -0.045em;
@@ -145,8 +141,12 @@ button {
   white-space: nowrap;
 }
 
-.brand-name span {
+.brand-name .brand-60 {
   color: var(--brand);
+}
+
+.brand-name .brand-s {
+  color: #d86a4a;
 }
 
 .topbar-actions {
@@ -438,10 +438,6 @@ button {
 .digest-panel > * {
   position: relative;
   z-index: 1;
-}
-
-.digest-panel .eyebrow {
-  color: rgba(248, 241, 227, 0.62);
 }
 
 .digest-panel .panel-title {
@@ -1185,6 +1181,10 @@ button {
   margin-top: 14px;
 }
 
+.weather-head {
+  justify-content: flex-end;
+}
+
 .weather-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1561,6 +1561,31 @@ a.history-title:hover {
   background: transparent;
   color: var(--brand-deep);
   box-shadow: none;
+}
+
+.news-channel-tabs .page-tab {
+  gap: 3px;
+}
+
+.news-channel-tabs .page-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 13px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: rgba(31, 42, 37, 0.06);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.news-channel-tabs .page-tab-active .page-tab-count {
+  background: rgba(255, 140, 0, 0.14);
+  color: var(--brand-deep);
 }
 
 .channel-tools {

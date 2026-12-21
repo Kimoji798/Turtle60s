@@ -7,7 +7,6 @@ export function DigestCard({ issue }: { issue: Issue }) {
     <section className="panel digest-panel" aria-labelledby="digest-title">
       <header className="panel-head">
         <div>
-          <p className="eyebrow eyebrow-light">01 / 60 SECONDS</p>
           <h2 id="digest-title" className="panel-title">
             今日60秒
           </h2>
@@ -67,7 +66,6 @@ export function StorySection({ title, kicker, stories, emptyText }: StorySection
     <section className="panel" aria-labelledby={headingId}>
       <header className="panel-head panel-head-tight">
         <div>
-          <p className="eyebrow">{kicker}</p>
           <h2 id={headingId} className="panel-title panel-title-dark">
             {title}
           </h2>
@@ -116,7 +114,6 @@ export function WeiboSection({ items }: WeiboSectionProps) {
     <section className="panel" aria-labelledby="weibo-title">
       <header className="panel-head panel-head-tight">
         <div>
-          <p className="eyebrow">04 / WEIBO</p>
           <h2 id="weibo-title" className="panel-title panel-title-dark">
             微博热榜
           </h2>
@@ -158,7 +155,6 @@ export function JokeCard({ text, source, onRefresh }: JokeCardProps) {
     <section className="panel joke-panel" aria-labelledby="joke-title">
       <header className="panel-head panel-head-tight">
         <div>
-          <p className="eyebrow">05 / LAUGH</p>
           <h2 id="joke-title" className="panel-title panel-title-dark">
             每日段子
           </h2>
