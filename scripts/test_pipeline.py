@@ -394,6 +394,28 @@ class PipelineTests(unittest.TestCase):
         self.assertLess(gold["metals"][0]["change"], 0)
         self.assertEqual(gold["metals"][0]["changePct"], -1.0)
 
+    def test_silver_from_gold_quotes(self) -> None:
+        silver = fetch_issue.silver_from_quotes(
+            {
+                "国内银价": {
+                    "latest": "10.03",
+                    "change": "-0.26",
+                    "changePct": "-2.53%",
+                    "date": "2026-12-21",
+                },
+                "国际银价": {
+                    "latest": "41.98",
+                    "change": "-0.9",
+                    "changePct": "-2.1%",
+                    "date": "2026-12-21",
+                },
+            }
+        )
+        self.assertIsNotNone(silver)
+        self.assertEqual(silver["items"][0]["name"], "国内银价")
+        self.assertEqual(silver["items"][0]["price"], "10.03")
+        self.assertEqual(silver["items"][0]["change"], -0.26)
+
     def test_oil_history_parser(self) -> None:
         html_text = """
         <div class="flex flex-row items-center px-4 py-2.5">
@@ -424,8 +446,10 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(issue["image"].startswith("https://"))
         self.assertTrue(issue.get("tip"))
         self.assertGreater(len(issue.get("oil", {}).get("items", [])), 0)
+        self.assertGreater(len(issue.get("silver", {}).get("items", [])), 0)
+        self.assertGreater(len(issue.get("copper", {}).get("items", [])), 0)
         self.assertGreater(len(issue.get("exchange", {}).get("items", [])), 0)
-        self.assertEqual(len(issue["sources"]), 13)
+        self.assertEqual(len(issue["sources"]), 15)
         self.assertLessEqual(len(issue["domestic"]), 6)
         self.assertLessEqual(len(issue["international"]), 6)
 

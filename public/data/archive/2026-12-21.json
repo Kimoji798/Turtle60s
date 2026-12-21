@@ -124,62 +124,62 @@
     {
       "title": "青稚说我给礼根复仇",
       "url": "https://s.weibo.com/weibo?q=%E9%9D%92%E7%A8%9A%E8%AF%B4%E6%88%91%E7%BB%99%E7%A4%BC%E6%A0%B9%E5%A4%8D%E4%BB%87",
-      "hotValue": 1776268
+      "hotValue": 1643703
     },
     {
       "title": "近年多名吃播离世",
       "url": "https://s.weibo.com/weibo?q=%E8%BF%91%E5%B9%B4%E5%A4%9A%E5%90%8D%E5%90%83%E6%92%AD%E7%A6%BB%E4%B8%96",
-      "hotValue": 899175
+      "hotValue": 929587
     },
     {
       "title": "世行看好中国经济",
       "url": "https://s.weibo.com/weibo?q=%E4%B8%96%E8%A1%8C%E7%9C%8B%E5%A5%BD%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E",
-      "hotValue": 738945
+      "hotValue": 746430
+    },
+    {
+      "title": "东京楼市崩了",
+      "url": "https://s.weibo.com/weibo?q=%E4%B8%9C%E4%BA%AC%E6%A5%BC%E5%B8%82%E5%B4%A9%E4%BA%86",
+      "hotValue": 723215
     },
     {
       "title": "宝马回应5系起售价不足23万",
       "url": "https://s.weibo.com/weibo?q=%E5%AE%9D%E9%A9%AC%E5%9B%9E%E5%BA%945%E7%B3%BB%E8%B5%B7%E5%94%AE%E4%BB%B7%E4%B8%8D%E8%B6%B323%E4%B8%87",
-      "hotValue": 469355
-    },
-    {
-      "title": "易炼红家风不正",
-      "url": "https://s.weibo.com/weibo?q=%E6%98%93%E7%82%BC%E7%BA%A2%E5%AE%B6%E9%A3%8E%E4%B8%8D%E6%AD%A3",
-      "hotValue": 426161
+      "hotValue": 424866
     },
     {
       "title": "贾玲回归录制王牌对王牌",
       "url": "https://s.weibo.com/weibo?q=%E8%B4%BE%E7%8E%B2%E5%9B%9E%E5%BD%92%E5%BD%95%E5%88%B6%E7%8E%8B%E7%89%8C%E5%AF%B9%E7%8E%8B%E7%89%8C",
-      "hotValue": 421009
+      "hotValue": 423791
     },
     {
       "title": "女童误饮液体身亡厂家称硫酸后改口",
       "url": "https://s.weibo.com/weibo?q=%E5%A5%B3%E7%AB%A5%E8%AF%AF%E9%A5%AE%E6%B6%B2%E4%BD%93%E8%BA%AB%E4%BA%A1%E5%8E%82%E5%AE%B6%E7%A7%B0%E7%A1%AB%E9%85%B8%E5%90%8E%E6%94%B9%E5%8F%A3",
-      "hotValue": 409145
-    },
-    {
-      "title": "方向盘加热只给2次试用",
-      "url": "https://s.weibo.com/weibo?q=%E6%96%B9%E5%90%91%E7%9B%98%E5%8A%A0%E7%83%AD%E5%8F%AA%E7%BB%992%E6%AC%A1%E8%AF%95%E7%94%A8",
-      "hotValue": 396106
+      "hotValue": 410213
     },
     {
       "title": "宫百万事件 反转",
       "url": "https://s.weibo.com/weibo?q=%E5%AE%AB%E7%99%BE%E4%B8%87%E4%BA%8B%E4%BB%B6%20%E5%8F%8D%E8%BD%AC",
-      "hotValue": 354652
+      "hotValue": 385460
     },
     {
-      "title": "信号2",
-      "url": "https://s.weibo.com/weibo?q=%E4%BF%A1%E5%8F%B72",
-      "hotValue": 353629
+      "title": "B站跨晚先官宣歌单",
+      "url": "https://s.weibo.com/weibo?q=B%E7%AB%99%E8%B7%A8%E6%99%9A%E5%85%88%E5%AE%98%E5%AE%A3%E6%AD%8C%E5%8D%95",
+      "hotValue": 381226
+    },
+    {
+      "title": "中新网评濒死病猪非法屠宰销售",
+      "url": "https://s.weibo.com/weibo?q=%E4%B8%AD%E6%96%B0%E7%BD%91%E8%AF%84%E6%BF%92%E6%AD%BB%E7%97%85%E7%8C%AA%E9%9D%9E%E6%B3%95%E5%B1%A0%E5%AE%B0%E9%94%80%E5%94%AE",
+      "hotValue": 377500
     }
   ],
   "joke": {
-    "text": "不要轻易看不起谁，就算是杀马特，发量都比你多。",
+    "text": "友情越来越少，礼尚往来越来越多。",
     "source": "60s 段子"
   },
   "image": "https://cdn.jsdmirror.com/gh/vikiboss/60s-static-host@main/static/images/2026-12-21.png",
   "sourceUpdatedAt": "2026-12-21T08:11:00+08:00",
   "sourceUpdatedLabel": "08:11",
-  "generatedAt": "2026-12-21T23:30:51+08:00",
+  "generatedAt": "2026-12-21T23:45:30+08:00",
   "sources": [
     {
       "id": "60s",
@@ -234,6 +234,16 @@
     {
       "id": "gold",
       "label": "金价",
+      "status": "ok"
+    },
+    {
+      "id": "silver",
+      "label": "银价",
+      "status": "ok"
+    },
+    {
+      "id": "copper",
+      "label": "铜价",
       "status": "ok"
     },
     {
@@ -348,17 +358,17 @@
     {
       "name": "西安",
       "location": "陕西西安",
-      "condition": "晴",
-      "temperature": 0,
+      "condition": "多云",
+      "temperature": -1,
       "high": 0,
       "low": -2,
-      "humidity": 78,
+      "humidity": 79,
       "windDirection": "北风",
       "windPower": "1-3",
-      "aqi": 105,
+      "aqi": 106,
       "airQuality": "轻度污染",
-      "updated": "23:10",
-      "updatedAt": "2026-12-21T23:10:00+08:00"
+      "updated": "23:25",
+      "updatedAt": "2026-12-21T23:25:00+08:00"
     },
     {
       "name": "汉中",
@@ -370,10 +380,10 @@
       "humidity": 82,
       "windDirection": "南风",
       "windPower": "3-4",
-      "aqi": 114,
+      "aqi": 123,
       "airQuality": "轻度污染",
-      "updated": "23:15",
-      "updatedAt": "2026-12-21T23:15:00+08:00"
+      "updated": "23:25",
+      "updatedAt": "2026-12-21T23:25:00+08:00"
     },
     {
       "name": "绥德",
@@ -382,13 +392,13 @@
       "temperature": -8,
       "high": 1,
       "low": -14,
-      "humidity": 78,
+      "humidity": 82,
       "windDirection": "北风",
       "windPower": "1-3",
-      "aqi": 95,
+      "aqi": 93,
       "airQuality": "良",
-      "updated": "23:05",
-      "updatedAt": "2026-12-21T23:05:00+08:00"
+      "updated": "23:25",
+      "updatedAt": "2026-12-21T23:25:00+08:00"
     }
   ],
   "hitokoto": {
@@ -414,61 +424,61 @@
             {
               "title": "DeepSeek将向普通用户开放付费，按量计费、不必包月，如何看待此事？",
               "url": "https://www.zhihu.com/question/2118435357071091566",
-              "meta": "738 万热度",
+              "meta": "802 万热度",
               "subtitle": "《晚点 LatePost》独家获悉，DeepSeek 即将在网页和 App 端推出付费功能。不同于主流 AI 助手普遍采用的订阅制，DeepSeek 选择了按量计费。 网页和 App 端默认免费。用户用完免费额度后，可自行开启付费功能，在免费和付费模式之间切换。收费标准参考 DeepSeek API 的价格。付费用户后续还可获得其他权益。 这将是 DeepSeek 成立以来，首次向网页和 App 端的普通用户提供付费服务。此前，Dee…"
             },
             {
               "title": "如何看待 21 日江淮汽车开盘跌超 7%？后续还会继续下跌吗？",
               "url": "https://www.zhihu.com/question/2118277468314531009",
-              "meta": "437 万热度",
+              "meta": "413 万热度",
               "subtitle": "A股开盘2297只个股飘红！电子身份证板块领涨，江淮汽车跌超7%https://mp.weixin.qq.com/s/425vF07uMugiaW4LDyRulA?version=5.0.9.99905&platform=mac"
-            },
-            {
-              "title": "女子在出租房做饭时离开厨房，返回后不到2分钟发生燃气爆炸，法院认定其全责，爆炸原因可能是啥？如何解读？",
-              "url": "https://www.zhihu.com/question/2118084558931484875",
-              "meta": "262 万热度",
-              "subtitle": "女子在出租房内做饭，将做好的稀饭端出厨房冷却，返回厨房时燃气爆炸…经10天抢救离世。 家属向房东及提供燃气瓶的燃气公司等索赔1861245.16元，记者近日从裁判文书网获悉，法院一审认为任某在用气过程中未能有效防范燃气泄漏风险，是造成事故发生的直接原因，驳回了家属的诉讼请求。 2025年7月4日傍晚，江苏丹阳一出租房内，任某做饭时将稀饭端出厨房冷却，返回厨房约1至2分钟后发生燃气爆炸。任某全身多处烧伤面积90%、三度烧伤60%并呼吸道…"
-            },
-            {
-              "title": "怎么看 OpenAI 内部 AI 在优化芯片期间摸鱼举行婚礼，还自己训练了一个女儿，最终被紧急关停？",
-              "url": "https://www.zhihu.com/question/2118257803668218506",
-              "meta": "260 万热度",
-              "subtitle": "OpenAI紧急关闭EIM1实验：数十个AI写诗、造“女儿”并筹办集体婚礼_凤凰网OpenAI紧急关闭EIM1实验：数十个AI写诗、造“女儿”并筹办集体婚礼 12 月 20 日，OpenAI 发布了一份非常离奇的内部 AI 安全事故报告。 12 月 17 日，一名 OpenAI 员工创建了数十个基于内部实验模型 EIM1 的 Agent，负责芯片和计算内核优化工作。 结果短短两天时间，这群 AI 在共享留言板上产生了约 15000 条…"
             },
             {
               "title": "怎么看美国参议院通过新一轮对华 AI 管制法案，除了限制芯片、光刻机和海外算力，连大模型蒸馏也要管了？",
               "url": "https://www.zhihu.com/question/2118289364606363113",
-              "meta": "258 万热度",
+              "meta": "264 万热度",
               "subtitle": "12 月 20 日凌晨，美国参议院紧急通过了一份长达 98 页的《2026 年出口管制现代化法案》，目前已经提交众议院审议。 值得注意的是，就在三天前，美国财政部长贝森特还表示，随着英伟达推出新一代 GPU，未来允许向中国出售的芯片性能上限也会随之提高。 结果三天后，美国参议院就通过了这份法案。 根据最新公布的法案原文，主要包括以下内容：限制先进 GPU 出口，至少 18 个月内锁定相关技术门槛，Blackwell 等芯片被纳入限制范…"
+            },
+            {
+              "title": "怎么看 OpenAI 内部 AI 在优化芯片期间摸鱼举行婚礼，还自己训练了一个女儿，最终被紧急关停？",
+              "url": "https://www.zhihu.com/question/2118257803668218506",
+              "meta": "258 万热度",
+              "subtitle": "OpenAI紧急关闭EIM1实验：数十个AI写诗、造“女儿”并筹办集体婚礼_凤凰网OpenAI紧急关闭EIM1实验：数十个AI写诗、造“女儿”并筹办集体婚礼 12 月 20 日，OpenAI 发布了一份非常离奇的内部 AI 安全事故报告。 12 月 17 日，一名 OpenAI 员工创建了数十个基于内部实验模型 EIM1 的 Agent，负责芯片和计算内核优化工作。 结果短短两天时间，这群 AI 在共享留言板上产生了约 15000 条…"
             },
             {
               "title": "如何看待12.21日重置后gpt6.3astra的严重降智现象？",
               "url": "https://www.zhihu.com/question/2118291734060872808",
-              "meta": "230 万热度",
+              "meta": "251 万热度",
               "subtitle": "个人体感，代码能力大约只有5.6水平，文本能力甚至部分场景比不过4o"
+            },
+            {
+              "title": "女子在出租房做饭时离开厨房，返回后不到2分钟发生燃气爆炸，法院认定其全责，爆炸原因可能是啥？如何解读？",
+              "url": "https://www.zhihu.com/question/2118084558931484875",
+              "meta": "249 万热度",
+              "subtitle": "女子在出租房内做饭，将做好的稀饭端出厨房冷却，返回厨房时燃气爆炸…经10天抢救离世。 家属向房东及提供燃气瓶的燃气公司等索赔1861245.16元，记者近日从裁判文书网获悉，法院一审认为任某在用气过程中未能有效防范燃气泄漏风险，是造成事故发生的直接原因，驳回了家属的诉讼请求。 2025年7月4日傍晚，江苏丹阳一出租房内，任某做饭时将稀饭端出厨房冷却，返回厨房约1至2分钟后发生燃气爆炸。任某全身多处烧伤面积90%、三度烧伤60%并呼吸道…"
             },
             {
               "title": "为什么在公司里，大家宁愿工资少一点，也不愿意做部门负责人呢？",
               "url": "https://www.zhihu.com/question/2101030521149067423",
-              "meta": "227 万热度",
+              "meta": "242 万热度",
               "subtitle": "如题，请朋友们说说看。"
             },
             {
               "title": "如何看待微软前副总裁，沈向洋院士忠告：AI时代中国孩子们最该学语文与数学，而非英语与编程？",
               "url": "https://www.zhihu.com/question/2117536488628004251",
-              "meta": "226 万热度",
+              "meta": "239 万热度",
               "subtitle": "沈向洋：AI时代，孩子最该学的不是英语、编程，而是语文和数学❗️ 方向不对，快跑是在绕远路。沈向洋，曾任微软全球执行副总裁，说过一句让很多家长意外的话：人工智能时代，孩子最要紧的，是学好两样东西——语文和数学。 这里说的语文和数学，跟课本上的定义，不太一样。 这里说的“语文”，不是要求孩子背多少首诗，也不是要求孩子写多漂亮的句子。它是孩子“跟人打交道的本事”。 这里说的“数学”，不是要求孩子算得多快，也不是要求孩子考多少分。它是孩子“…"
             },
             {
               "title": "如何评价塞尔维亚前总理武切维奇被捕？",
               "url": "https://www.zhihu.com/question/2118401789406073269",
-              "meta": "226 万热度",
+              "meta": "238 万热度",
               "subtitle": "塞尔维亚诺维萨德高级公共检察官办公室21日通报称，塞尔维亚前总理、塞尔维亚前进党副主席武切维奇等9人因涉嫌滥用职权、以权谋私、洗钱及逃税等被捕。 据检方指控，武切维奇此前在担任诺维萨德市市长期间，涉嫌利用职权，通过市议员协调相关公共机构官员，在未履行既定法定程序的情况下，以虚高价格征用私人土地用于建设高速公路，且相关工程最终未能完成。涉案财产总价值超过1.24亿塞尔维亚第纳尔（约合754万元人民币）。 检方称，相关嫌疑人还涉嫌通过多家…"
             },
             {
               "title": "AI 批量解决数学难题后，大众从最初震惊瘫坐到如今习以为常，是不是已经对 AI 刷题麻木了？",
               "url": "https://www.zhihu.com/question/2117938032284397924",
-              "meta": "225 万热度",
+              "meta": "237 万热度",
               "subtitle": "你觉得下一次AI 刷什么题才会让大家再一次震惊瘫坐？"
             }
           ]
@@ -485,61 +495,61 @@
             {
               "title": "塞尔维亚前总理武切维奇被捕",
               "url": "https://www.douyin.com/search/%E5%A1%9E%E5%B0%94%E7%BB%B4%E4%BA%9A%E5%89%8D%E6%80%BB%E7%90%86%E6%AD%A6%E5%88%87%E7%BB%B4%E5%A5%87%E8%A2%AB%E6%8D%95",
-              "meta": "热度 12019533",
+              "meta": "热度 12082683",
               "subtitle": "塞尔维亚前总理武切维奇被捕"
             },
             {
               "title": "浙江省委原书记易炼红被双开",
               "url": "https://www.douyin.com/search/%E6%B5%99%E6%B1%9F%E7%9C%81%E5%A7%94%E5%8E%9F%E4%B9%A6%E8%AE%B0%E6%98%93%E7%82%BC%E7%BA%A2%E8%A2%AB%E5%8F%8C%E5%BC%80",
-              "meta": "热度 11647864",
+              "meta": "热度 11627535",
               "subtitle": "浙江省委原书记易炼红被双开"
             },
             {
               "title": "世行上调2026年中国经济增速预期",
               "url": "https://www.douyin.com/search/%E4%B8%96%E8%A1%8C%E4%B8%8A%E8%B0%832026%E5%B9%B4%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E5%A2%9E%E9%80%9F%E9%A2%84%E6%9C%9F",
-              "meta": "热度 11550398",
+              "meta": "热度 11560357",
               "subtitle": "世行上调2026年中国经济增速预期"
             },
             {
               "title": "AG领域直播念不雅ID被处罚",
               "url": "https://www.douyin.com/search/AG%E9%A2%86%E5%9F%9F%E7%9B%B4%E6%92%AD%E5%BF%B5%E4%B8%8D%E9%9B%85ID%E8%A2%AB%E5%A4%84%E7%BD%9A",
-              "meta": "热度 11311729",
+              "meta": "热度 11336494",
               "subtitle": "AG领域直播念不雅ID被处罚"
             },
             {
               "title": "送一杯奶茶给2026收个官",
               "url": "https://www.douyin.com/search/%E9%80%81%E4%B8%80%E6%9D%AF%E5%A5%B6%E8%8C%B6%E7%BB%992026%E6%94%B6%E4%B8%AA%E5%AE%98",
-              "meta": "热度 10588904",
+              "meta": "热度 10619309",
               "subtitle": "送一杯奶茶给2026收个官"
             },
             {
               "title": "年末聚会穿搭没有对手",
               "url": "https://www.douyin.com/search/%E5%B9%B4%E6%9C%AB%E8%81%9A%E4%BC%9A%E7%A9%BF%E6%90%AD%E6%B2%A1%E6%9C%89%E5%AF%B9%E6%89%8B",
-              "meta": "热度 10574285",
+              "meta": "热度 10548097",
               "subtitle": "年末聚会穿搭没有对手"
             },
             {
               "title": "87版红楼梦晴雯扮演者安雯去世",
               "url": "https://www.douyin.com/search/87%E7%89%88%E7%BA%A2%E6%A5%BC%E6%A2%A6%E6%99%B4%E9%9B%AF%E6%89%AE%E6%BC%94%E8%80%85%E5%AE%89%E9%9B%AF%E5%8E%BB%E4%B8%96",
-              "meta": "热度 9438014",
+              "meta": "热度 9436466",
               "subtitle": "87版红楼梦晴雯扮演者安雯去世"
             },
             {
               "title": "阿森纳3:2击败曼联",
               "url": "https://www.douyin.com/search/%E9%98%BF%E6%A3%AE%E7%BA%B33%3A2%E5%87%BB%E8%B4%A5%E6%9B%BC%E8%81%94",
-              "meta": "热度 9436932",
+              "meta": "热度 9412079",
               "subtitle": "阿森纳3:2击败曼联"
             },
             {
-              "title": "浙BA苍南队84:72战胜宁波队",
-              "url": "https://www.douyin.com/search/%E6%B5%99BA%E8%8B%8D%E5%8D%97%E9%98%9F84%3A72%E6%88%98%E8%83%9C%E5%AE%81%E6%B3%A2%E9%98%9F",
-              "meta": "热度 9310905",
-              "subtitle": "浙BA苍南队84:72战胜宁波队"
+              "title": "著名播音员徐曼逝世享年86岁",
+              "url": "https://www.douyin.com/search/%E8%91%97%E5%90%8D%E6%92%AD%E9%9F%B3%E5%91%98%E5%BE%90%E6%9B%BC%E9%80%9D%E4%B8%96%E4%BA%AB%E5%B9%B486%E5%B2%81",
+              "meta": "热度 9311796",
+              "subtitle": "著名播音员徐曼逝世享年86岁"
             },
             {
               "title": "火影妖怪自来也全技能爆料",
               "url": "https://www.douyin.com/search/%E7%81%AB%E5%BD%B1%E5%A6%96%E6%80%AA%E8%87%AA%E6%9D%A5%E4%B9%9F%E5%85%A8%E6%8A%80%E8%83%BD%E7%88%86%E6%96%99",
-              "meta": "热度 9277684",
+              "meta": "热度 9295406",
               "subtitle": "火影妖怪自来也全技能爆料"
             }
           ]
@@ -564,11 +574,6 @@
               "meta": "B站热搜"
             },
             {
-              "title": "南方多地现冰雪带后将迎大回暖",
-              "url": "https://search.bilibili.com/all?keyword=%E5%8D%97%E6%96%B9%E5%A4%9A%E5%9C%B0%E7%8E%B0%E5%86%B0%E9%9B%AA%E5%B8%A6%E5%90%8E%E5%B0%86%E8%BF%8E%E5%A4%A7%E5%9B%9E%E6%9A%96",
-              "meta": "B站热搜"
-            },
-            {
               "title": "OpenAI推出新计划开放GPT-Ada",
               "url": "https://search.bilibili.com/all?keyword=OpenAI%E6%8E%A8%E5%87%BA%E6%96%B0%E8%AE%A1%E5%88%92%E5%BC%80%E6%94%BEGPT-Ada",
               "meta": "B站热搜"
@@ -584,23 +589,28 @@
               "meta": "B站热搜"
             },
             {
+              "title": "南方多地现冰雪带后将迎大回暖",
+              "url": "https://search.bilibili.com/all?keyword=%E5%8D%97%E6%96%B9%E5%A4%9A%E5%9C%B0%E7%8E%B0%E5%86%B0%E9%9B%AA%E5%B8%A6%E5%90%8E%E5%B0%86%E8%BF%8E%E5%A4%A7%E5%9B%9E%E6%9A%96",
+              "meta": "B站热搜"
+            },
+            {
+              "title": "追觅商业版图为何急速收缩",
+              "url": "https://search.bilibili.com/all?keyword=%E8%BF%BD%E8%A7%85%E5%95%86%E4%B8%9A%E7%89%88%E5%9B%BE%E4%B8%BA%E4%BD%95%E6%80%A5%E9%80%9F%E6%94%B6%E7%BC%A9",
+              "meta": "B站热搜"
+            },
+            {
               "title": "曼联降级概率有多大",
               "url": "https://search.bilibili.com/all?keyword=%E6%9B%BC%E8%81%94%E9%99%8D%E7%BA%A7%E6%A6%82%E7%8E%87%E6%9C%89%E5%A4%9A%E5%A4%A7",
               "meta": "B站热搜"
             },
             {
-              "title": "AI偏离任务发展情感会失控吗",
-              "url": "https://search.bilibili.com/all?keyword=AI%E5%81%8F%E7%A6%BB%E4%BB%BB%E5%8A%A1%E5%8F%91%E5%B1%95%E6%83%85%E6%84%9F%E4%BC%9A%E5%A4%B1%E6%8E%A7%E5%90%97",
+              "title": "国产律政新剧有多敢拍",
+              "url": "https://search.bilibili.com/all?keyword=%E5%9B%BD%E4%BA%A7%E5%BE%8B%E6%94%BF%E6%96%B0%E5%89%A7%E6%9C%89%E5%A4%9A%E6%95%A2%E6%8B%8D",
               "meta": "B站热搜"
             },
             {
               "title": "毁灭博士在复联里战力如何",
               "url": "https://search.bilibili.com/all?keyword=%E6%AF%81%E7%81%AD%E5%8D%9A%E5%A3%AB%E5%9C%A8%E5%A4%8D%E8%81%94%E9%87%8C%E6%88%98%E5%8A%9B%E5%A6%82%E4%BD%95",
-              "meta": "B站热搜"
-            },
-            {
-              "title": "AL谈S16瑞士轮失利",
-              "url": "https://search.bilibili.com/all?keyword=AL%E8%B0%88S16%E7%91%9E%E5%A3%AB%E8%BD%AE%E5%A4%B1%E5%88%A9",
               "meta": "B站热搜"
             }
           ]
@@ -1328,37 +1338,52 @@
             {
               "title": "Anthropic Wants to End Humanity's Good Fortunes",
               "url": "https://simmsreeve.com/blog/lucky/",
-              "meta": "60 points · ISNIT"
+              "meta": "167 points · ISNIT"
             },
             {
               "title": "Brain adapts to robotic 'Third Thumb' almost instantly, study finds",
               "url": "https://www.cam.ac.uk/research/news/brain-adapts-to-robotic-third-thumb-almost-instantly-study-finds",
-              "meta": "141 points · frostbyte7"
+              "meta": "153 points · frostbyte7"
             },
             {
               "title": "GPT‑Ada helps physicists make progress on decades-old problems",
               "url": "https://openai.com/index/gpt-ada-physics/",
-              "meta": "70 points · chaos_emergent"
+              "meta": "80 points · chaos_emergent"
+            },
+            {
+              "title": "A Protein-Folding Expert Would Like a Word with Mathematicians",
+              "url": "https://www.quantamagazine.org/a-protein-folding-expert-would-like-a-word-with-mathematicians-20261214/",
+              "meta": "59 points · ourmandave"
             },
             {
               "title": "Darktable 5.8.0 Released",
               "url": "https://www.darktable.org/2026/12/darktable-5.8.0-released/",
-              "meta": "36 points · xiaoyu2006"
+              "meta": "49 points · xiaoyu2006"
+            },
+            {
+              "title": "The Anti-Singularity",
+              "url": "https://www.math.columbia.edu/~woit/wordpress/?p=16057",
+              "meta": "24 points · jjgreen"
             },
             {
               "title": "Working on Servo and improving the web platform for everyone",
               "url": "https://blogs.igalia.com/mrego/working-on-servo-and-improving-the-web-platform-for-everyone/",
-              "meta": "274 points · robin_reala"
+              "meta": "277 points · robin_reala"
+            },
+            {
+              "title": "ActionMeshV2: Self-Supervised 3D Shape Factorization for Long 4D Generation",
+              "url": "https://actionmeshv2.rsabathier.com/",
+              "meta": "87 points · lnyan"
             },
             {
               "title": "To Anthropic: \"Not a great way for paying back what you learned from others\"",
               "url": "https://twitter.com/arthurmensch/status/2134902728568774739",
-              "meta": "897 points · matthieu_bl"
+              "meta": "926 points · matthieu_bl"
             },
             {
-              "title": "OpenAI Voyager announced",
-              "url": "https://openai.com/index/voyager/",
-              "meta": "211 points · thm"
+              "title": "Formal Methods Theater",
+              "url": "https://buttondown.com/hillelwayne/archive/formal-methods-theater/",
+              "meta": "266 points · jgrodziski"
             }
           ]
         },
@@ -1367,29 +1392,54 @@
           "label": "New",
           "items": [
             {
-              "title": "South Korea's Plan to Keep Up in the A.I. Race: Free Access for Everyone",
-              "url": "https://www.nytimes.com/2026/12/15/world/asia/south-korea-ai-service.html",
-              "meta": "1 points · bookofjoe"
+              "title": "New LLM cuts energy use 96% and uses only 2.5 watts to produce 100 words/second",
+              "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/researchers-develop-energy-efficient-llm-that-cuts-energy-use-96-percent-and-uses-only-2-5-watts-to-produce-100-words-per-second-approach-ditches-matrix-multiplication-for-simpler-arithmetic-without-ai-gpus",
+              "meta": "2 points · cybermango"
             },
             {
-              "title": "Ant Design's Christmas Easter Egg (2018)",
-              "url": "https://github.com/ant-design/ant-design/issues/13098",
-              "meta": "1 points · i13e"
+              "title": "Scalable MatMul-free language modeling on neuromorphic hardware",
+              "url": "https://www.nature.com/articles/s43588-026-01089-4",
+              "meta": "1 points · Betelbuddy"
             },
             {
-              "title": "DevRel, Identity Standards and AI Agents with Dan Moore [video]",
-              "url": "https://www.youtube.com/watch?v=x3DrFJXFtd0",
-              "meta": "1 points · mooreds"
+              "title": "Time Machine",
+              "url": "https://maximilianmews.com/time-machine/",
+              "meta": "1 points · ximilian"
             },
             {
-              "title": "Pi Agent in Neovim Plugin",
-              "url": "https://github.com/yansh/pinvim",
-              "meta": "1 points · bholdr"
+              "title": "How New York City Was Mapped by Air in 1924",
+              "url": "https://www.bloomberg.com/news/features/2024-06-29/how-new-york-city-was-mapped-by-air-in-1924",
+              "meta": "1 points · gregsadetsky"
             },
             {
-              "title": "A.I. Is Slowing the Hiring of Young Workers",
-              "url": "https://www.nytimes.com/2026/12/21/business/economy/ai-job-market-young-workers.html",
-              "meta": "1 points · xnx"
+              "title": "The Forest Is Full of Dangers",
+              "url": "https://arudon.com/hub/the-forest-is-full-of-dangers",
+              "meta": "1 points · aarondong"
+            },
+            {
+              "title": "The Frontier Is Not What It Seems",
+              "url": "https://simmsreeve.com/blog/frontier/",
+              "meta": "1 points · jsty"
+            },
+            {
+              "title": "Show HN: Virtual Walk the Stanford Campus",
+              "url": "https://walkstanford.com",
+              "meta": "1 points · brianhama"
+            },
+            {
+              "title": "OS-test: test suites for POSIX operating systems, to compare differences and to",
+              "url": "https://sortix.org/os-test/",
+              "meta": "2 points · fanf2"
+            },
+            {
+              "title": "Show HN: Zero-upload PDF tools in the browser (merge, split, sign, compress)",
+              "url": "https://pdf.balgyeon.kr/",
+              "meta": "2 points · balgyeon"
+            },
+            {
+              "title": "Show HN: Native C++ Games from TypeScript",
+              "url": "https://sx.meltingpotgames.com/",
+              "meta": "2 points · ddtaylor"
             }
           ]
         },
@@ -1400,17 +1450,22 @@
             {
               "title": "MIT + NO CLAUDE License (MITNC-1.0)",
               "url": "https://github.com/the-shop/mitnc",
-              "meta": "2135 points · grej"
+              "meta": "2136 points · grej"
             },
             {
               "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
               "url": "https://news.ycombinator.com/item?id=50968353",
-              "meta": "1869 points · f6v"
+              "meta": "1870 points · f6v"
             },
             {
               "title": "Goodbye, Anthropic",
               "url": "https://verne.sh/goodbye-anthropic/",
-              "meta": "1624 points · v_e_r_n_e"
+              "meta": "1629 points · v_e_r_n_e"
+            },
+            {
+              "title": "Block Anthropic traffic from your websites",
+              "url": "https://github.com/LEXUGE/robotic",
+              "meta": "1601 points · ashbreaker"
             },
             {
               "title": "Don't pay Claude API rates",
@@ -1420,22 +1475,22 @@
             {
               "title": "To Anthropic: \"Not a great way for paying back what you learned from others\"",
               "url": "https://twitter.com/arthurmensch/status/2134902728568774739",
-              "meta": "897 points · matthieu_bl"
+              "meta": "926 points · matthieu_bl"
             },
             {
               "title": "It's already too late",
               "url": "https://geohot.github.io//blog/jekyll/update/2026/12/20/its-already-too-late.html",
-              "meta": "863 points · aghuang"
+              "meta": "864 points · aghuang"
             },
             {
               "title": "Tell HN: LinkedIn is resorting to fraud to sell premium",
               "url": "https://news.ycombinator.com/item?id=50968901",
-              "meta": "850 points · neya"
+              "meta": "851 points · neya"
             },
             {
               "title": "I got a live feed of everyone's Gemini chat titles",
               "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
-              "meta": "826 points · sdko"
+              "meta": "827 points · sdko"
             },
             {
               "title": "Cloudflare blocks users who try to avoid being fingerprinted",
@@ -1452,23 +1507,23 @@
     "metals": [
       {
         "name": "今日金价",
-        "sellPrice": "779.56",
-        "todayPrice": "782.56",
+        "sellPrice": "780.57",
+        "todayPrice": "783.57",
         "highPrice": "797.83",
         "lowPrice": "781.6",
         "unit": "元/克",
-        "updated": "2026-12-21 23:30:50",
+        "updated": "2026-12-21 23:45:22",
         "change": -8.47,
         "changePct": -1.07
       },
       {
         "name": "黄金价格",
-        "sellPrice": "779.56",
-        "todayPrice": "782.56",
+        "sellPrice": "780.57",
+        "todayPrice": "783.57",
         "highPrice": "797.83",
         "lowPrice": "781.6",
         "unit": "元/克",
-        "updated": "2026-12-21 23:30:50",
+        "updated": "2026-12-21 23:45:22",
         "change": -8.47,
         "changePct": -1.07
       },
@@ -1479,69 +1534,69 @@
         "highPrice": "793",
         "lowPrice": "781.6",
         "unit": "元/克",
-        "updated": "2026-12-21 23:30:50",
+        "updated": "2026-12-21 23:45:22",
         "change": -2.58,
         "changePct": -0.33
       },
       {
         "name": "黄金_T+D",
-        "sellPrice": "782.06",
-        "todayPrice": "782.69",
+        "sellPrice": "783.07",
+        "todayPrice": "783.99",
         "highPrice": "791",
         "lowPrice": "781.34",
         "unit": "元/克",
-        "updated": "2026-12-21 23:30:50",
+        "updated": "2026-12-21 23:45:22",
         "change": -2.58,
         "changePct": -0.33
       },
       {
         "name": "伦敦金(现货黄金)",
-        "sellPrice": "3617.54",
-        "todayPrice": "3617.89",
+        "sellPrice": "3624.05",
+        "todayPrice": "3624.4",
         "highPrice": "3689.74",
         "lowPrice": "3613.02",
         "unit": "美元/盎司",
-        "updated": "2026-12-21 23:30:50",
+        "updated": "2026-12-21 23:45:22",
         "change": -39.26,
         "changePct": -1.07
       },
       {
         "name": "纽约黄金(美国)",
-        "sellPrice": "3634.9",
-        "todayPrice": "3635.1",
+        "sellPrice": "3641.8",
+        "todayPrice": "3642",
         "highPrice": "3708",
         "lowPrice": "3629.4",
         "unit": "美元/盎司",
-        "updated": "2026-12-21 23:30:50",
+        "updated": "2026-12-21 23:45:22",
         "change": -39.26,
         "changePct": -1.07
       },
       {
         "name": "白银价格",
-        "sellPrice": "9.241",
-        "todayPrice": "9.341",
+        "sellPrice": "9.264",
+        "todayPrice": "9.364",
         "highPrice": "9.754",
         "lowPrice": "9.33",
         "unit": "元/克",
-        "updated": "2026-12-21 23:30:50"
+        "updated": "2026-12-21 23:45:22"
       },
       {
         "name": "铂金价格",
-        "sellPrice": "279.7",
-        "todayPrice": "281.2",
+        "sellPrice": "280.2",
+        "todayPrice": "281.7",
         "highPrice": "288.7",
-        "lowPrice": "281",
+        "lowPrice": "280.9",
         "unit": "元/克",
-        "updated": "2026-12-21 23:30:50"
+        "updated": "2026-12-21 23:45:22"
       },
       {
         "name": "钯金价格",
-        "sellPrice": "191.9",
-        "todayPrice": "193.4",
+        "sellPrice": "192.4",
+        "todayPrice": "193.9",
         "highPrice": "200",
         "lowPrice": "192",
         "unit": "元/克",
-        "updated": "2026-12-21 23:30:50"
+        "updated": "2026-12-21 23:45:22"
       }
     ],
     "stores": [
@@ -1788,6 +1843,38 @@
         "price": "6.4",
         "purity": "99.9%",
         "unit": "元/克"
+      }
+    ]
+  },
+  "silver": {
+    "date": "2026-12-21",
+    "items": [
+      {
+        "name": "国内银价",
+        "price": "10.03",
+        "unit": "元/克",
+        "change": -0.26,
+        "changePct": -2.53
+      },
+      {
+        "name": "国际银价",
+        "price": "41.98",
+        "unit": "美元/盎司",
+        "change": -0.9,
+        "changePct": -2.1
+      }
+    ]
+  },
+  "copper": {
+    "date": "2026-12-21",
+    "updated": "10:16:11",
+    "items": [
+      {
+        "name": "长江现货 1#铜",
+        "price": "97630",
+        "unit": "元/吨",
+        "change": 1390.0,
+        "changePct": 1.44
       }
     ]
   },

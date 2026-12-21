@@ -113,6 +113,20 @@ export interface GoldData {
   recycle: GoldRecycle[]
 }
 
+export interface MetalQuoteItem {
+  name: string
+  price: string
+  unit: string
+  change?: number
+  changePct?: number
+}
+
+export interface MetalQuoteData {
+  date?: string
+  updated?: string
+  items: MetalQuoteItem[]
+}
+
 export interface OilItem {
   name: string
   price: number
@@ -185,6 +199,8 @@ export interface Issue {
   weather?: WeatherCity[]
   channels?: Record<string, ChannelData>
   gold?: GoldData
+  silver?: MetalQuoteData
+  copper?: MetalQuoteData
   oil?: OilData
   exchange?: ExchangeData
 }

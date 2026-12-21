@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "generatedAt": "2026-12-21T23:31:03+08:00",
+  "generatedAt": "2026-12-21T23:45:45+08:00",
   "pools": {
     "duanzi": [
       {
@@ -357,32 +357,22 @@
     "changya": [
       {
         "category": "changya",
-        "title": "我会等",
-        "body": "原唱：承桓",
-        "meta": "翻唱：𝐸𝐶-𝑆𝐿蘑古力🍄 · 时长 0:18",
-        "extra": "我会等枯树生出芽\n开出新的花\n看着阳光刺破黑暗\n第一缕朝霞",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230329_1863620896_dc0e5cdd409d.mp3?auth_key=1798126263-0-0-53b84f3f5b79bb090991239d2afcdda5",
-        "link": "https://m.singduck.cn/user-piece/cont_QoM37qUJxRJg5ZR5U",
+        "title": "忘了",
+        "body": "原唱：周林枫",
+        "meta": "翻唱：四月是你的谎言. · 时长 0:29",
+        "extra": "你怎么忘了 你先说的爱我\n抽屉里放着 你送的音乐盒\n是不是快乐 全被你带走了\n还是 习惯 孤独 一个人的生活",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230321_1292844601_16be44a6442e.mp3?auth_key=1798127145-0-0-60837f6e5f549cd56b644fce95847cc7",
+        "link": "https://m.singduck.cn/user-piece/cont_OoC38kEclV2PHPw08",
         "linkLabel": "在线收听"
       },
       {
         "category": "changya",
-        "title": "一格格",
-        "body": "原唱：卫兰",
-        "meta": "翻唱：Faa · 时长 0:30",
-        "extra": "缠住吻住春风吹住我吗\n缠住吻住郁金香是你吗\n缠住吻住诗画歌颂爱吗\n拍祝福祝福恋爱定格",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230319_1676502390_c65abde47a17.mp3?auth_key=1798126263-0-0-ef4844454cddd0a746cfdaa6eb143f9e",
-        "link": "https://m.singduck.cn/user-piece/cont_jov3lixipX1myTZJ8",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "我记得",
-        "body": "原唱：赵雷",
-        "meta": "翻唱：小林不在！ · 时长 0:29",
-        "extra": "我带着比身体重的行李\n游入尼罗河底\n经过几道闪电 看到一堆光圈\n不确定是不是这里",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230314_1373045264_35525050a9ed.mp3?auth_key=1798126263-0-0-9791f61f82c8a3e83656aee44c52e13b",
-        "link": "https://m.singduck.cn/user-piece/cont_foh3CeIN82Vq2V1g8",
+        "title": "勇气大爆发",
+        "body": "原唱：土豆王国小乐队",
+        "meta": "翻唱：茉 莉 𝑺𝑵𝒁𝒀 • · 时长 0:34",
+        "extra": "心里种下一颗种子 哒啦滴哒啦\n他能实现小小愿望 有神奇魔法\n听说每个小孩都想要得到他\n准备好啦 哦哟 一起探索吧",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230315_1502712509_04eaa9e218a6.mp3?auth_key=1798127145-0-0-afe47a335c5df0124f92c423306b59bf",
+        "link": "https://m.singduck.cn/user-piece/cont_Koj3bFjg9iTHHFVwp",
         "linkLabel": "在线收听"
       },
       {
@@ -391,18 +381,28 @@
         "body": "原唱：G.E.M.邓紫棋",
         "meta": "翻唱：𝐇 𝐊𝐢𝐭𝐭𝐲. 油焖小大虾 · 时长 0:25",
         "extra": "花斑斑 留在爱你的路\n虔诚夙愿 来世路\n一念桃花因果渡",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230323_2005684361_ef28127350cc.mp3?auth_key=1798126263-0-0-73cc802b3789527426959ba868483c9d",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230323_2005684361_ef28127350cc.mp3?auth_key=1798127145-0-0-d8198cd5269e584b0a14fe87c018ddfd",
         "link": "https://m.singduck.cn/user-piece/cont_9o73vLjV8gBVXsaTK",
         "linkLabel": "在线收听"
       },
       {
         "category": "changya",
-        "title": "恶作剧",
-        "body": "原唱：王蓝茵",
-        "meta": "翻唱：𝑮𝑺_迷鹿_ · 时长 0:35",
-        "extra": "我想我会开始想念你\n可是我刚刚才遇见了你\n我怀疑这奇遇只是个恶作剧\n我想我已慢慢喜欢你",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/220929_965696173_b822a290c553.mp3?auth_key=1798126263-0-0-75714b1f43dd46a394b6577ad90195f5",
-        "link": "https://m.singduck.cn/user-piece/cont_toGZlBfZbukck2sHb",
+        "title": "一格格",
+        "body": "原唱：卫兰",
+        "meta": "翻唱：Faa · 时长 0:30",
+        "extra": "缠住吻住春风吹住我吗\n缠住吻住郁金香是你吗\n缠住吻住诗画歌颂爱吗\n拍祝福祝福恋爱定格",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230319_1676502390_c65abde47a17.mp3?auth_key=1798127145-0-0-610c72d5dac5f5c58cb7afb272843557",
+        "link": "https://m.singduck.cn/user-piece/cont_jov3lixipX1myTZJ8",
+        "linkLabel": "在线收听"
+      },
+      {
+        "category": "changya",
+        "title": "我会等",
+        "body": "原唱：承桓",
+        "meta": "翻唱：𝐸𝐶-𝑆𝐿蘑古力🍄 · 时长 0:18",
+        "extra": "我会等枯树生出芽\n开出新的花\n看着阳光刺破黑暗\n第一缕朝霞",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230329_1863620896_dc0e5cdd409d.mp3?auth_key=1798127145-0-0-69e0c7e8fc893d58a4fa019b13770e8e",
+        "link": "https://m.singduck.cn/user-piece/cont_QoM37qUJxRJg5ZR5U",
         "linkLabel": "在线收听"
       }
     ],
