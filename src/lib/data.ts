@@ -100,12 +100,34 @@ export async function loadLatestIssue(signal?: AbortSignal): Promise<Issue> {
   return issue
 }
 
-export async function loadLightPools(signal?: AbortSignal): Promise<LightPools> {
-  const pools = await getJson<unknown>('light.json', signal)
-  if (!isLightPools(pools)) {
-    throw new Error('随机盒子数据格式不正确')
+let lightPoolsCache: LightPools | null = null
+let lightPoolsRequest: Promise<LightPools> | null = null
+
+export function getCachedLightPools(date?: string): LightPools | null {
+  if (!lightPoolsCache) return null
+  if (date && lightPoolsCache.date !== date) return null
+  return lightPoolsCache
+}
+
+export function loadLightPools(date?: string): Promise<LightPools> {
+  const cached = getCachedLightPools(date)
+  if (cached) return Promise.resolve(cached)
+
+  if (!lightPoolsRequest) {
+    lightPoolsRequest = getJson<unknown>('light.json')
+      .then((pools) => {
+        if (!isLightPools(pools)) {
+          throw new Error('随机盒子数据格式不正确')
+        }
+        lightPoolsCache = pools
+        return pools
+      })
+      .finally(() => {
+        lightPoolsRequest = null
+      })
   }
-  return pools
+
+  return lightPoolsRequest
 }
 
 export function readCachedIssue(): Issue | null {

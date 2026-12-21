@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react'
 import { PageHeader } from '../components/PageHeader'
 import { JokeCard } from '../components/IssueSections'
 import { RandomBox } from '../components/RandomBox'
-import { loadLightPools } from '../lib/data'
+import { getCachedLightPools, loadLightPools } from '../lib/data'
 import type { LightPools } from '../lib/light'
 import type { Issue } from '../types'
 
 export function LightPage({ issue }: { issue: Issue }) {
-  const [pools, setPools] = useState<LightPools | null>(null)
-  const [poolLoading, setPoolLoading] = useState(true)
+  const cachedPools = getCachedLightPools(issue.date)
+  const [pools, setPools] = useState<LightPools | null>(cachedPools)
+  const [poolLoading, setPoolLoading] = useState(cachedPools === null)
   const [poolError, setPoolError] = useState('')
   const [joke, setJoke] = useState(issue.joke)
   const [jokeCursor, setJokeCursor] = useState(-1)
@@ -19,11 +20,20 @@ export function LightPage({ issue }: { issue: Issue }) {
   }, [issue.date, issue.joke.source, issue.joke.text])
 
   useEffect(() => {
+    const cached = getCachedLightPools(issue.date)
+    if (cached) {
+      setPools(cached)
+      setPoolError('')
+      setPoolLoading(false)
+      return
+    }
+
     let cancelled = false
+    setPools(null)
     setPoolLoading(true)
     setPoolError('')
 
-    loadLightPools()
+    loadLightPools(issue.date)
       .then((data) => {
         if (cancelled) return
         setPools(data)
@@ -40,7 +50,7 @@ export function LightPage({ issue }: { issue: Issue }) {
     return () => {
       cancelled = true
     }
-  }, [])
+  }, [issue.date])
 
   const jokes = pools?.pools.duanzi ?? []
   const cycleJoke = () => {

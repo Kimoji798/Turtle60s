@@ -11,6 +11,7 @@ import {
   loadArchiveIndex,
   loadArchiveIssue,
   loadLatestIssue,
+  loadLightPools,
   cacheIssue,
   readCachedIssue,
 } from './lib/data'
@@ -126,6 +127,7 @@ export default function App() {
         latestRef.current = issue
         cacheIssue(issue)
         setLatest(issue)
+        void loadLightPools(issue.date).catch(() => undefined)
         setToday(todayInShanghai())
         setError('')
 
@@ -157,6 +159,10 @@ export default function App() {
   useEffect(() => {
     void refreshLatest(false)
   }, [refreshLatest])
+
+  useEffect(() => {
+    void loadLightPools().catch(() => undefined)
+  }, [])
 
   // The page itself also keeps an eye on the source after 7:00, so an open
   // PWA updates even if a push was missed or the phone was already unlocked.
