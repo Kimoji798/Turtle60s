@@ -64,6 +64,26 @@ WEATHER_CITIES = (
 LIGHT_POOL_FILE = DATA_DIR / "light.json"
 CHEMISTRY_POOL_FILE = Path(__file__).resolve().parent / "chemistry_pool.json"
 LIGHT_POOL_SIZE = 6
+CHANGYA_SEEDS = (
+    "7o62vihNpccBDyDPv",
+    "7onVzoWsr2m12T3Jn",
+    "9o73vLjV8gBVXsaTK",
+    "bop2h0lm9HqkTZk5l",
+    "foh3CeIN82Vq2V1g8",
+    "fop3CRU0CDDRVZyRv",
+    "Io82fiEPMZXca3L2h",
+    "jov3lixipX1myTZJ8",
+    "Ko-3CFC4SwwgPVkad",
+    "Koj3bFjg9iTHHFVwp",
+    "OoC38kEclV2PHPw08",
+    "QoM37qUJxRJg5ZR5U",
+    "roz2SJYV8oy0sNHPl",
+    "SoO36F74v12acJg5z",
+    "SoQJ9cKu61FJ1Vwc7",
+    "Soz3xRz1f230H3ws6",
+    "toGZlBfZbukck2sHb",
+    "WoENz0IiQVX1PLJs7",
+)
 COLOR_SEEDS = (
     ("松绿", "#1F6F5C"),
     ("珊瑚", "#D86A4A"),
@@ -798,26 +818,25 @@ def format_changya_duration(value: object) -> str:
     return f"{seconds // 60}:{seconds % 60:02d}"
 
 
-def normalize_changya_item(data: object) -> dict | None:
-    if not isinstance(data, dict):
-        return None
-    user = data.get("user") if isinstance(data.get("user"), dict) else {}
-    song = data.get("song") if isinstance(data.get("song"), dict) else {}
-    audio = data.get("audio") if isinstance(data.get("audio"), dict) else {}
-    if not isinstance(user, dict) or not isinstance(song, dict) or not isinstance(audio, dict):
+def normalize_changya_piece(item: object) -> dict | None:
+    if not isinstance(item, dict):
         return None
 
-    title = clean_inline(song.get("name")) or "唱鸭随机翻唱"
-    singer = clean_inline(song.get("singer"))
-    nickname = clean_inline(user.get("nickname"))
-    duration = format_changya_duration(audio.get("duration"))
+    title = clean_inline(item.get("songName")) or "唱鸭随机翻唱"
+    singer = clean_inline(item.get("artist"))
+    nickname = clean_inline(item.get("nickname"))
+    duration = format_changya_duration(item.get("audioDuration"))
     lyrics = [
         clean_text(line)
-        for line in (song.get("lyrics") if isinstance(song.get("lyrics"), list) else [])
+        for line in str(item.get("lyric") or "").splitlines()
         if clean_text(line)
     ][:4]
-    audio_url = https_url(audio.get("url"))
-    link = parse_url(audio.get("link"))
+    audio_value = item.get("audioUrl") or item.get("originAudioUrl") or item.get("recordUrl")
+    if isinstance(audio_value, str):
+        audio_value = urllib.parse.unquote(audio_value)
+    audio_url = https_url(audio_value)
+    ugc_id = clean_inline(item.get("ugcId"))
+    link = f"https://m.singduck.cn/user-piece/cont_{ugc_id}" if ugc_id else None
 
     meta = " · ".join(
         part
@@ -828,7 +847,7 @@ def normalize_changya_item(data: object) -> dict | None:
         if part
     )
 
-    item = {
+    light_item = {
         "category": "changya",
         "title": title,
         "body": f"原唱：{singer}" if singer else "随机翻唱",
@@ -838,32 +857,56 @@ def normalize_changya_item(data: object) -> dict | None:
         "link": link,
         "linkLabel": "在线收听" if link else None,
     }
-    return {key: value for key, value in item.items() if value is not None}
+    return {key: value for key, value in light_item.items() if value is not None}
 
 
-def fetch_changya_pool(count: int = 4) -> list[dict]:
+def fetch_changya_pool(target: dt.date, count: int = 4) -> list[dict]:
     pool: list[dict] = []
     seen: set[str] = set()
-    attempts = 0
+    start = target.toordinal() % len(CHANGYA_SEEDS)
 
-    while len(pool) < count and attempts < count * 2:
-        attempts += 1
+    for offset in range(len(CHANGYA_SEEDS)):
+        if len(pool) >= count:
+            break
+        seed = CHANGYA_SEEDS[(start + offset) % len(CHANGYA_SEEDS)]
         try:
             raw = http_get(
-                f"{API_BASE}/v2/changya?encoding=json",
-                accept="application/json",
+                f"https://m.singduck.cn/user-piece/cont_{seed}",
+                accept="text/html",
                 timeout=30,
-                retries=0,
+                retries=1,
+                headers={
+                    "User-Agent": BROWSER_USER_AGENT,
+                    "Referer": "https://m.singduck.cn/",
+                },
             )
-            payload = json.loads(raw.decode("utf-8-sig"))
-            data = payload.get("data") if isinstance(payload, dict) else None
-            item = normalize_changya_item(data)
-            if item is None:
-                raise ValueError("唱鸭返回格式不正确")
-            key = str(item.get("link") or item.get("audioUrl") or item.get("title") or "")
-            if key and key not in seen:
-                seen.add(key)
-                pool.append(item)
+            html_text = raw.decode("utf-8", errors="replace")
+            match = re.search(
+                r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>',
+                html_text,
+                re.DOTALL,
+            )
+            if not match:
+                raise ValueError("唱鸭页面没有 NEXT_DATA")
+            page = json.loads(match.group(1))
+            pieces = (
+                page.get("props", {}).get("pageProps", {}).get("pieces")
+                if isinstance(page, dict)
+                else None
+            )
+            if not isinstance(pieces, list):
+                raise ValueError("唱鸭 pieces 格式不正确")
+            indices = pick_pool_indices(len(pieces), target, 97 + offset, count - len(pool))
+            for index in indices:
+                item = normalize_changya_piece(pieces[index])
+                if item is None:
+                    continue
+                key = str(item.get("link") or item.get("audioUrl") or item.get("title") or "")
+                if key and key not in seen:
+                    seen.add(key)
+                    pool.append(item)
+                    if len(pool) >= count:
+                        break
         except (
             urllib.error.HTTPError,
             urllib.error.URLError,
@@ -871,8 +914,7 @@ def fetch_changya_pool(count: int = 4) -> list[dict]:
             OSError,
             ValueError,
         ) as error:
-            print(f"唱鸭接口第 {attempts} 次取池失败（{type(error).__name__}）。", flush=True)
-        time.sleep(0.8)
+            print(f"唱鸭页面取池失败（{type(error).__name__}）。", flush=True)
 
     return pool
 
@@ -1061,7 +1103,7 @@ def build_light_pool(target: dt.date) -> dict:
     except (OSError, ValueError, TypeError) as error:
         print(f"化学池不可用（{type(error).__name__}）。", flush=True)
 
-    pools["changya"] = fetch_changya_pool()
+    pools["changya"] = fetch_changya_pool(target)
 
     return {
         "date": target.isoformat(),

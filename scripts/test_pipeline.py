@@ -137,6 +137,25 @@ class PipelineTests(unittest.TestCase):
             "https://bing.com/th?id=OHR.BNPsunrise_ZH-CN_UHD.jpg",
         )
 
+    def test_changya_piece_parser(self) -> None:
+        item = {
+            "songName": "测试歌",
+            "artist": "原唱者",
+            "nickname": "翻唱者",
+            "audioDuration": 29183,
+            "lyric": "第一行\n第二行",
+            "audioUrl": "http%3A%2F%2Fexample.com%2Fa.mp3%3Fx%3D1",
+            "ugcId": "abc",
+        }
+        result = fetch_issue.normalize_changya_piece(item)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["title"], "测试歌")
+        self.assertEqual(result["body"], "原唱：原唱者")
+        self.assertIn("时长 0:29", result["meta"])
+        self.assertEqual(result["audioUrl"], "https://example.com/a.mp3?x=1")
+        self.assertEqual(result["link"], "https://m.singduck.cn/user-piece/cont_abc")
+        self.assertEqual(result["extra"], "第一行\n第二行")
+
     def test_weather_parser_picks_todays_forecast(self) -> None:
         city = {"name": "绥德", "province": "陕西省", "city": "榆林市", "county": "绥德县"}
         payload = {

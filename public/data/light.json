@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "generatedAt": "2026-12-21T21:42:11+08:00",
+  "generatedAt": "2026-12-21T21:44:27+08:00",
   "pools": {
     "duanzi": [
       {
@@ -218,7 +218,48 @@
         "meta": "互联网整活文案"
       }
     ],
-    "changya": [],
+    "changya": [
+      {
+        "category": "changya",
+        "title": "一格格",
+        "body": "原唱：卫兰",
+        "meta": "翻唱：Faa · 时长 0:30",
+        "extra": "缠住吻住春风吹住我吗\n缠住吻住郁金香是你吗\n缠住吻住诗画歌颂爱吗\n拍祝福祝福恋爱定格",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230319_1676502390_c65abde47a17.mp3?auth_key=1798119867-0-0-17dff08469e53505aa67bb1ad5b21184",
+        "link": "https://m.singduck.cn/user-piece/cont_jov3lixipX1myTZJ8",
+        "linkLabel": "在线收听"
+      },
+      {
+        "category": "changya",
+        "title": "爱如火",
+        "body": "原唱：那艺娜",
+        "meta": "翻唱：逃离德令哈💢 · 时长 0:21",
+        "extra": "心在跳是爱情如烈火\n你在笑疯狂的人是我\n爱如火会温暖了心窝\n我看见爱的火焰闪烁",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230301_1388528688_c7dc5bb7f09b.mp3?auth_key=1798119867-0-0-1df968daab18f0a3db91013f9ab7bdf1",
+        "link": "https://m.singduck.cn/user-piece/cont_bop2h0lm9HqkTZk5l",
+        "linkLabel": "在线收听"
+      },
+      {
+        "category": "changya",
+        "title": "恶作剧",
+        "body": "原唱：王蓝茵",
+        "meta": "翻唱：𝑮𝑺_迷鹿_ · 时长 0:35",
+        "extra": "我想我会开始想念你\n可是我刚刚才遇见了你\n我怀疑这奇遇只是个恶作剧\n我想我已慢慢喜欢你",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/220929_965696173_b822a290c553.mp3?auth_key=1798119867-0-0-e6463aaad3657765305aa480b6618b3c",
+        "link": "https://m.singduck.cn/user-piece/cont_toGZlBfZbukck2sHb",
+        "linkLabel": "在线收听"
+      },
+      {
+        "category": "changya",
+        "title": "勇气大爆发",
+        "body": "原唱：土豆王国小乐队",
+        "meta": "翻唱：茉 莉 𝑺𝑵𝒁𝒀 • · 时长 0:34",
+        "extra": "心里种下一颗种子 哒啦滴哒啦\n他能实现小小愿望 有神奇魔法\n听说每个小孩都想要得到他\n准备好啦 哦哟 一起探索吧",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230315_1502712509_04eaa9e218a6.mp3?auth_key=1798119867-0-0-3bf4db7ad19560229366c22052f46afd",
+        "link": "https://m.singduck.cn/user-piece/cont_Koj3bFjg9iTHHFVwp",
+        "linkLabel": "在线收听"
+      }
+    ],
     "color": [
       {
         "category": "color",
