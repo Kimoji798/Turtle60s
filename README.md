@@ -4,6 +4,8 @@
 
 它是可以添加到 iPhone 主屏幕的 PWA，也是每天早上的 Server酱 微信提醒。
 
+线上地址：<https://kimoji798.github.io/Turtle60s/>
+
 ![Turtle60s 手机预览](docs/preview.png)
 
 ## 现在有什么
