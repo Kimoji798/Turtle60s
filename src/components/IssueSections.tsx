@@ -1,6 +1,6 @@
 import type { Issue, Story } from '../types'
 import { formatHotValue } from '../lib/format'
-import { ArrowUpRightIcon } from './Icons'
+import { ArrowUpRightIcon, RefreshIcon } from './Icons'
 
 export function DigestCard({ issue }: { issue: Issue }) {
   return (
@@ -140,7 +140,21 @@ export function WeiboSection({ items }: WeiboSectionProps) {
   )
 }
 
-export function JokeCard({ issue }: { issue: Issue }) {
+interface JokeCardProps {
+  text: string
+  source: string
+  refreshing?: boolean
+  error?: string
+  onRefresh?: () => void
+}
+
+export function JokeCard({
+  text,
+  source,
+  refreshing = false,
+  error,
+  onRefresh,
+}: JokeCardProps) {
   return (
     <section className="panel joke-panel" aria-labelledby="joke-title">
       <header className="panel-head panel-head-tight">
@@ -150,15 +164,34 @@ export function JokeCard({ issue }: { issue: Issue }) {
             每日段子
           </h2>
         </div>
+        {onRefresh ? (
+          <button
+            type="button"
+            className="pill joke-refresh"
+            onClick={onRefresh}
+            disabled={refreshing}
+          >
+            <RefreshIcon
+              className={refreshing ? 'is-spinning' : undefined}
+              size={14}
+            />
+            {refreshing ? '正在换…' : '换一条'}
+          </button>
+        ) : null}
       </header>
 
-      <blockquote className="joke-quote">
+      <blockquote className="joke-quote" aria-live="polite">
         <span className="joke-mark" aria-hidden="true">
           “
         </span>
-        <p>{issue.joke.text}</p>
+        <p>{text}</p>
       </blockquote>
-      <p className="joke-source">{issue.joke.source}</p>
+      <p className="joke-source">{source}</p>
+      {error ? (
+        <p className="joke-error" role="status">
+          {error}
+        </p>
+      ) : null}
     </section>
   )
 }

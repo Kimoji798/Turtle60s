@@ -3,9 +3,8 @@ import {
   ArchiveSheet,
   InstallSheet,
 } from './components/Sheets'
-import { IssueFooter } from './components/IssueFooter'
-import { IssueHero, IssueNotice } from './components/IssueHeader'
-import { DigestCard, JokeCard, StorySection, WeiboSection } from './components/IssueSections'
+import { BottomNav } from './components/BottomNav'
+import { IssueNotice } from './components/IssueHeader'
 import { ErrorScreen, LoadingScreen } from './components/Screens'
 import { TopBar } from './components/TopBar'
 import {
@@ -17,6 +16,11 @@ import {
 } from './lib/data'
 import { dateLabel, hourInShanghai, todayInShanghai } from './lib/dates'
 import { buildCopyText } from './lib/format'
+import { useHashRoute } from './lib/routing'
+import { LightPage } from './pages/LightPage'
+import { MorePage } from './pages/MorePage'
+import { NewsPage } from './pages/NewsPage'
+import { TodayPage } from './pages/TodayPage'
 import type { ArchiveEntry, ArchiveIndex, Issue } from './types'
 
 type Sheet = 'archive' | 'install' | null
@@ -74,6 +78,7 @@ export default function App() {
   const [toast, setToast] = useState('')
   const [standalone, setStandalone] = useState(detectStandalone)
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null)
+  const route = useHashRoute()
 
   const latestRef = useRef<Issue | null>(initialIssue)
   const viewDateRef = useRef<string | null>(null)
@@ -201,11 +206,25 @@ export default function App() {
   const displayedIssue = isArchive && archiveIssue ? archiveIssue : latest
   const isToday = displayedIssue?.date === today
 
+  const pageLabel =
+    route.page === 'news'
+      ? '资讯'
+      : route.page === 'light'
+        ? '轻松'
+        : route.page === 'more'
+          ? '更多'
+          : null
+
   useEffect(() => {
-    if (displayedIssue) {
-      document.title = `${dateLabel(displayedIssue.date)} · Turtle60s`
-    }
-  }, [displayedIssue])
+    window.scrollTo(0, 0)
+  }, [route.page, route.newsSection])
+
+  useEffect(() => {
+    if (!displayedIssue) return
+    document.title = pageLabel
+      ? `${pageLabel} · ${dateLabel(displayedIssue.date)} · Turtle60s`
+      : `${dateLabel(displayedIssue.date)} · Turtle60s`
+  }, [displayedIssue, pageLabel])
 
   const archiveEntries = useMemo<ArchiveEntry[]>(() => {
     const entries = archiveIndex?.issues ?? []
@@ -345,7 +364,7 @@ export default function App() {
 
   return (
     <div className="app-shell">
-      <div className="page">
+      <div className={`page ${displayedIssue ? 'page-with-nav' : ''}`}>
         {initialLoading && !displayedIssue ? (
           <LoadingScreen />
         ) : error && !displayedIssue ? (
@@ -364,8 +383,6 @@ export default function App() {
               onBackToLatest={backToLatest}
             />
 
-            <IssueHero issue={displayedIssue} today={today} isArchive={isArchive} />
-
             <IssueNotice
               isArchive={isArchive}
               isToday={Boolean(isToday)}
@@ -373,34 +390,33 @@ export default function App() {
               onBackToLatest={backToLatest}
             />
 
-            <main>
-              <DigestCard issue={displayedIssue} />
-
-              <StorySection
-                kicker="02 / CHINA"
-                title="国内新闻"
-                stories={displayedIssue.domestic}
-                emptyText="国内新闻暂时没有拿到，晚点刷新看看。"
+            {route.page === 'today' ? (
+              <TodayPage
+                issue={displayedIssue}
+                today={today}
+                isArchive={isArchive}
+                onCopy={() => void handleCopy()}
               />
+            ) : null}
 
-              <StorySection
-                kicker="03 / WORLD"
-                title="国外新闻"
-                stories={displayedIssue.international}
-                emptyText="国外新闻暂时没有拿到，晚点刷新看看。"
+            {route.page === 'news' ? (
+              <NewsPage
+                issue={displayedIssue}
+                section={route.newsSection ?? 'domestic'}
               />
+            ) : null}
 
-              <WeiboSection items={displayedIssue.weibo} />
+            {route.page === 'light' ? <LightPage issue={displayedIssue} /> : null}
 
-              <JokeCard issue={displayedIssue} />
-
-              <IssueFooter
+            {route.page === 'more' ? (
+              <MorePage
                 issue={displayedIssue}
                 standalone={standalone}
                 onCopy={() => void handleCopy()}
                 onInstall={() => void handleInstall()}
+                onOpenArchive={openArchive}
               />
-            </main>
+            ) : null}
           </>
         ) : (
           <ErrorScreen
@@ -410,6 +426,10 @@ export default function App() {
           />
         )}
       </div>
+
+      {displayedIssue ? (
+        <BottomNav page={route.page} newsSection={route.newsSection} />
+      ) : null}
 
       {sheet === 'archive' ? (
         <ArchiveSheet

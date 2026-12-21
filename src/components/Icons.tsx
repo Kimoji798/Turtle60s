@@ -175,3 +175,41 @@ export function PageArrowIcon(props: IconProps) {
     </StrokeIcon>
   )
 }
+
+export function TodayIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <rect x="4" y="5" width="16" height="15" rx="3" />
+      <path d="M8 3v4M16 3v4M4 10h16" />
+      <path d="M8.2 14.3h.01M12 14.3h.01M15.8 14.3h.01M8.2 17.4h.01M12 17.4h.01" />
+    </StrokeIcon>
+  )
+}
+
+export function NewsIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M5 5.5h11.5A2.5 2.5 0 0 1 19 8v10.5H6.5A2.5 2.5 0 0 1 4 16V6.5a1 1 0 0 1 1-1z" />
+      <path d="M7 9h6M7 12h6M7 15h3.5" />
+    </StrokeIcon>
+  )
+}
+
+export function SparkIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="m11 3.5 1.6 4.4L17 9.5l-4.4 1.6L11 15.5l-1.6-4.4L5 9.5l4.4-1.6L11 3.5z" />
+      <path d="m18.3 14.2.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7.7-1.9z" />
+    </StrokeIcon>
+  )
+}
+
+export function MoreIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <circle cx="5" cy="12" r="1.1" />
+      <circle cx="12" cy="12" r="1.1" />
+      <circle cx="19" cy="12" r="1.1" />
+    </StrokeIcon>
+  )
+}
