@@ -6,8 +6,23 @@
     <meta name="description" content="Turtle60s：每天一分钟，看看今天发生了什么。" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="theme-color" content="#FF8C00" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="format-detection" content="telephone=no" />
+    <script>
+      (function () {
+        try {
+          var theme = window.localStorage.getItem('turtle60s:theme');
+          theme = theme === 'dark' ? 'dark' : 'light';
+          document.documentElement.dataset.theme = theme;
+          if (theme === 'dark') {
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#0d120f');
+          }
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
 
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />

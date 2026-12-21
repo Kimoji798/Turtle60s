@@ -1,4 +1,6 @@
+import type { CSSProperties } from 'react'
 import type { Issue } from '../types'
+import { dailyThemeFor } from '../lib/dailyTheme'
 import { dateLabel } from '../lib/dates'
 
 interface IssueHeroProps {
@@ -9,12 +11,19 @@ interface IssueHeroProps {
 
 export function IssueHero({ issue, today, isArchive }: IssueHeroProps) {
   const isToday = issue.date === today
+  const dailyTheme = dailyThemeFor(issue.date)
+  const dailyStyle = {
+    '--day-date-light': dailyTheme.date,
+    '--day-date-dark': dailyTheme.dateDark,
+  } as CSSProperties
 
   return (
     <section className="hero" aria-label="日报日期">
       <div className="hero-top">
         <div className="hero-copy">
-          <h1 className="hero-date">{dateLabel(issue.date)}</h1>
+          <h1 className="hero-date" style={dailyStyle}>
+            {dateLabel(issue.date)}
+          </h1>
           <p className="hero-sub">
             {issue.weekday}
             {issue.lunar ? <span> · {issue.lunar}</span> : null}

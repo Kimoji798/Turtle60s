@@ -1,12 +1,17 @@
-import { TurtleMark } from './Icons'
+import { MoonIcon, SunIcon, TurtleMark } from './Icons'
+import type { Theme } from '../lib/theme'
 
 interface TopBarProps {
+  theme: Theme
   viewingArchive: boolean
+  onToggleTheme: () => void
   onBackToLatest: () => void
 }
 
 export function TopBar({
+  theme,
   viewingArchive,
+  onToggleTheme,
   onBackToLatest,
 }: TopBarProps) {
   return (
@@ -18,13 +23,22 @@ export function TopBar({
         </span>
       </div>
 
-      {viewingArchive ? (
-        <div className="topbar-actions">
+      <div className="topbar-actions">
+        {viewingArchive ? (
           <button type="button" className="pill pill-strong" onClick={onBackToLatest}>
             回到最新
           </button>
-        </div>
-      ) : null}
+        ) : null}
+        <button
+          type="button"
+          className="icon-button theme-toggle"
+          onClick={onToggleTheme}
+          aria-label={theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
+          title={theme === 'dark' ? '切换到浅色主题' : '切换到深色主题'}
+        >
+          {theme === 'dark' ? <SunIcon size={18} /> : <MoonIcon size={18} />}
+        </button>
+      </div>
     </header>
   )
 }

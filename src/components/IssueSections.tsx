@@ -1,10 +1,22 @@
+import type { CSSProperties } from 'react'
 import type { Issue, Story } from '../types'
+import { dailyThemeFor } from '../lib/dailyTheme'
 import { formatHotValue } from '../lib/format'
 import { ArrowUpRightIcon, RefreshIcon } from './Icons'
 
 export function DigestCard({ issue }: { issue: Issue }) {
+  const dailyTheme = dailyThemeFor(issue.date)
+  const dailyStyle = {
+    '--digest-start': dailyTheme.card,
+    '--digest-end': dailyTheme.deep,
+  } as CSSProperties
+
   return (
-    <section className="panel digest-panel" aria-labelledby="digest-title">
+    <section
+      className="panel digest-panel"
+      aria-labelledby="digest-title"
+      style={dailyStyle}
+    >
       <header className="panel-head">
         <div>
           <h2 id="digest-title" className="panel-title">

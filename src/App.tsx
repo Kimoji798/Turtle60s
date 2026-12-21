@@ -17,12 +17,14 @@ import {
 } from './lib/data'
 import { dateLabel, hourInShanghai, todayInShanghai } from './lib/dates'
 import { buildCopyText } from './lib/format'
+import { applyTheme, getTheme } from './lib/theme'
 import { useHashRoute } from './lib/routing'
 import { LifePage } from './pages/LifePage'
 import { LightPage } from './pages/LightPage'
 import { MorePage } from './pages/MorePage'
 import { NewsPage } from './pages/NewsPage'
 import { TodayPage } from './pages/TodayPage'
+import type { Theme } from './lib/theme'
 import type { ArchiveEntry, ArchiveIndex, Issue } from './types'
 
 type Sheet = 'archive' | 'install' | null
@@ -81,6 +83,7 @@ export default function App() {
   const [standalone, setStandalone] = useState(detectStandalone)
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null)
   const route = useHashRoute()
+  const [theme, setTheme] = useState<Theme>(() => getTheme())
 
   const latestRef = useRef<Issue | null>(initialIssue)
   const viewDateRef = useRef<string | null>(null)
@@ -359,6 +362,14 @@ export default function App() {
     }
   }, [installPrompt])
 
+  useEffect(() => {
+    applyTheme(theme)
+  }, [theme])
+
+  const toggleTheme = useCallback(() => {
+    setTheme((current) => (current === 'dark' ? 'light' : 'dark'))
+  }, [])
+
   const sheetOpen = sheet !== null
 
   useEffect(() => {
@@ -392,7 +403,9 @@ export default function App() {
         ) : displayedIssue ? (
           <>
             <TopBar
+              theme={theme}
               viewingArchive={isArchive}
+              onToggleTheme={toggleTheme}
               onBackToLatest={backToLatest}
             />
 
