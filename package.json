@@ -1,0 +1,36 @@
+{
+  "name": "turtle60s",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A personal morning brief PWA: 60-second news, China, world, Weibo trends and a daily joke.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "data": "python3 scripts/fetch_issue.py",
+    "data:once": "python3 scripts/fetch_issue.py --once",
+    "notify": "python3 scripts/notify.py",
+    "notify:dry": "python3 scripts/notify.py --dry-run",
+    "test:data": "python3 scripts/test_pipeline.py"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-build": "^7.4.1",
+    "workbox-window": "^7.4.1"
+  },
+  "packageManager": "pnpm@11.28.5",
+  "engines": {
+    "node": ">=22"
+  }
+}

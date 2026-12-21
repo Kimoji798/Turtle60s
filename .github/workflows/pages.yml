@@ -1,0 +1,110 @@
+name: Turtle60s Pages
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    # 06:50 Asia/Shanghai. The fetch step waits for today's digest, then the
+    # notify step holds the message until 07:00 unless the source arrives later.
+    - cron: "50 22 * * *"
+  workflow_dispatch:
+    inputs:
+      notify:
+        description: "发送一条 Server酱 测试推送"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || '/Turtle60s/' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://kimoji798.github.io/Turtle60s/' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Fetch and save today's issue
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python scripts/fetch_issue.py --max-wait-minutes 350 --poll-seconds 600
+          else
+            python scripts/fetch_issue.py --once
+          fi
+
+      - name: Commit daily data
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data
+          if ! git diff --cached --quiet; then
+            DATE=$(python -c "import json; print(json.load(open('public/data/latest.json'))['date'])")
+            git commit -m "chore: publish daily issue ${DATE}"
+          fi
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run data checks
+        run: python scripts/test_pipeline.py
+
+      - name: Build
+        run: pnpm build
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Send WeChat notification
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.notify)
+        env:
+          SERVERCHAN_SENDKEY: ${{ secrets.SERVERCHAN_SENDKEY }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            python scripts/notify.py --not-before 07:00
+          else
+            python scripts/notify.py
+          fi

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#174A3A"/>
+  <g>
+    <path d="M112 286C77 275 56 257 36 247C64 252 88 252 119 262Z" fill="#F8F1E3"/>
+    <ellipse cx="168" cy="158" rx="49" ry="27" transform="rotate(-32 168 158)" fill="#F8F1E3"/>
+    <ellipse cx="168" cy="397" rx="49" ry="27" transform="rotate(32 168 397)" fill="#F8F1E3"/>
+    <ellipse cx="334" cy="158" rx="44" ry="24" transform="rotate(28 334 158)" fill="#F8F1E3"/>
+    <ellipse cx="334" cy="396" rx="44" ry="24" transform="rotate(-28 334 396)" fill="#F8F1E3"/>
+    <ellipse cx="246" cy="271" rx="158" ry="126" fill="#F8F1E3" stroke="#174A3A" stroke-width="9"/>
+    <g fill="none" stroke="#174A3A" stroke-linecap="round" stroke-linejoin="round" opacity=".28">
+      <path d="M367 271L306.5 375.8L185.5 375.8L125 271L185.5 166.2L306.5 166.2Z" stroke-width="8"/>
+      <path d="M246 271L367 271M246 271L306.5 375.8M246 271L185.5 375.8M246 271L125 271M246 271L185.5 166.2M246 271L306.5 166.2" stroke-width="6"/>
+    </g>
+    <circle cx="246" cy="271" r="96" fill="#D86A4A"/>
+    <text x="246" y="322" text-anchor="middle" font-family="Avenir Next, Arial Rounded MT Bold, Helvetica Neue, sans-serif" font-size="146" font-weight="800" letter-spacing="-5" fill="#F8F1E3">60</text>
+    <circle cx="423" cy="218" r="55" fill="#F8F1E3"/>
+    <circle cx="441" cy="201" r="8.5" fill="#174A3A"/>
+  </g>
+</svg>

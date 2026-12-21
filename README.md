@@ -1,0 +1,264 @@
+# Turtle60s
+
+一个人的晨间早报：每天一分钟，看今日 60 秒、国内新闻、国外新闻、微博热榜和一条段子。
+
+它是可以添加到 iPhone 主屏幕的 PWA，也是每天早上的 Server酱 微信提醒。
+
+![Turtle60s 手机预览](docs/preview.png)
+
+## 现在有什么
+
+- 今日 60 秒（15 条）
+- 国内新闻 / 国外新闻（各 6 条，带来源与原文链接）
+- 微博热榜 Top 10
+- 每日段子
+- 往期列表（从上线当天开始逐日积累）
+- 复制本期文字
+- 添加到主屏幕引导
+- 离线可读最近一期
+- 数据源本次的抓取状态
+
+页面固定一个地址，每天内容自动更新，不做登录和多用户。
+
+## 更新时间核查：不能固定 7 点盲推
+
+这是这个项目里最重要的一条。
+
+我核查的是准备接入的 **60s 公开源**（不是某个微信群里某个人的手工发帖时间，那个无法访问）。
+
+- [60s 项目官方说明](https://github.com/vikiboss/60s)：数据来自微信公众号，**每半小时自动尝试更新，正常情况下最晚上午 10 点完成**。
+- 抽查 2026 年 11 月至 12 月的 16 个日期，60s 内容生成时间从 **05:30 到 12:38** 不等，其中 **10 个晚于 07:00**。
+- 结论：**不存在一个每天固定的“60s 更新时间”**。如果硬在 7 点推送，有时只能拿到昨天的内容，和“要在他更新之后再推”冲突。
+
+所以实际策略是：
+
+```text
+每天 06:50 启动
+  → 检查今天有没有新的 60s
+  → 没有：继续等
+  → 有：更新页面、部署
+  → 不早于 07:00 发微信
+  → 如果源站 7 点之后才更新，就等它出现后立即补推
+```
+
+具体来说：
+
+- 如果源站 7 点前已完成更新，微信会在 **7 点左右**收到；
+- 如果源站 7 点后才更新，页面和微信推送会顺延到当天内容出现之后；
+- 如果到 12:40 仍没有当天内容，当天不会推旧内容冒充新内容；
+- 页面在等待期间显示最近一期，并明确提示“今天的内容还没更新”。
+
+GitHub Actions 的定时任务本身也有启动延迟（常见几分钟，偶尔更久）；如果要求精确到秒，需要换用独立服务器定时任务。当前版本优先保证“不早于更新”和“有当天内容才推”。
+
+## 数据来源
+
+| 内容 | 来源 | 说明 |
+| --- | --- | --- |
+| 今日 60 秒 | [60s API](https://github.com/vikiboss/60s) | 优先走 API；API 限流时改用 60s 官方静态仓库，仍要求日期是当天 |
+| 微博热榜 | 60s API `/v2/weibo`，备用 NewsNow | 取前 10 条；备用结果可能没有热度值 |
+| 每日段子 | 60s API `/v2/duanzi` | 失败或重复时用本地段子库 |
+| 国内新闻 | 中国新闻网 RSS、界面新闻 RSS | 合并、去重后取 6 条 |
+| 国外新闻 | 中国新闻网·国际 RSS、[参考消息](https://www.cankaoxiaoxi.com/) | 参考消息通过 [NewsNow](https://newsnow.busiyi.world/) 的公开接口获取 |
+
+- 抓取时会检查日期、条数，和 60 秒正文做相似标题去重。
+- 国外新闻目前是中文国际新闻，不做机器翻译；后续可以再加。
+- 只用公开接口，不绕过登录、验证码或反爬限制。
+- 仅个人阅读，保留来源和原文链接；如果要公开分发，请重新评估各信源的使用条款。
+
+## 技术结构
+
+```text
+60s API / RSS / NewsNow / 微博 / 段子
+                  ↓
+    scripts/fetch_issue.py（Python 标准库）
+                  ↓
+   public/data/latest.json
+   public/data/archive/YYYY-MM-DD.json
+                  ↓
+    React + Vite + PWA
+                  ↓
+        GitHub Pages
+                  ↓
+   scripts/notify.py → Server酱 → 微信
+```
+
+- 前端：React 19、Vite 7、TypeScript、`vite-plugin-pwa`
+- 抓取：Python 3.12，仅用标准库
+- 定时：GitHub Actions，每天 06:50（Asia/Shanghai）启动
+- 部署：GitHub Pages，HTTPS，PWA 可安装
+- 推送：Server酱 Turbo
+- 数据：仓库内 JSON，不用数据库
+- 不采集个人信息；页面加了 `noindex`，不会被搜索引擎主动收录
+
+## 首次上线
+
+### 1. 建仓库
+
+在 GitHub 建一个公开仓库，建议名字 `Turtle60s`。
+
+这个项目目录已经有一个本地 `main` 分支的初始提交。建好空仓库后，绑定远程并推送：
+
+```bash
+cd Turtle60s
+git remote add origin https://github.com/你的用户名/Turtle60s.git
+git push -u origin main
+```
+
+如果拿到的是不带 `.git` 的副本，再补上：
+
+```bash
+git init -b main
+git add .
+git commit -m "feat: initial Turtle60s"
+```
+
+GitHub 不再接受账号密码作为 Git 密码；如果本地还没登录，可以用 `gh auth login`（浏览器授权）或 Personal Access Token。
+
+仓库公开是 GitHub Pages 免费方案的前提。页面是“公开只读”的，但包含 `noindex`。
+
+### 2. 打开 Pages
+
+仓库 **Settings → Pages → Build and deployment → Source** 选 **GitHub Actions**。
+
+然后推送一次，或手动运行一次 workflow，确认 Actions 能构建并部署。
+
+### 3. 配置 Server酱
+
+1. 打开 [Server酱 Turbo](https://sct.ftqq.com/)，用微信扫码登录。
+2. 在 SendKey 页面复制以 `SCT` 开头的 SendKey。
+3. 仓库 **Settings → Secrets and variables → Actions → New repository secret**：
+   - Name: `SERVERCHAN_SENDKEY`
+   - Value: 你的 SendKey
+
+不需要把 SendKey 写进代码或聊天记录。Server酱 Turbo 免费额度是每天 5 条，本项目每天只发 1 条。
+
+### 4. 可选变量
+
+默认按 GitHub 账号 `Kimoji798`、仓库名 `Turtle60s` 配置：
+
+- `VITE_BASE_PATH` = `/Turtle60s/`
+- `SITE_URL` = `https://kimoji798.github.io/Turtle60s/`
+
+如果仓库名或域名不同，在 **Settings → Secrets and variables → Actions → Variables** 里覆盖：
+
+- `VITE_BASE_PATH`：页面路径，例如仓库名为 `Turtle60s` 时是 `/Turtle60s/`；绑定根域名时设为 `/`
+- `SITE_URL`：微信推送里的链接，例如 `https://turtle60s.example.com/`
+
+### 5. 手机安装
+
+用 iPhone 的 **Safari** 打开：
+
+```text
+https://你的用户名.github.io/Turtle60s/
+```
+
+点底部 **分享 → 添加到主屏幕 → 添加**。以后直接从主屏幕图标进入。
+
+- 微信里的链接用于收到提醒后查看；
+- 如果从微信内点击，想安装到主屏幕，要先在右上角「···」→「在浏览器打开」，再用 Safari 安装；
+- 页面会缓存最近一期，离线也能打开；
+- 刷新按钮可以随时手动检查更新。
+
+“往期”功能从上线当天开始逐日积累，不会伪造历史数据。
+
+## 本地运行
+
+要求：Node.js ≥ 22、pnpm 11.28.5、Python ≥ 3.12。
+
+```bash
+pnpm install
+pnpm dev
+```
+
+开发地址通常是：
+
+```text
+http://127.0.0.1:5273/Turtle60s/
+```
+
+抓数据并检查：
+
+```bash
+pnpm data:once
+pnpm test:data
+pnpm notify:dry
+```
+
+构建并本地预览 PWA：
+
+```bash
+pnpm build
+pnpm preview
+```
+
+预览地址：
+
+```text
+http://127.0.0.1:4173/Turtle60s/
+```
+
+PWA 的 Service Worker 只在构建后的预览/线上环境生效，开发模式下不用它判断离线能力。
+
+## 每天自动做什么
+
+`.github/workflows/pages.yml`：
+
+- `schedule: "50 22 * * *"`（UTC）= 北京时间每天 06:50；
+- 等当天 60 秒内容，最多等待 350 分钟；
+- 更新数据、提交到仓库、构建并部署 GitHub Pages；
+- 部署完成后，不早于 07:00 发送 Server酱；
+- 每天 06:50 的源早更新时页面可以先上线，微信等到 7 点再发；
+- 源晚更新时，消息在内容出现后补发；
+- 手动 `Run workflow` 可以选择是否发测试推送，默认不发。
+
+数据由机器人提交，每天一期一份 JSON；GitHub 免费套餐对公开仓库 Actions 不限分钟数，本项目每天只需要一次几分钟的任务（源晚更新时运行时间会长一些）。
+
+## 文件结构
+
+```text
+Turtle60s/
+├─ .github/workflows/pages.yml
+├─ public/
+│  ├─ data/
+│  │  ├─ latest.json
+│  │  └─ archive/
+│  ├─ icons/
+│  ├─ favicon.svg
+│  ├─ icon.svg
+│  ├─ maskable.svg
+│  └─ robots.txt
+├─ scripts/
+│  ├─ fetch_issue.py
+│  ├─ notify.py
+│  ├─ test_pipeline.py
+│  └─ fallback_jokes.json
+├─ src/
+│  ├─ App.tsx
+│  ├─ components/
+│  ├─ lib/
+│  ├─ styles.css
+│  └─ types.ts
+├─ package.json
+├─ pnpm-lock.yaml
+├─ pnpm-workspace.yaml
+├─ vite.config.ts
+└─ README.md
+```
+
+## 已知边界
+
+- 60s 源不是固定时间更新；7 点推送只能是“7 点前已更新时”，否则顺延。这是当前上游的客观情况。
+- GitHub Actions 的 `schedule` 有启动延迟，偶尔会晚几分钟。
+- 如果到 12:40 仍没有当天内容，当天不会推送，页面保留最近一期。偶发的极端晚更新需要之后再加第二班补抓。
+- 微博接口偶发不可用，页面会显示热榜暂时没有拿到，不影响 60 秒和其他栏目。
+- 页面是静态公开可读的，不含私密数据；不要把 SendKey 填进仓库文件。
+- 段子由 60s 段子接口提供，失败时轮换本地段子库；如遇内容不合适可以直接改 `scripts/fallback_jokes.json` 或加过滤。
+- 这个项目只给自己用，不用于商业转载。
+
+## 核查资料
+
+- [60s API 项目](https://github.com/vikiboss/60s)
+- [60s 官方静态数据仓库](https://github.com/vikiboss/60s-static-host)
+- [Server酱 SendKey 文档](https://sct.ftqq.com/docs/getting-started/sendkey/)
+- [中国新闻网 RSS](https://www.chinanews.com/rss/rss2.html)
+- [参考消息](https://www.cankaoxiaoxi.com/)
