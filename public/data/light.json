@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "generatedAt": "2026-12-21T21:38:09+08:00",
+  "generatedAt": "2026-12-21T21:42:11+08:00",
   "pools": {
     "duanzi": [
       {
@@ -218,48 +218,7 @@
         "meta": "互联网整活文案"
       }
     ],
-    "changya": [
-      {
-        "category": "changya",
-        "title": "勇气大爆发",
-        "body": "原唱：土豆王国小乐队",
-        "meta": "翻唱：茉 莉 𝑺𝑵𝒁𝒀 • · 时长 0:34",
-        "extra": "心里种下一颗种子 哒啦滴哒啦\n他能实现小小愿望 有神奇魔法\n听说每个小孩都想要得到他\n准备好啦 哦哟 一起探索吧",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230315_1502712509_04eaa9e218a6.wav?auth_key=1798119471-0-0-23cbf313352c53d00b773f4101c59f21",
-        "link": "https://m.singduck.cn/user-piece/cont_Koj3bFjg9iTHHFVwp",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "爱如火",
-        "body": "原唱：那艺娜",
-        "meta": "翻唱：逃离德令哈💢 · 时长 0:21",
-        "extra": "心在跳是爱情如烈火\n你在笑疯狂的人是我\n爱如火会温暖了心窝\n我看见爱的火焰闪烁",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230301_1388528688_c7dc5bb7f09b.wav?auth_key=1798119476-0-0-3027e0113ea45e24040780547dee642d",
-        "link": "https://m.singduck.cn/user-piece/cont_bop2h0lm9HqkTZk5l",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "恶作剧",
-        "body": "原唱：王蓝茵",
-        "meta": "翻唱：𝑮𝑺_迷鹿_ · 时长 0:35",
-        "extra": "我想我会开始想念你\n可是我刚刚才遇见了你\n我怀疑这奇遇只是个恶作剧\n我想我已慢慢喜欢你",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/220929_965696173_b822a290c553.wav?auth_key=1798119484-0-0-759e2ee6ef9545d4855c965440e91c3a",
-        "link": "https://m.singduck.cn/user-piece/cont_toGZlBfZbukck2sHb",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "桃花诺 (《上古情歌》电视剧片尾曲)",
-        "body": "原唱：G.E.M.邓紫棋",
-        "meta": "翻唱：𝐇 𝐊𝐢𝐭𝐭𝐲. 油焖小大虾 · 时长 0:25",
-        "extra": "花斑斑 留在爱你的路\n虔诚夙愿 来世路\n一念桃花因果渡",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230323_2005684361_ef28127350cc.wav?auth_key=1798119488-0-0-0241e85f7459bcfd44a9b7dfa45b17a0",
-        "link": "https://m.singduck.cn/user-piece/cont_9o73vLjV8gBVXsaTK",
-        "linkLabel": "在线收听"
-      }
-    ],
+    "changya": [],
     "color": [
       {
         "category": "color",

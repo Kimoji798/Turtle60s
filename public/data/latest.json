@@ -2,7 +2,7 @@
   "version": 1,
   "date": "2026-12-21",
   "weekday": "星期一",
-  "lunar": "丙午年十一月十三",
+  "lunar": "",
   "digest": [
     "中央气象台：近期中东部地区低温雨雪冰冻过程为近两年最强，14 个站点最低气温跌破 12 月极值",
     "2026 电影贺岁档票房已突破 13 亿元，观影人次超过 3000 万、放映场次超 900 万场",
@@ -80,12 +80,12 @@
       "timeLabel": "21:00"
     },
     {
-      "title": "“大陆冷气团”也遭出征 台媒批“洋流”裹挟社会制造“政治寒流”",
-      "url": "https://ckxxapp.ckxx.net/pages/2026/12/21/9edfd98d56cd4ab193597d0a68d52557.html",
+      "title": "岛内网民怒批台南设立安倍晋三铜像：“荒谬绝伦、悲哀到不行”",
+      "url": "https://ckxxapp.ckxx.net/pages/2026/12/21/ddc541e92eb8436898dc52238dfcb359.html",
       "source": "参考消息",
       "summary": "",
-      "publishedAt": "2026-12-21T19:48:40+08:00",
-      "timeLabel": "19:48"
+      "publishedAt": "2026-12-21T21:25:52+08:00",
+      "timeLabel": "21:25"
     },
     {
       "title": "法国外长巴罗进入加沙地带",
@@ -96,12 +96,12 @@
       "timeLabel": "19:57"
     },
     {
-      "title": "日本关西商界时隔两年访华 盼推动两国经贸交流",
-      "url": "https://ckxxapp.ckxx.net/pages/2026/12/21/40cf2b74eb8740d5b8ac46c592109e2d.html",
+      "title": "台媒：台12个实体遭美出口管制",
+      "url": "https://ckxxapp.ckxx.net/pages/2026/12/21/ca213480db624305ba3bd949870798da.html",
       "source": "参考消息",
       "summary": "",
-      "publishedAt": "2026-12-21T19:16:35+08:00",
-      "timeLabel": "19:16"
+      "publishedAt": "2026-12-21T21:22:45+08:00",
+      "timeLabel": "21:22"
     },
     {
       "title": "新年临近 哈萨克斯坦多措并举稳定食品价格",
@@ -112,79 +112,79 @@
       "timeLabel": "18:52"
     },
     {
-      "title": "世界银行上调中国经济增速预期",
-      "url": "https://ckxxapp.ckxx.net/pages/2026/12/21/6185ce044e4c4656ad3c1db2d8eba700.html",
+      "title": "“大陆冷气团”也遭出征 台媒批“洋流”裹挟社会制造“政治寒流”",
+      "url": "https://ckxxapp.ckxx.net/pages/2026/12/21/9edfd98d56cd4ab193597d0a68d52557.html",
       "source": "参考消息",
       "summary": "",
-      "publishedAt": "2026-12-21T19:16:31+08:00",
-      "timeLabel": "19:16"
+      "publishedAt": "2026-12-21T19:48:40+08:00",
+      "timeLabel": "19:48"
     }
   ],
   "weibo": [
     {
-      "title": "甲亢哥日本直播疑拍下校园霸凌",
-      "url": "https://s.weibo.com/weibo?q=%E7%94%B2%E4%BA%A2%E5%93%A5%E6%97%A5%E6%9C%AC%E7%9B%B4%E6%92%AD%E7%96%91%E6%8B%8D%E4%B8%8B%E6%A0%A1%E5%9B%AD%E9%9C%B8%E5%87%8C",
-      "hotValue": 1097214
+      "title": "女童误饮液体身亡厂家称硫酸后改口",
+      "url": "https://s.weibo.com/weibo?q=%23%E5%A5%B3%E7%AB%A5%E8%AF%AF%E9%A5%AE%E6%B6%B2%E4%BD%93%E8%BA%AB%E4%BA%A1%E5%8E%82%E5%AE%B6%E7%A7%B0%E7%A1%AB%E9%85%B8%E5%90%8E%E6%94%B9%E5%8F%A3%23&t=31&band_rank=1&Refer=top",
+      "hotValue": null
     },
     {
-      "title": "女童误饮液体身亡厂家称硫酸后改口",
-      "url": "https://s.weibo.com/weibo?q=%E5%A5%B3%E7%AB%A5%E8%AF%AF%E9%A5%AE%E6%B6%B2%E4%BD%93%E8%BA%AB%E4%BA%A1%E5%8E%82%E5%AE%B6%E7%A7%B0%E7%A1%AB%E9%85%B8%E5%90%8E%E6%94%B9%E5%8F%A3",
-      "hotValue": 815403
+      "title": "甲亢哥日本直播疑拍下校园霸凌",
+      "url": "https://s.weibo.com/weibo?q=%23%E7%94%B2%E4%BA%A2%E5%93%A5%E6%97%A5%E6%9C%AC%E7%9B%B4%E6%92%AD%E7%96%91%E6%8B%8D%E4%B8%8B%E6%A0%A1%E5%9B%AD%E9%9C%B8%E5%87%8C%23&t=31&band_rank=2&Refer=top",
+      "hotValue": null
     },
     {
       "title": "世行看好中国经济",
-      "url": "https://s.weibo.com/weibo?q=%E4%B8%96%E8%A1%8C%E7%9C%8B%E5%A5%BD%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E",
-      "hotValue": 645856
+      "url": "https://s.weibo.com/weibo?q=%23%E4%B8%96%E8%A1%8C%E7%9C%8B%E5%A5%BD%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%23&t=31&band_rank=3&Refer=top",
+      "hotValue": null
     },
     {
       "title": "易炼红家风不正",
-      "url": "https://s.weibo.com/weibo?q=%E6%98%93%E7%82%BC%E7%BA%A2%E5%AE%B6%E9%A3%8E%E4%B8%8D%E6%AD%A3",
-      "hotValue": 620010
+      "url": "https://s.weibo.com/weibo?q=%23%E6%98%93%E7%82%BC%E7%BA%A2%E5%AE%B6%E9%A3%8E%E4%B8%8D%E6%AD%A3%23&t=31&band_rank=4&Refer=top",
+      "hotValue": null
     },
     {
       "title": "易炼红被双开",
-      "url": "https://s.weibo.com/weibo?q=%E6%98%93%E7%82%BC%E7%BA%A2%E8%A2%AB%E5%8F%8C%E5%BC%80",
-      "hotValue": 444043
+      "url": "https://s.weibo.com/weibo?q=%23%E6%98%93%E7%82%BC%E7%BA%A2%E8%A2%AB%E5%8F%8C%E5%BC%80%23&t=31&band_rank=5&Refer=top",
+      "hotValue": null
     },
     {
       "title": "贾玲回归录制王牌对王牌",
-      "url": "https://s.weibo.com/weibo?q=%E8%B4%BE%E7%8E%B2%E5%9B%9E%E5%BD%92%E5%BD%95%E5%88%B6%E7%8E%8B%E7%89%8C%E5%AF%B9%E7%8E%8B%E7%89%8C",
-      "hotValue": 437159
+      "url": "https://s.weibo.com/weibo?q=%23%E8%B4%BE%E7%8E%B2%E5%9B%9E%E5%BD%92%E5%BD%95%E5%88%B6%E7%8E%8B%E7%89%8C%E5%AF%B9%E7%8E%8B%E7%89%8C%23&t=31&band_rank=6&Refer=top",
+      "hotValue": null
     },
     {
       "title": "宝马5系裸车价跌破23万",
-      "url": "https://s.weibo.com/weibo?q=%E5%AE%9D%E9%A9%AC5%E7%B3%BB%E8%A3%B8%E8%BD%A6%E4%BB%B7%E8%B7%8C%E7%A0%B423%E4%B8%87",
-      "hotValue": 407850
-    },
-    {
-      "title": "执金钗",
-      "url": "https://s.weibo.com/weibo?q=%E6%89%A7%E9%87%91%E9%92%97",
-      "hotValue": 370899
+      "url": "https://s.weibo.com/weibo?q=%E5%AE%9D%E9%A9%AC5%E7%B3%BB%E8%A3%B8%E8%BD%A6%E4%BB%B7%E8%B7%8C%E7%A0%B423%E4%B8%87&t=31&band_rank=7&Refer=top",
+      "hotValue": null
     },
     {
       "title": "方向盘加热试用2次每次30分钟",
-      "url": "https://s.weibo.com/weibo?q=%E6%96%B9%E5%90%91%E7%9B%98%E5%8A%A0%E7%83%AD%E8%AF%95%E7%94%A82%E6%AC%A1%E6%AF%8F%E6%AC%A130%E5%88%86%E9%92%9F",
-      "hotValue": 368428
+      "url": "https://s.weibo.com/weibo?q=%E6%96%B9%E5%90%91%E7%9B%98%E5%8A%A0%E7%83%AD%E8%AF%95%E7%94%A82%E6%AC%A1%E6%AF%8F%E6%AC%A130%E5%88%86%E9%92%9F&t=31&band_rank=8&Refer=top",
+      "hotValue": null
     },
     {
       "title": "方向盘加热只给2次试用",
-      "url": "https://s.weibo.com/weibo?q=%E6%96%B9%E5%90%91%E7%9B%98%E5%8A%A0%E7%83%AD%E5%8F%AA%E7%BB%992%E6%AC%A1%E8%AF%95%E7%94%A8",
-      "hotValue": 339732
+      "url": "https://s.weibo.com/weibo?q=%E6%96%B9%E5%90%91%E7%9B%98%E5%8A%A0%E7%83%AD%E5%8F%AA%E7%BB%992%E6%AC%A1%E8%AF%95%E7%94%A8&t=31&band_rank=9&Refer=top",
+      "hotValue": null
+    },
+    {
+      "title": "执金钗",
+      "url": "https://s.weibo.com/weibo?q=%E6%89%A7%E9%87%91%E9%92%97&t=31&band_rank=10&Refer=top",
+      "hotValue": null
     }
   ],
   "joke": {
-    "text": "我的未来就是个梦，更遗憾的是，这会儿还失眠。",
+    "text": "我不想读书，主要是因为家里牛啊，猪啊羊啊都没人喂。",
     "source": "60s 段子"
   },
   "image": "https://cdn.jsdmirror.com/gh/vikiboss/60s-static-host@main/static/images/2026-12-21.png",
   "sourceUpdatedAt": "2026-12-21T08:11:00+08:00",
   "sourceUpdatedLabel": "08:11",
-  "generatedAt": "2026-12-21T21:37:17+08:00",
+  "generatedAt": "2026-12-21T21:42:03+08:00",
   "sources": [
     {
       "id": "60s",
       "label": "60s 日报",
-      "status": "ok"
+      "status": "fallback"
     },
     {
       "id": "domestic",
@@ -199,7 +199,7 @@
     {
       "id": "weibo",
       "label": "微博热榜",
-      "status": "ok"
+      "status": "fallback"
     },
     {
       "id": "joke",
@@ -331,13 +331,13 @@
       "temperature": 0,
       "high": 3,
       "low": -2,
-      "humidity": 76,
-      "windDirection": "东南风",
-      "windPower": "3-4",
+      "humidity": 77,
+      "windDirection": "北风",
+      "windPower": "1-3",
       "aqi": 93,
       "airQuality": "良",
-      "updated": "21:15",
-      "updatedAt": "2026-12-21T21:15:00+08:00"
+      "updated": "21:25",
+      "updatedAt": "2026-12-21T21:25:00+08:00"
     },
     {
       "name": "汉中",
@@ -371,8 +371,8 @@
     }
   ],
   "hitokoto": {
-    "text": "我们的正常之处,就在于自己懂得自己的不正常。",
-    "index": 1823
+    "text": "知道把事情搞糟了怎么办吗？很简单，把它搞得更糟一些",
+    "index": 1824
   },
   "bing": {
     "title": "班夫的美景",
