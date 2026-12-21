@@ -17,6 +17,7 @@ import {
 import { dateLabel, hourInShanghai, todayInShanghai } from './lib/dates'
 import { buildCopyText } from './lib/format'
 import { useHashRoute } from './lib/routing'
+import { LifePage } from './pages/LifePage'
 import { LightPage } from './pages/LightPage'
 import { MorePage } from './pages/MorePage'
 import { NewsPage } from './pages/NewsPage'
@@ -211,9 +212,11 @@ export default function App() {
       ? '资讯'
       : route.page === 'light'
         ? '轻松'
-        : route.page === 'more'
-          ? '更多'
-          : null
+        : route.page === 'life'
+          ? '生活'
+          : route.page === 'more'
+            ? '更多'
+            : null
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -407,6 +410,8 @@ export default function App() {
             ) : null}
 
             {route.page === 'light' ? <LightPage issue={displayedIssue} /> : null}
+
+            {route.page === 'life' ? <LifePage issue={displayedIssue} /> : null}
 
             {route.page === 'more' ? (
               <MorePage

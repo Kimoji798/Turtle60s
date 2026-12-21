@@ -1,6 +1,6 @@
 import type { MouseEvent } from 'react'
 import type { AppPage, NewsSection } from '../lib/routing'
-import { MoreIcon, NewsIcon, SparkIcon, TodayIcon } from './Icons'
+import { LifeIcon, MoreIcon, NewsIcon, SparkIcon, TodayIcon } from './Icons'
 
 interface BottomNavProps {
   page: AppPage
@@ -15,6 +15,7 @@ const tabs: Array<{
   { page: 'today', label: '早报', Icon: TodayIcon },
   { page: 'news', label: '资讯', Icon: NewsIcon },
   { page: 'light', label: '轻松', Icon: SparkIcon },
+  { page: 'life', label: '生活', Icon: LifeIcon },
   { page: 'more', label: '更多', Icon: MoreIcon },
 ]
 

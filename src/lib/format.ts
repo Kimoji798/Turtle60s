@@ -53,6 +53,39 @@ export function buildCopyText(issue: Issue): string {
     lines.push('')
   }
 
+  if (issue.weather?.length) {
+    lines.push('【天气】')
+    issue.weather.forEach((city) => {
+      const range =
+        typeof city.low === 'number' && typeof city.high === 'number'
+          ? `（${city.low}~${city.high}°C）`
+          : ''
+      lines.push(`· ${city.name} ${city.temperature}°C ${city.condition}${range}`)
+    })
+    lines.push('')
+  }
+
+  if (issue.history?.items?.length) {
+    lines.push('【历史上的今天】')
+    issue.history.items.slice(0, 6).forEach((item) => {
+      lines.push(`· ${item.year}年 ${item.title}`)
+    })
+    lines.push('')
+  }
+
+  if (issue.bing?.title) {
+    lines.push('【今日壁纸】')
+    lines.push(issue.bing.title)
+    if (issue.bing.copyright) lines.push(issue.bing.copyright)
+    lines.push('')
+  }
+
+  if (issue.hitokoto?.text) {
+    lines.push('【每日一言】')
+    lines.push(issue.hitokoto.text)
+    lines.push('')
+  }
+
   if (issue.joke?.text) {
     lines.push('【每日段子】')
     lines.push(issue.joke.text)

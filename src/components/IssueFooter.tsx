@@ -12,6 +12,7 @@ const sourceStateLabels: Record<string, string> = {
   ok: '正常',
   fallback: '备用',
   error: '暂不可用',
+  partial: '部分',
 }
 
 export function IssueFooter({
@@ -49,7 +50,8 @@ export function IssueFooter({
         <div className="details-body">
           <p>
             60 秒内容来自公开的 60s 日报；国内、国外新闻来自公开 RSS 与新闻源；
-            热榜来自微博；段子来自 60s 段子接口，失败时使用本地精选。
+            热榜来自微博；段子来自 60s 段子接口，失败时使用本地精选；
+            历史、三地天气、必应壁纸和每日一言来自公开内容源。
           </p>
 
           <ul className="source-list">

@@ -70,6 +70,65 @@ def build_message(issue: dict, site_url: str) -> tuple[str, str]:
         lines.append(" · ".join(counts))
         lines.append("")
 
+    life_lines: list[str] = []
+
+    weather = issue.get("weather") or []
+    weather_parts: list[str] = []
+    if isinstance(weather, list):
+        for city in weather:
+            if not isinstance(city, dict):
+                continue
+            name = str(city.get("name") or "").strip()
+            if not name:
+                continue
+            bits = [name]
+            temperature = city.get("temperature")
+            if isinstance(temperature, (int, float)):
+                bits.append(f"{int(temperature)}°C")
+            condition = str(city.get("condition") or "").strip()
+            if condition:
+                bits.append(condition)
+            low = city.get("low")
+            high = city.get("high")
+            line = " ".join(bits)
+            if isinstance(low, (int, float)) and isinstance(high, (int, float)):
+                line += f"（{int(low)}~{int(high)}°C）"
+            weather_parts.append(line)
+    if weather_parts:
+        life_lines.append("**天气**：" + "；".join(weather_parts))
+
+    history = issue.get("history")
+    history_items = history.get("items") if isinstance(history, dict) else None
+    if isinstance(history_items, list) and history_items:
+        first = history_items[0]
+        if isinstance(first, dict):
+            event_title = str(first.get("title") or "").strip()
+            year = str(first.get("year") or "").strip()
+            if event_title:
+                life_lines.append(
+                    f"**历史上的今天**：{year}年 {event_title}"
+                    if year
+                    else f"**历史上的今天**：{event_title}"
+                )
+
+    hitokoto = issue.get("hitokoto")
+    if isinstance(hitokoto, dict):
+        quote = str(hitokoto.get("text") or "").strip()
+        if quote:
+            life_lines.append(f"**每日一言**：{quote}")
+
+    bing = issue.get("bing")
+    if isinstance(bing, dict):
+        wallpaper = str(bing.get("title") or "").strip()
+        if wallpaper:
+            life_lines.append(f"**今日壁纸**：{wallpaper}")
+
+    if life_lines:
+        lines.append("**今日生活**")
+        lines.append("")
+        lines.extend(f"- {line}" for line in life_lines)
+        lines.append("")
+
     joke = issue.get("joke") or {}
     joke_text = (joke.get("text") or "").strip()
     if joke_text:

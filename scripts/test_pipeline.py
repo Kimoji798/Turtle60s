@@ -87,6 +87,128 @@ class PipelineTests(unittest.TestCase):
             "界面新闻第二条",
         ])
 
+    def test_history_parser_strips_html_and_sorts(self) -> None:
+        payload = {
+            "12": {
+                "1221": [
+                    {
+                        "year": "1954",
+                        "title": "<a href='https://example.com/a'>重要事件</a>",
+                        "desc": "<b>描述</b>",
+                        "link": "https://example.com/a",
+                        "type": "event",
+                    },
+                    {
+                        "year": "1900",
+                        "title": "更早事件",
+                        "desc": "描述二",
+                        "link": "https://example.com/b",
+                        "type": "birth",
+                    },
+                ]
+            }
+        }
+        result = fetch_issue.normalize_history_payload(payload, dt.date(2026, 12, 21))
+        self.assertIsNotNone(result)
+        self.assertEqual(result["date"], "12-21")
+        self.assertEqual([item["year"] for item in result["items"]], ["1900", "1954"])
+        self.assertEqual(result["items"][1]["title"], "重要事件")
+        self.assertEqual(result["items"][1]["description"], "描述")
+
+    def test_bing_payload_builds_cover_urls(self) -> None:
+        payload = {
+            "images": [
+                {
+                    "title": "班夫的美景",
+                    "urlbase": "/th?id=OHR.BNPsunrise_ZH-CN",
+                    "copyright": "版权信息",
+                }
+            ]
+        }
+        result = fetch_issue.normalize_bing_payload(payload)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["title"], "班夫的美景")
+        self.assertEqual(
+            result["cover"],
+            "https://bing.com/th?id=OHR.BNPsunrise_ZH-CN_1920x1080.jpg",
+        )
+        self.assertEqual(
+            result["cover4k"],
+            "https://bing.com/th?id=OHR.BNPsunrise_ZH-CN_UHD.jpg",
+        )
+
+    def test_weather_parser_picks_todays_forecast(self) -> None:
+        city = {"name": "绥德", "province": "陕西省", "city": "榆林市", "county": "绥德县"}
+        payload = {
+            "status": 200,
+            "data": {
+                "observe": {
+                    "degree": "-5",
+                    "humidity": "65",
+                    "weather": "晴",
+                    "wind_direction_name": "北风",
+                    "wind_power": "1-3",
+                    "update_time": "202612212025",
+                    "weather_url": "https://example.com/weather.png",
+                },
+                "forecast_24h": [
+                    {
+                        "time": "2026-12-20",
+                        "min_degree": "-10",
+                        "max_degree": "0",
+                        "aqi": 99,
+                        "aqi_name": "良",
+                    },
+                    {
+                        "time": "2026-12-21",
+                        "min_degree": "-14",
+                        "max_degree": "-1",
+                        "aqi": 55,
+                        "aqi_name": "良",
+                    },
+                ],
+            },
+        }
+        result = fetch_issue.normalize_weather_payload(
+            payload,
+            city,
+            dt.date(2026, 12, 21),
+        )
+        self.assertIsNotNone(result)
+        self.assertEqual(result["name"], "绥德")
+        self.assertEqual(result["high"], -1)
+        self.assertEqual(result["low"], -14)
+        self.assertEqual(result["aqi"], 55)
+        self.assertEqual(result["updated"], "20:25")
+        self.assertEqual(result["updatedAt"], "2026-12-21T20:25:00+08:00")
+
+    def test_notification_body_has_life_sections(self) -> None:
+        issue = {
+            "date": "2026-12-21",
+            "digest": ["头条"],
+            "weather": [
+                {
+                    "name": "西安",
+                    "temperature": 0,
+                    "condition": "多云",
+                    "low": -2,
+                    "high": 3,
+                }
+            ],
+            "history": {
+                "items": [{"year": "1897", "title": "罗家伦出生"}],
+            },
+            "hitokoto": {"text": "一句话"},
+            "bing": {"title": "班夫的美景"},
+        }
+        title, body = notify.build_message(issue, "https://example.com/")
+        self.assertEqual(title, "Turtle60s · 12月21日已更新")
+        self.assertIn("今日生活", body)
+        self.assertIn("西安 0°C 多云（-2~3°C）", body)
+        self.assertIn("1897年 罗家伦出生", body)
+        self.assertIn("一句话", body)
+        self.assertIn("班夫的美景", body)
+
     def test_notification_body_has_required_parts(self) -> None:
         issue = {
             "date": "2026-12-21",
@@ -174,7 +296,7 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(issue["weekday"].startswith("星期"))
         self.assertTrue(issue["joke"]["text"])
         self.assertTrue(issue["image"].startswith("https://"))
-        self.assertEqual(len(issue["sources"]), 5)
+        self.assertEqual(len(issue["sources"]), 9)
         self.assertLessEqual(len(issue["domestic"]), 6)
         self.assertLessEqual(len(issue["international"]), 6)
 

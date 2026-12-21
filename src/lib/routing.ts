@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 
-export type AppPage = 'today' | 'news' | 'light' | 'more'
+export type AppPage = 'today' | 'news' | 'light' | 'life' | 'more'
 export type NewsSection = 'domestic' | 'world' | 'weibo'
 
 export interface AppRoute {
@@ -22,6 +22,7 @@ function parseHash(hash: string): AppRoute {
   }
 
   if (segments[0] === 'light') return { page: 'light', newsSection: null }
+  if (segments[0] === 'life') return { page: 'life', newsSection: null }
   if (segments[0] === 'more') return { page: 'more', newsSection: null }
 
   return { page: 'today', newsSection: null }

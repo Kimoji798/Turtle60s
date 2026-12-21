@@ -43,6 +43,21 @@ RAW_60S_BASE = os.environ.get(
     "https://raw.githubusercontent.com/vikiboss/60s-static-host/main/static/60s",
 ).rstrip("/")
 NEWSNOW_BASE = os.environ.get("NEWSNOW_BASE", "https://newsnow.busiyi.world").rstrip("/")
+BROWSER_USER_AGENT = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+)
+BAIDU_HISTORY_BASE = "https://baike.baidu.com/cms/home/eventsOnHistory"
+BING_IMAGE_API = "https://global.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&setmkt=zh-cn"
+HITOKOTO_RAW_URL = (
+    "https://raw.githubusercontent.com/vikiboss/60s/main/src/modules/hitokoto/hitokoto.json"
+)
+TENCENT_WEATHER_API = "https://i.news.qq.com/weather/common"
+WEATHER_CITIES = (
+    {"name": "西安", "province": "陕西省", "city": "西安市", "county": ""},
+    {"name": "汉中", "province": "陕西省", "city": "汉中市", "county": ""},
+    {"name": "绥德", "province": "陕西省", "city": "榆林市", "county": "绥德县"},
+)
 
 TAG_RE = re.compile(r"<[^>]+>")
 SPACE_RE = re.compile(r"\s+")
@@ -111,6 +126,15 @@ def clean_text(value: object) -> str:
     text = TAG_RE.sub(" ", text)
     text = html.unescape(text)
     text = text.replace("\u00a0", " ")
+    return SPACE_RE.sub(" ", text).strip()
+
+
+def clean_inline(value: object) -> str:
+    if value is None:
+        return ""
+    text = html.unescape(str(value))
+    text = TAG_RE.sub("", text)
+    text = html.unescape(text)
     return SPACE_RE.sub(" ", text).strip()
 
 
@@ -444,6 +468,280 @@ def fetch_joke(target: dt.date, previous: str | None) -> tuple[dict, str]:
     return fallback_joke(target, previous), "fallback"
 
 
+def try_int(value: object) -> int | None:
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, float)):
+        return int(value)
+    if isinstance(value, str):
+        try:
+            return int(float(value.strip()))
+        except ValueError:
+            return None
+    return None
+
+
+def normalize_history_payload(payload: object, target: dt.date) -> dict | None:
+    if not isinstance(payload, dict):
+        return None
+
+    month = payload.get(f"{target.month:02d}") or payload.get(str(target.month))
+    if not isinstance(month, dict):
+        return None
+
+    rows = month.get(f"{target.month:02d}{target.day:02d}")
+    if not isinstance(rows, list):
+        return None
+
+    items: list[dict] = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        title = clean_inline(row.get("title"))
+        year = clean_text(row.get("year"))
+        if not title or not year:
+            continue
+        description = clean_text(row.get("desc"))
+        link = parse_url(row.get("link"))
+        items.append(
+            {
+                "title": title,
+                "year": year,
+                "description": description,
+                "eventType": clean_text(row.get("type")) or "event",
+                "link": link,
+            }
+        )
+
+    if not items:
+        return None
+
+    def sort_year(item: dict) -> int:
+        value = str(item.get("year") or "")
+        return int(value) if value.lstrip("-").isdigit() else 0
+
+    items.sort(key=sort_year)
+    return {"date": f"{target.month}-{target.day}", "items": items}
+
+
+def fetch_history(target: dt.date) -> tuple[dict | None, str]:
+    url = f"{BAIDU_HISTORY_BASE}/{target.month:02d}.json"
+    try:
+        raw = http_get(
+            url,
+            accept="application/json",
+            timeout=25,
+            retries=1,
+            headers={
+                "User-Agent": BROWSER_USER_AGENT,
+                "Referer": "https://baike.baidu.com/",
+            },
+        )
+        payload = json.loads(raw.decode("utf-8-sig"))
+        data = normalize_history_payload(payload, target)
+        if data is None:
+            raise ValueError("历史上的今天返回格式不正确")
+        return data, "ok"
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
+        print(f"历史上的今天接口不可用（{type(error).__name__}）。", flush=True)
+        return None, "error"
+
+
+def normalize_bing_payload(payload: object) -> dict | None:
+    if not isinstance(payload, dict):
+        return None
+    images = payload.get("images")
+    if not isinstance(images, list) or not images:
+        return None
+
+    image = images[0]
+    if not isinstance(image, dict):
+        return None
+
+    urlbase = image.get("urlbase")
+    if not isinstance(urlbase, str) or not urlbase.startswith("/th?"):
+        return None
+
+    title = clean_text(image.get("title")) or "必应每日壁纸"
+    cover = parse_url(f"https://bing.com{urlbase}_1920x1080.jpg")
+    cover_4k = parse_url(f"https://bing.com{urlbase}_UHD.jpg")
+    copyright_text = clean_text(image.get("copyright"))
+    if not cover:
+        return None
+
+    return {
+        "title": title,
+        "headline": title,
+        "description": "",
+        "cover": cover,
+        "cover4k": cover_4k,
+        "copyright": copyright_text,
+    }
+
+
+def fetch_bing() -> tuple[dict | None, str]:
+    try:
+        raw = http_get(
+            BING_IMAGE_API,
+            accept="application/json",
+            timeout=25,
+            retries=1,
+            headers={
+                "User-Agent": BROWSER_USER_AGENT,
+                "Accept-Language": "zh-CN,zh;q=0.9",
+            },
+        )
+        payload = json.loads(raw.decode("utf-8-sig"))
+        data = normalize_bing_payload(payload)
+        if data is None:
+            raise ValueError("必应壁纸返回格式不正确")
+        return data, "ok"
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
+        print(f"必应每日壁纸接口不可用（{type(error).__name__}）。", flush=True)
+        return None, "error"
+
+
+def normalize_hitokoto_payload(
+    payload: object,
+    target: dt.date,
+    previous_text: str | None,
+) -> dict | None:
+    if not isinstance(payload, list):
+        return None
+
+    quotes = [clean_text(item) for item in payload if clean_text(item)]
+    if not quotes:
+        return None
+
+    start = target.toordinal() % len(quotes)
+    for offset in range(len(quotes)):
+        index = (start + offset) % len(quotes)
+        text = quotes[index]
+        if text != previous_text:
+            return {"text": text, "index": index}
+    return {"text": quotes[start], "index": start}
+
+
+def fetch_hitokoto(target: dt.date, previous_text: str | None) -> tuple[dict | None, str]:
+    try:
+        raw = http_get(
+            HITOKOTO_RAW_URL,
+            accept="application/json",
+            timeout=30,
+            retries=1,
+        )
+        payload = json.loads(raw.decode("utf-8-sig"))
+        data = normalize_hitokoto_payload(payload, target, previous_text)
+        if data is None:
+            raise ValueError("每日一言返回格式不正确")
+        return data, "ok"
+    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
+        print(f"每日一言接口不可用（{type(error).__name__}）。", flush=True)
+        return None, "error"
+
+
+def format_weather_time(value: object) -> tuple[str | None, str | None]:
+    if not isinstance(value, str):
+        return None, None
+    raw = value.strip()
+    if len(raw) >= 12 and raw[:12].isdigit():
+        try:
+            parsed = dt.datetime.strptime(raw[:12], "%Y%m%d%H%M").replace(tzinfo=TZ)
+            return parsed.strftime("%H:%M"), iso(parsed)
+        except ValueError:
+            pass
+    return raw or None, None
+
+
+def normalize_weather_payload(
+    payload: object,
+    city: dict[str, str],
+    target: dt.date,
+) -> dict | None:
+    if not isinstance(payload, dict) or payload.get("status") != 200:
+        return None
+    data = payload.get("data")
+    if not isinstance(data, dict):
+        return None
+    observe = data.get("observe")
+    if not isinstance(observe, dict):
+        return None
+
+    forecast = data.get("forecast_24h")
+    forecast_rows = forecast if isinstance(forecast, list) else []
+    today_row = next(
+        (
+            row
+            for row in forecast_rows
+            if isinstance(row, dict) and row.get("time") == target.isoformat()
+        ),
+        forecast_rows[0] if forecast_rows and isinstance(forecast_rows[0], dict) else {},
+    )
+
+    temperature = try_int(observe.get("degree"))
+    if temperature is None:
+        return None
+
+    updated_label, updated_at = format_weather_time(observe.get("update_time"))
+    condition = clean_text(observe.get("weather")) or clean_text(observe.get("weather_short"))
+
+    return {
+        "name": city["name"],
+        "location": f"{city['province']}{city['city']}{city['county']}".replace("省", "").replace("市", "").replace("县", ""),
+        "condition": condition,
+        "temperature": temperature,
+        "high": try_int(today_row.get("max_degree")) if isinstance(today_row, dict) else None,
+        "low": try_int(today_row.get("min_degree")) if isinstance(today_row, dict) else None,
+        "humidity": try_int(observe.get("humidity")),
+        "windDirection": clean_text(observe.get("wind_direction_name")),
+        "windPower": clean_text(observe.get("wind_power")),
+        "aqi": try_int(today_row.get("aqi")) if isinstance(today_row, dict) else None,
+        "airQuality": clean_text(today_row.get("aqi_name")) if isinstance(today_row, dict) else "",
+        "updated": updated_label,
+        "updatedAt": updated_at,
+    }
+
+
+def fetch_weather(target: dt.date) -> tuple[list[dict], str]:
+    cities: list[dict] = []
+    for city in WEATHER_CITIES:
+        params = {
+            "source": "pc",
+            "weather_type": "observe|forecast_24h",
+            "province": city["province"],
+            "city": city["city"],
+        }
+        if city["county"]:
+            params["county"] = city["county"]
+
+        try:
+            raw = http_get(
+                f"{TENCENT_WEATHER_API}?{urllib.parse.urlencode(params)}",
+                accept="application/json",
+                timeout=25,
+                retries=1,
+                headers={
+                    "User-Agent": BROWSER_USER_AGENT,
+                    "Referer": "https://news.qq.com/",
+                },
+            )
+            payload = json.loads(raw.decode("utf-8-sig"))
+            data = normalize_weather_payload(payload, city, target)
+            if data is None:
+                raise ValueError("天气数据返回格式不正确")
+            cities.append(data)
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
+            print(f"{city['name']}天气接口不可用（{type(error).__name__}）。", flush=True)
+
+    if len(cities) == len(WEATHER_CITIES):
+        status = "ok"
+    elif cities:
+        status = "partial"
+    else:
+        status = "error"
+    return cities, status
+
+
 def child_text(element: ET.Element, names: set[str]) -> str:
     for child in list(element):
         local = child.tag.rsplit("}", 1)[-1]
@@ -720,10 +1018,14 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
             weibo_status = "error"
 
     previous_joke = None
+    previous_hitokoto = None
     if isinstance(previous, dict):
         previous_joke_data = previous.get("joke")
         if isinstance(previous_joke_data, dict):
             previous_joke = previous_joke_data.get("text")
+        previous_quote = previous.get("hitokoto")
+        if isinstance(previous_quote, dict):
+            previous_hitokoto = previous_quote.get("text")
 
     joke, joke_status = fetch_joke(target, previous_joke)
 
@@ -734,6 +1036,12 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
         digest["digest"],
         6,
     )
+
+    print("正在抓取历史上的今天、三地天气、必应壁纸和每日一言…", flush=True)
+    history, history_status = fetch_history(target)
+    weather, weather_status = fetch_weather(target)
+    hitokoto, hitokoto_status = fetch_hitokoto(target, previous_hitokoto)
+    bing, bing_status = fetch_bing()
 
     sources = [
         {
@@ -761,9 +1069,29 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
             "label": "每日段子",
             "status": joke_status,
         },
+        {
+            "id": "history",
+            "label": "历史上的今天",
+            "status": history_status,
+        },
+        {
+            "id": "weather",
+            "label": "三地天气",
+            "status": weather_status,
+        },
+        {
+            "id": "hitokoto",
+            "label": "每日一言",
+            "status": hitokoto_status,
+        },
+        {
+            "id": "bing",
+            "label": "今日壁纸",
+            "status": bing_status,
+        },
     ]
 
-    return {
+    issue = {
         "version": 1,
         "date": target.isoformat(),
         "weekday": digest["weekday"],
@@ -779,6 +1107,16 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
         "generatedAt": now_iso(),
         "sources": sources,
     }
+
+    if history is not None:
+        issue["history"] = history
+    if weather:
+        issue["weather"] = weather
+    if hitokoto is not None:
+        issue["hitokoto"] = hitokoto
+    if bing is not None:
+        issue["bing"] = bing
+    return issue
 
 
 def rebuild_archive_index() -> None:
