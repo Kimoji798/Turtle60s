@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ChannelPanel } from '../components/ChannelPanel'
 import { PageHeader } from '../components/PageHeader'
+import { StockSection } from '../components/StockSection'
 import { StorySection, WeiboSection } from '../components/IssueSections'
 import {
   NEWS_CHANNEL_MAP,
@@ -128,6 +129,13 @@ export function NewsPage({ issue, section }: NewsPageProps) {
           />
         ) : null}
 
+        {section === 'stock' ? (
+          <StockSection
+            channel={issue.channels?.stock}
+            refreshedAt={issue.generatedAt}
+          />
+        ) : null}
+
         {section === 'weibo' ? (
           <WeiboSection
             items={issue.weibo}
@@ -140,7 +148,8 @@ export function NewsPage({ issue, section }: NewsPageProps) {
 
         {section !== 'domestic' &&
         section !== 'world' &&
-        section !== 'weibo' ? (
+        section !== 'weibo' &&
+        section !== 'stock' ? (
           <ChannelPanel
             channel={channel}
             fallbackLabel={activeChannel.label}

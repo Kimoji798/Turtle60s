@@ -83,9 +83,9 @@ export const NEWS_GROUPS: NewsGroupDef[] = [
     channel('ai-news', 'AI资讯', 'tech'),
     channel('hacker-news', 'Hacker News', 'tech'),
     channel('github', 'GitHub', 'tech'),
+    channel('stock', '股票', 'tech'),
     channel('36kr', '36氪', 'tech'),
     channel('sina-finance', '新浪财经', 'tech'),
-    channel('stock', '股票', 'tech'),
   ]),
 ]
 

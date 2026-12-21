@@ -381,6 +381,20 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(items[0]["meta"], "123 万热度")
         self.assertEqual(items[0]["subtitle"], "测试详情")
 
+    def test_stock_index_entry_shape(self) -> None:
+        entry = fetch_issue.stock_entry(
+            "上证指数",
+            "https://quote.eastmoney.com/zs000001.html",
+            3624.256,
+            4.523,
+            0.124,
+            "A股",
+        )
+        self.assertEqual(entry["price"], 3624.26)
+        self.assertEqual(entry["change"], 4.52)
+        self.assertEqual(entry["changePct"], 0.12)
+        self.assertEqual(entry["market"], "A股")
+
     def test_new_hot_list_normalization(self) -> None:
         toutiao = fetch_issue.normalize_channel_items(
             "toutiao",

@@ -1972,6 +1972,32 @@ a.history-title:hover {
   justify-self: end;
 }
 
+.stock-market + .stock-market {
+  margin-top: 15px;
+}
+
+.stock-market-title {
+  margin: 0 0 3px;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+}
+
+.stock-row {
+  color: inherit;
+  text-decoration: none;
+}
+
+.stock-panel .metal-price strong {
+  font-size: 19px;
+}
+
+.stock-panel .panel-foot {
+  margin-top: 16px;
+}
+
 .oil-trend {
   margin: 13px 0 0;
   padding: 10px 12px;

@@ -59,6 +59,10 @@ export interface ChannelItem {
   url?: string
   meta?: string
   subtitle?: string
+  price?: number
+  change?: number
+  changePct?: number
+  market?: string
 }
 
 export interface ChannelView {

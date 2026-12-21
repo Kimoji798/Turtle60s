@@ -123,6 +123,13 @@ export function isLiveChannel(channel: NewsChannelKey): channel is LiveChannelKe
   return channel in LIVE_CHANNEL_CONFIG
 }
 
+export function isLiveChannelView(
+  channel: LiveChannelKey,
+  viewKey: string,
+): boolean {
+  return LIVE_CHANNEL_CONFIG[channel].views.some((view) => view.key === viewKey)
+}
+
 export function mergeLiveChannelDefaults(
   channel: LiveChannelKey,
   label: string,

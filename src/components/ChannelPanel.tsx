@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import type { ChannelData, ChannelItem } from '../types'
 import { refreshTimeLabel } from '../lib/dates'
-import { fetchLiveChannel } from '../lib/liveNews'
+import { fetchLiveChannel, isLiveChannelView } from '../lib/liveNews'
 import type { LiveChannelKey } from '../lib/liveNews'
 import { useLiveData } from '../lib/useLiveData'
 import { ArrowUpRightIcon, RefreshIcon } from './Icons'
@@ -33,7 +33,7 @@ export function ChannelPanel({
     live &&
       liveChannelKey &&
       activeView &&
-      !(liveChannelKey === 'maoyan' && activeView.key === 'global'),
+      isLiveChannelView(liveChannelKey, activeView.key),
   )
   const liveState = useLiveData<ChannelItem[]>({
     initial: activeView?.items ?? [],
@@ -48,7 +48,7 @@ export function ChannelPanel({
         : Promise.resolve([]),
     enabled: liveEnabled,
   })
-  const displayItems = live && activeView ? liveState.data : activeView?.items ?? []
+  const displayItems = liveEnabled ? liveState.data : activeView?.items ?? []
 
   useEffect(() => {
     setViewKey(null)

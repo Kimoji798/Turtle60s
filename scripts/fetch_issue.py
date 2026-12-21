@@ -76,8 +76,25 @@ BILIBILI_ENTERTAINMENT_URL = (
 GITHUB_TRENDING_URL = "https://github.com/trending?since=daily"
 HUPU_HOT_URL = "https://bbs.hupu.com/all-gambia"
 STOCK_QUOTES_URL = (
-    "https://qt.gtimg.cn/q=s_sh000001,s_sz399001,s_sz399006,s_sh000300,s_sh000905"
+    "https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&secids="
+    "1.000001,0.399001,0.399006,1.000300,1.000905,"
+    "100.HSI,100.DJIA,100.NDX,100.SPX,100.N225,"
+    "100.FTSE,100.GDAXI,100.FCHI,100.KS11,100.SENSEX"
+    "&fields=f2,f3,f4,f12,f13,f14"
 )
+STOCK_GLOBAL_META = {
+    "HSI": ("港股", "^HSI"),
+    "DJIA": ("美股", "^DJI"),
+    "NDX": ("美股", "^NDX"),
+    "SPX": ("美股", "^GSPC"),
+    "N225": ("日股", "^N225"),
+    "FTSE": ("欧股", "^FTSE"),
+    "GDAXI": ("欧股", "^GDAXI"),
+    "FCHI": ("欧股", "^FCHI"),
+    "KS11": ("亚太", "^KS11"),
+    "SENSEX": ("亚太", "^BSESN"),
+}
+STOCK_NAME_OVERRIDES = {"NDX": "纳斯达克100"}
 MAOYAN_GLOBAL_URL = "https://piaofang.maoyan.com/i/globalBox/historyRank"
 BAIDU_HISTORY_BASE = "https://baike.baidu.com/cms/home/eventsOnHistory"
 BING_IMAGE_API = "https://global.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&setmkt=zh-cn"
@@ -1326,7 +1343,7 @@ def fetch_weibo_board_entries(cate: str) -> list[dict]:
 
 
 def fetch_weibo_entertainment() -> list[dict]:
-    return fetch_weibo_board_entries("entertainment")
+    return fetch_weibo_board_entries("entrank")
 
 
 def fetch_weibo_headlines() -> list[dict]:
@@ -1525,31 +1542,71 @@ def fetch_hupu_hot() -> list[dict]:
     return items
 
 
+def stock_entry(
+    name: object,
+    url: str,
+    price: float,
+    change: float,
+    change_pct: float,
+    market: str,
+) -> dict | None:
+    entry = channel_entry(name, url)
+    if not entry:
+        return None
+    entry.update(
+        {
+            "price": round(price, 2),
+            "change": round(change, 2),
+            "changePct": round(change_pct, 2),
+            "market": market,
+        }
+    )
+    return entry
+
+
 def fetch_stock_indices() -> list[dict]:
     raw = http_get(
         STOCK_QUOTES_URL,
-        accept="text/plain",
+        accept="application/json",
         timeout=20,
         retries=1,
-        headers={"Referer": "https://finance.qq.com/"},
+        headers={
+            "User-Agent": BROWSER_USER_AGENT,
+            "Referer": "https://quote.eastmoney.com/",
+        },
     )
-    text = raw.decode("gbk", errors="ignore")
+    payload = json.loads(raw.decode("utf-8-sig"))
+    rows = payload.get("data", {}).get("diff", [])
+    if not isinstance(rows, list):
+        return []
+
     items: list[dict] = []
-    for symbol, body in re.findall(r'v_s_([a-z0-9]+)="([^"]*)"', text, re.S):
-        parts = body.split("~")
-        if len(parts) < 6:
+    for row in rows:
+        if not isinstance(row, dict):
             continue
-        name = clean_inline(parts[1])
-        code = clean_inline(parts[2])
-        price = clean_inline(parts[3])
-        change = clean_inline(parts[4])
-        pct = clean_inline(parts[5])
-        entry = channel_entry(
-            name,
-            f"https://quote.eastmoney.com/zs{code}.html",
-            f"{price} · {pct}%",
-            f"涨跌 {change}",
-        )
+        code = clean_inline(row.get("f12"))
+        name = clean_inline(row.get("f14"))
+        if not code or not name:
+            continue
+        try:
+            price = float(row.get("f2"))
+            change_pct = float(row.get("f3"))
+            change = float(row.get("f4"))
+        except (TypeError, ValueError):
+            continue
+        name = STOCK_NAME_OVERRIDES.get(code, name)
+
+        if code in STOCK_GLOBAL_META:
+            market, yahoo_symbol = STOCK_GLOBAL_META[code]
+            url = (
+                "https://finance.yahoo.com/quote/"
+                f"{urllib.parse.quote(yahoo_symbol, safe='')}/"
+            )
+        else:
+            market = "A股"
+            url = f"https://quote.eastmoney.com/zs{code}.html"
+
+        entry = stock_entry(name, url, price, change, change_pct, market)
         if entry:
             items.append(entry)
     return items
