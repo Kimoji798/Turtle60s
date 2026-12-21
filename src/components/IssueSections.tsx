@@ -143,18 +143,10 @@ export function WeiboSection({ items }: WeiboSectionProps) {
 interface JokeCardProps {
   text: string
   source: string
-  refreshing?: boolean
-  error?: string
   onRefresh?: () => void
 }
 
-export function JokeCard({
-  text,
-  source,
-  refreshing = false,
-  error,
-  onRefresh,
-}: JokeCardProps) {
+export function JokeCard({ text, source, onRefresh }: JokeCardProps) {
   return (
     <section className="panel joke-panel" aria-labelledby="joke-title">
       <header className="panel-head panel-head-tight">
@@ -169,13 +161,9 @@ export function JokeCard({
             type="button"
             className="pill joke-refresh"
             onClick={onRefresh}
-            disabled={refreshing}
           >
-            <RefreshIcon
-              className={refreshing ? 'is-spinning' : undefined}
-              size={14}
-            />
-            {refreshing ? '正在换…' : '换一条'}
+            <RefreshIcon size={14} />
+            换一条
           </button>
         ) : null}
       </header>
@@ -187,11 +175,6 @@ export function JokeCard({
         <p>{text}</p>
       </blockquote>
       <p className="joke-source">{source}</p>
-      {error ? (
-        <p className="joke-error" role="status">
-          {error}
-        </p>
-      ) : null}
     </section>
   )
 }

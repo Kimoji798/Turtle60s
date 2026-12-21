@@ -1,0 +1,424 @@
+{
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T21:38:09+08:00",
+  "pools": {
+    "duanzi": [
+      {
+        "text": "只有在车站大排长龙时，才能真正意识到，自己是龙的传人。",
+        "source": "60s 段子"
+      },
+      {
+        "text": "穷只是暂时的，只要你努力，你会发现你慢慢就习惯了。",
+        "source": "60s 段子"
+      },
+      {
+        "text": "我不是那种落井下石的人，我是直接把井封了。",
+        "source": "60s 段子"
+      },
+      {
+        "text": "做好万全的准备，就是为了当机会来临时，你可以巧妙地避开它。",
+        "source": "60s 段子"
+      },
+      {
+        "text": "时间是最好的老师，但遗憾的是，最后它把所有学生都弄死了。",
+        "source": "60s 段子"
+      },
+      {
+        "text": "你的臭脚被毒蛇咬了，抢救了6个小时，毒蛇终于救了过来。",
+        "source": "60s 段子"
+      }
+    ],
+    "dad-joke": [
+      {
+        "category": "dad-joke",
+        "title": "冷笑话",
+        "body": "刚刚被邻居举报扰民了，因为我穷的叮当响。",
+        "meta": "Dad Joke · 第 151 条"
+      },
+      {
+        "category": "dad-joke",
+        "title": "冷笑话",
+        "body": "孙悟空被压在五指山下什么时候最想家？晚上，因为夜深人静的石猴（时候），是想家的石猴（时候）。",
+        "meta": "Dad Joke · 第 152 条"
+      },
+      {
+        "category": "dad-joke",
+        "title": "冷笑话",
+        "body": "许仙给老婆买了一顶帽子，白娘子戴上后感觉头很重，因为那是顶鸭舌（压蛇）帽。",
+        "meta": "Dad Joke · 第 153 条"
+      },
+      {
+        "category": "dad-joke",
+        "title": "冷笑话",
+        "body": "研究发现整天戴AirPods会影响爱情，因为AirPods没有音源（姻缘）。",
+        "meta": "Dad Joke · 第 154 条"
+      },
+      {
+        "category": "dad-joke",
+        "title": "冷笑话",
+        "body": "从前有个文盲在走路，他走着走着突然识字了，原来他走到了十字路口。",
+        "meta": "Dad Joke · 第 155 条"
+      },
+      {
+        "category": "dad-joke",
+        "title": "冷笑话",
+        "body": "藕的生长周期是200天，而鸡只需要50多天就能从小鸡变成鸡腿、鸡排、鸡胸肉，短时间内鸡变藕不变。",
+        "meta": "Dad Joke · 第 156 条"
+      }
+    ],
+    "answer": [
+      {
+        "category": "answer",
+        "title": "答案之书",
+        "body": "履行你的义务",
+        "meta": "答案之书 · 第 79 条",
+        "extra": "Fulfill your duty"
+      },
+      {
+        "category": "answer",
+        "title": "答案之书",
+        "body": "快刀斩乱麻",
+        "meta": "答案之书 · 第 80 条",
+        "extra": "Cut the knot quickly"
+      },
+      {
+        "category": "answer",
+        "title": "答案之书",
+        "body": "别在这上面下赌注",
+        "meta": "答案之书 · 第 81 条",
+        "extra": "Don't bet on this"
+      },
+      {
+        "category": "answer",
+        "title": "答案之书",
+        "body": "也许吧",
+        "meta": "答案之书 · 第 82 条",
+        "extra": "Maybe"
+      },
+      {
+        "category": "answer",
+        "title": "答案之书",
+        "body": "专注于你的家庭生活",
+        "meta": "答案之书 · 第 83 条",
+        "extra": "Focus on your family life"
+      },
+      {
+        "category": "answer",
+        "title": "答案之书",
+        "body": "绝对不",
+        "meta": "答案之书 · 第 84 条",
+        "extra": "Absolutely not"
+      }
+    ],
+    "luck": [
+      {
+        "category": "luck",
+        "title": "中吉",
+        "body": "竖起你的天线 去多收集情报吧！"
+      },
+      {
+        "category": "luck",
+        "title": "小吉",
+        "body": "能够通过新的体验深造自己的一天"
+      },
+      {
+        "category": "luck",
+        "title": "吉",
+        "body": "可能会抽到不错的签！？"
+      },
+      {
+        "category": "luck",
+        "title": "半吉",
+        "body": "灵感迸发的一天"
+      },
+      {
+        "category": "luck",
+        "title": "末吉",
+        "body": "可能会与好消息不期而遇的一天"
+      },
+      {
+        "category": "luck",
+        "title": "末小吉",
+        "body": "放松的日子 悠哉地度过吧"
+      }
+    ],
+    "kfc": [
+      {
+        "category": "kfc",
+        "title": "疯狂星期四",
+        "body": "大家好，我在 SHEIN 工作，公司马上要在伦敦上市了，在职同事都可以分到干股，我给大家一个内推邀请码，想要的同学可以试试：V50",
+        "meta": "v50 文案 · 第 62 条"
+      },
+      {
+        "category": "kfc",
+        "title": "疯狂星期四",
+        "body": "暗恋五年的人发朋友圈官宣了 我整夜买醉 哭累了 听说酸奶和炸鸡一起吃会中毒 酸奶我有了 你能不能帮我买份炸鸡 听说肯德基的毒性最强",
+        "meta": "v50 文案 · 第 63 条"
+      },
+      {
+        "category": "kfc",
+        "title": "疯狂星期四",
+        "body": "兄弟们，刚 Steam 上买艾尔登法环的 key 买多了一个，送你们了。KFC - CRAZY - THURSDAY - VME50",
+        "meta": "v50 文案 · 第 64 条"
+      },
+      {
+        "category": "kfc",
+        "title": "疯狂星期四",
+        "body": "✨ 疯狂星期四 ✨ ❤️ 活力周四 ✨ 激四情射 ❤️ ❤️ 想不想搞大我的肚子 ❤️ ❤️ 转我 100 ✨ 吃肯德基 ❤️",
+        "meta": "v50 文案 · 第 65 条"
+      },
+      {
+        "category": "kfc",
+        "title": "疯狂星期四",
+        "body": "今天是 2024 年最后一次 KFC 疯狂星期四，前 51 个你们都没请我吃，希望你们不要留下遗憾，把握住最后一个星期四，也把握住我",
+        "meta": "v50 文案 · 第 66 条"
+      },
+      {
+        "category": "kfc",
+        "title": "疯狂星期四",
+        "body": "网易和暴雪谈崩，代理商位置空缺，现在是千载难逢的好机会，和我融资一个亿拿下代理，一起发财！现在 V 我 50，我们肯德基详谈融资事宜",
+        "meta": "v50 文案 · 第 67 条"
+      }
+    ],
+    "fabing": [
+      {
+        "category": "fabing",
+        "title": "发病文学",
+        "body": "那一年，我记忆犹新。她大学毕业，拥有了众多粉丝，让人羡慕。而我还有两年学业，平庸的我各项都不如她优秀，如果不出意外的话，我应该永远都学不会炒股。甚至都无法和她留在同一座城市。认清了这一点，我果断提出分手，只为了不成为她的绊脚石。可主人死活不肯，一口一个爱我、无法离开我。眼泪像是断了线的珠子不停的往下掉，她的眼角都因为擦泪蹭红了。有那么一瞬间，我的信念动摇了，想着我也可以试试。但最终，理智占领了思想高地。我忍痛和她分手，并且拉黑了一切联系方式。一晃这么多年过去了，如今看到她依然这么幸福，我就已经很欣慰了。不过我过得也不错，精神病院里福利待遇很好，主人也时常来看我。不说了，她给我打电话了，我们要一起去玩摇摇乐了",
+        "meta": "互联网整活文案"
+      },
+      {
+        "category": "fabing",
+        "title": "发病文学",
+        "body": "“主人居然让我当舔狗！”，我吞了吞口水，壮起了胆子，慢慢的凑近她的脚，她没有反应，只是静静的欣赏着我的痴态，近在咫尺，我伸出舌头应该就能够到，那股清香闻的我有点晕，思绪飘渺，我不由得刚张开嘴妄图想去品味，不料她等的就是这一刻，把脚往前猛的一伸，不由分说的塞到了我的嘴里，“呜呜呜呜呜”，“怎么了？你应该很喜欢啊，笨狗，“呜呜呜呜呜”，如花般的清香混合着她特有香味弥漫在我的口腔以及鼻腔中，气味独特，直冲大脑，不行了，我要昏过去了，我番起的白眼貌似被她捕捉到，“别死过去啊”，伴随着激烈的斥责，她扭动起脚腕，脚趾在我的口腔中疯狂的搅动，欺负着我的舌头，疼痛使我清醒过来，我把舌头紧紧的贴在她的脚趾上，免得磕到牙齿，却有细细的品味出一丝咸味，更是欣喜，“看看你自己的样子，真是变态”",
+        "meta": "互联网整活文案"
+      },
+      {
+        "category": "fabing",
+        "title": "发病文学",
+        "body": "和主人做顶流，我顶他流",
+        "meta": "互联网整活文案"
+      },
+      {
+        "category": "fabing",
+        "title": "发病文学",
+        "body": "我好想做主人小姐的狗啊",
+        "meta": "互联网整活文案"
+      },
+      {
+        "category": "fabing",
+        "title": "发病文学",
+        "body": "和主人赛跑，他从后面狠狠地把我超了",
+        "meta": "互联网整活文案"
+      },
+      {
+        "category": "fabing",
+        "title": "发病文学",
+        "body": "主人，香香的软软的，唉嘿嘿嘿🥵🥵🥵",
+        "meta": "互联网整活文案"
+      }
+    ],
+    "changya": [
+      {
+        "category": "changya",
+        "title": "勇气大爆发",
+        "body": "原唱：土豆王国小乐队",
+        "meta": "翻唱：茉 莉 𝑺𝑵𝒁𝒀 • · 时长 0:34",
+        "extra": "心里种下一颗种子 哒啦滴哒啦\n他能实现小小愿望 有神奇魔法\n听说每个小孩都想要得到他\n准备好啦 哦哟 一起探索吧",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230315_1502712509_04eaa9e218a6.wav?auth_key=1798119471-0-0-23cbf313352c53d00b773f4101c59f21",
+        "link": "https://m.singduck.cn/user-piece/cont_Koj3bFjg9iTHHFVwp",
+        "linkLabel": "在线收听"
+      },
+      {
+        "category": "changya",
+        "title": "爱如火",
+        "body": "原唱：那艺娜",
+        "meta": "翻唱：逃离德令哈💢 · 时长 0:21",
+        "extra": "心在跳是爱情如烈火\n你在笑疯狂的人是我\n爱如火会温暖了心窝\n我看见爱的火焰闪烁",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230301_1388528688_c7dc5bb7f09b.wav?auth_key=1798119476-0-0-3027e0113ea45e24040780547dee642d",
+        "link": "https://m.singduck.cn/user-piece/cont_bop2h0lm9HqkTZk5l",
+        "linkLabel": "在线收听"
+      },
+      {
+        "category": "changya",
+        "title": "恶作剧",
+        "body": "原唱：王蓝茵",
+        "meta": "翻唱：𝑮𝑺_迷鹿_ · 时长 0:35",
+        "extra": "我想我会开始想念你\n可是我刚刚才遇见了你\n我怀疑这奇遇只是个恶作剧\n我想我已慢慢喜欢你",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/220929_965696173_b822a290c553.wav?auth_key=1798119484-0-0-759e2ee6ef9545d4855c965440e91c3a",
+        "link": "https://m.singduck.cn/user-piece/cont_toGZlBfZbukck2sHb",
+        "linkLabel": "在线收听"
+      },
+      {
+        "category": "changya",
+        "title": "桃花诺 (《上古情歌》电视剧片尾曲)",
+        "body": "原唱：G.E.M.邓紫棋",
+        "meta": "翻唱：𝐇 𝐊𝐢𝐭𝐭𝐲. 油焖小大虾 · 时长 0:25",
+        "extra": "花斑斑 留在爱你的路\n虔诚夙愿 来世路\n一念桃花因果渡",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230323_2005684361_ef28127350cc.wav?auth_key=1798119488-0-0-0241e85f7459bcfd44a9b7dfa45b17a0",
+        "link": "https://m.singduck.cn/user-piece/cont_9o73vLjV8gBVXsaTK",
+        "linkLabel": "在线收听"
+      }
+    ],
+    "color": [
+      {
+        "category": "color",
+        "title": "象牙",
+        "body": "#F3EBDD",
+        "meta": "rgb(243, 235, 221)",
+        "swatches": [
+          {
+            "hex": "#F3EBDD",
+            "name": "象牙"
+          },
+          {
+            "hex": "#DDE5F3",
+            "name": "互补色"
+          }
+        ]
+      },
+      {
+        "category": "color",
+        "title": "胭脂",
+        "body": "#A94D35",
+        "meta": "rgb(169, 77, 53)",
+        "swatches": [
+          {
+            "hex": "#A94D35",
+            "name": "胭脂"
+          },
+          {
+            "hex": "#3591A9",
+            "name": "互补色"
+          }
+        ]
+      },
+      {
+        "category": "color",
+        "title": "松绿",
+        "body": "#1F6F5C",
+        "meta": "rgb(31, 111, 92)",
+        "swatches": [
+          {
+            "hex": "#1F6F5C",
+            "name": "松绿"
+          },
+          {
+            "hex": "#6F1F32",
+            "name": "互补色"
+          }
+        ]
+      },
+      {
+        "category": "color",
+        "title": "珊瑚",
+        "body": "#D86A4A",
+        "meta": "rgb(216, 106, 74)",
+        "swatches": [
+          {
+            "hex": "#D86A4A",
+            "name": "珊瑚"
+          },
+          {
+            "hex": "#4AB8D8",
+            "name": "互补色"
+          }
+        ]
+      },
+      {
+        "category": "color",
+        "title": "琥珀",
+        "body": "#C58B3C",
+        "meta": "rgb(197, 139, 60)",
+        "swatches": [
+          {
+            "hex": "#C58B3C",
+            "name": "琥珀"
+          },
+          {
+            "hex": "#3C76C5",
+            "name": "互补色"
+          }
+        ]
+      },
+      {
+        "category": "color",
+        "title": "月白",
+        "body": "#DCE7E8",
+        "meta": "rgb(220, 231, 232)",
+        "swatches": [
+          {
+            "hex": "#DCE7E8",
+            "name": "月白"
+          },
+          {
+            "hex": "#E8DDDC",
+            "name": "互补色"
+          }
+        ]
+      }
+    ],
+    "chemical": [
+      {
+        "category": "chemical",
+        "title": "咖啡因",
+        "body": "分子式：C8H10N4O2",
+        "link": "https://pubchem.ncbi.nlm.nih.gov/compound/2519",
+        "linkLabel": "在 PubChem 查看",
+        "image": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2519/PNG",
+        "meta": "分子量 194.19",
+        "extra": "Caffeine"
+      },
+      {
+        "category": "chemical",
+        "title": "阿司匹林",
+        "body": "分子式：C9H8O4",
+        "link": "https://pubchem.ncbi.nlm.nih.gov/compound/2244",
+        "linkLabel": "在 PubChem 查看",
+        "image": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2244/PNG",
+        "meta": "分子量 180.16",
+        "extra": "Aspirin"
+      },
+      {
+        "category": "chemical",
+        "title": "葡萄糖",
+        "body": "分子式：C6H12O6",
+        "link": "https://pubchem.ncbi.nlm.nih.gov/compound/5793",
+        "linkLabel": "在 PubChem 查看",
+        "image": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5793/PNG",
+        "meta": "分子量 180.16",
+        "extra": "D-Glucose"
+      },
+      {
+        "category": "chemical",
+        "title": "蔗糖",
+        "body": "分子式：C12H22O11",
+        "link": "https://pubchem.ncbi.nlm.nih.gov/compound/5988",
+        "linkLabel": "在 PubChem 查看",
+        "image": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5988/PNG",
+        "meta": "分子量 342.30",
+        "extra": "Sucrose"
+      },
+      {
+        "category": "chemical",
+        "title": "维生素C",
+        "body": "分子式：C6H8O6",
+        "link": "https://pubchem.ncbi.nlm.nih.gov/compound/54670067",
+        "linkLabel": "在 PubChem 查看",
+        "image": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/54670067/PNG",
+        "meta": "分子量 176.12",
+        "extra": "L-Ascorbic Acid"
+      },
+      {
+        "category": "chemical",
+        "title": "氯化钠",
+        "body": "分子式：ClNa",
+        "link": "https://pubchem.ncbi.nlm.nih.gov/compound/5234",
+        "linkLabel": "在 PubChem 查看",
+        "image": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5234/PNG",
+        "meta": "分子量 58.44",
+        "extra": "Sodium Chloride"
+      }
+    ]
+  }
+}

@@ -1,4 +1,5 @@
 import type { ArchiveIndex, Issue } from '../types'
+import type { LightPools } from './light'
 
 const DATA_ROOT = `${import.meta.env.BASE_URL}data/`
 const ISSUE_CACHE_KEY = 'turtle60s:last-issue'
@@ -38,6 +39,30 @@ function isArchiveIndex(value: unknown): value is ArchiveIndex {
   )
 }
 
+function isLightPools(value: unknown): value is LightPools {
+  if (
+    !isRecord(value) ||
+    typeof value.date !== 'string' ||
+    typeof value.generatedAt !== 'string' ||
+    !isRecord(value.pools)
+  ) {
+    return false
+  }
+
+  const pools = value.pools
+  return [
+    'duanzi',
+    'dad-joke',
+    'answer',
+    'luck',
+    'kfc',
+    'fabing',
+    'changya',
+    'color',
+    'chemical',
+  ].every((key) => Array.isArray(pools[key]))
+}
+
 async function getJson<T>(
   path: string,
   signal?: AbortSignal,
@@ -73,6 +98,14 @@ export async function loadLatestIssue(signal?: AbortSignal): Promise<Issue> {
     throw new Error('日报数据格式不正确')
   }
   return issue
+}
+
+export async function loadLightPools(signal?: AbortSignal): Promise<LightPools> {
+  const pools = await getJson<unknown>('light.json', signal)
+  if (!isLightPools(pools)) {
+    throw new Error('随机盒子数据格式不正确')
+  }
+  return pools
 }
 
 export function readCachedIssue(): Issue | null {

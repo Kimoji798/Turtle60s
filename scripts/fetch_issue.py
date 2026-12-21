@@ -9,6 +9,7 @@ push must never claim that yesterday's digest is today's.
 from __future__ import annotations
 
 import argparse
+import colorsys
 import concurrent.futures
 import datetime as dt
 import html
@@ -52,11 +53,38 @@ BING_IMAGE_API = "https://global.bing.com/HPImageArchive.aspx?format=js&idx=0&n=
 HITOKOTO_RAW_URL = (
     "https://raw.githubusercontent.com/vikiboss/60s/main/src/modules/hitokoto/hitokoto.json"
 )
+SIXTY_MODULE_BASE = "https://raw.githubusercontent.com/vikiboss/60s/main/src/modules"
+V50_POOL_URL = "https://raw.githubusercontent.com/vikiboss/v50/main/static/v50.json"
 TENCENT_WEATHER_API = "https://i.news.qq.com/weather/common"
 WEATHER_CITIES = (
     {"name": "西安", "province": "陕西省", "city": "西安市", "county": ""},
     {"name": "汉中", "province": "陕西省", "city": "汉中市", "county": ""},
     {"name": "绥德", "province": "陕西省", "city": "榆林市", "county": "绥德县"},
+)
+LIGHT_POOL_FILE = DATA_DIR / "light.json"
+CHEMISTRY_POOL_FILE = Path(__file__).resolve().parent / "chemistry_pool.json"
+LIGHT_POOL_SIZE = 6
+COLOR_SEEDS = (
+    ("松绿", "#1F6F5C"),
+    ("珊瑚", "#D86A4A"),
+    ("琥珀", "#C58B3C"),
+    ("月白", "#DCE7E8"),
+    ("黛蓝", "#2F4F6F"),
+    ("朱砂", "#B83B3B"),
+    ("竹青", "#5F8A5A"),
+    ("杏黄", "#E7A93A"),
+    ("藕荷", "#B784A7"),
+    ("青瓷", "#A8C9B8"),
+    ("苍蓝", "#3A6EA5"),
+    ("雪青", "#D8CFE6"),
+    ("秋香", "#8A8B3A"),
+    ("胡桃", "#6B4F3A"),
+    ("烟灰", "#7A7F7C"),
+    ("暮紫", "#6F5B8C"),
+    ("蜜桃", "#F2B5A0"),
+    ("墨黑", "#202724"),
+    ("象牙", "#F3EBDD"),
+    ("胭脂", "#A94D35"),
 )
 
 TAG_RE = re.compile(r"<[^>]+>")
@@ -742,6 +770,306 @@ def fetch_weather(target: dt.date) -> tuple[list[dict], str]:
     return cities, status
 
 
+def pick_pool_indices(
+    length: int,
+    target: dt.date,
+    salt: int,
+    count: int = LIGHT_POOL_SIZE,
+) -> list[int]:
+    if length <= 0:
+        return []
+    start = (target.toordinal() * 37 + salt) % length
+    return [(start + offset) % length for offset in range(min(count, length))]
+
+
+def https_url(value: object) -> str | None:
+    url = parse_url(value)
+    if url is None:
+        return None
+    return f"https://{url[7:]}" if url.startswith("http://") else url
+
+
+def format_changya_duration(value: object) -> str:
+    seconds = try_int(value)
+    if seconds is None or seconds < 0:
+        return ""
+    if seconds > 3600:
+        seconds = int(seconds / 1000)
+    return f"{seconds // 60}:{seconds % 60:02d}"
+
+
+def normalize_changya_item(data: object) -> dict | None:
+    if not isinstance(data, dict):
+        return None
+    user = data.get("user") if isinstance(data.get("user"), dict) else {}
+    song = data.get("song") if isinstance(data.get("song"), dict) else {}
+    audio = data.get("audio") if isinstance(data.get("audio"), dict) else {}
+    if not isinstance(user, dict) or not isinstance(song, dict) or not isinstance(audio, dict):
+        return None
+
+    title = clean_inline(song.get("name")) or "唱鸭随机翻唱"
+    singer = clean_inline(song.get("singer"))
+    nickname = clean_inline(user.get("nickname"))
+    duration = format_changya_duration(audio.get("duration"))
+    lyrics = [
+        clean_text(line)
+        for line in (song.get("lyrics") if isinstance(song.get("lyrics"), list) else [])
+        if clean_text(line)
+    ][:4]
+    audio_url = https_url(audio.get("url"))
+    link = parse_url(audio.get("link"))
+
+    meta = " · ".join(
+        part
+        for part in (
+            f"翻唱：{nickname}" if nickname else "",
+            f"时长 {duration}" if duration else "",
+        )
+        if part
+    )
+
+    item = {
+        "category": "changya",
+        "title": title,
+        "body": f"原唱：{singer}" if singer else "随机翻唱",
+        "meta": meta or None,
+        "extra": "\n".join(lyrics) or None,
+        "audioUrl": audio_url,
+        "link": link,
+        "linkLabel": "在线收听" if link else None,
+    }
+    return {key: value for key, value in item.items() if value is not None}
+
+
+def fetch_changya_pool(count: int = 4) -> list[dict]:
+    pool: list[dict] = []
+    seen: set[str] = set()
+    attempts = 0
+
+    while len(pool) < count and attempts < count * 2:
+        attempts += 1
+        try:
+            raw = http_get(
+                f"{API_BASE}/v2/changya?encoding=json",
+                accept="application/json",
+                timeout=30,
+                retries=0,
+            )
+            payload = json.loads(raw.decode("utf-8-sig"))
+            data = payload.get("data") if isinstance(payload, dict) else None
+            item = normalize_changya_item(data)
+            if item is None:
+                raise ValueError("唱鸭返回格式不正确")
+            key = str(item.get("link") or item.get("audioUrl") or item.get("title") or "")
+            if key and key not in seen:
+                seen.add(key)
+                pool.append(item)
+        except (
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            TimeoutError,
+            OSError,
+            ValueError,
+        ) as error:
+            print(f"唱鸭接口第 {attempts} 次取池失败（{type(error).__name__}）。", flush=True)
+        time.sleep(0.8)
+
+    return pool
+
+
+def color_light_item(name: str, value: str) -> dict:
+    raw = value.lstrip("#").upper()
+    if len(raw) == 3:
+        raw = "".join(char + char for char in raw)
+    r = int(raw[0:2], 16)
+    g = int(raw[2:4], 16)
+    b = int(raw[4:6], 16)
+    h, lightness, saturation = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    cr, cg, cb = colorsys.hls_to_rgb((h + 0.5) % 1.0, lightness, saturation)
+    complementary = f"#{round(cr * 255):02X}{round(cg * 255):02X}{round(cb * 255):02X}"
+    hex_value = f"#{raw}"
+
+    return {
+        "category": "color",
+        "title": name,
+        "body": hex_value,
+        "meta": f"rgb({r}, {g}, {b})",
+        "swatches": [
+            {"hex": hex_value, "name": name},
+            {"hex": complementary, "name": "互补色"},
+        ],
+    }
+
+
+def fetch_pool_list(url: str, label: str) -> list:
+    raw = http_get(
+        url,
+        accept="application/json",
+        timeout=30,
+        retries=1,
+    )
+    payload = json.loads(raw.decode("utf-8-sig"))
+    if not isinstance(payload, list):
+        raise ValueError(f"{label} 不是列表")
+    return payload
+
+
+def build_light_pool(target: dt.date) -> dict:
+    pools: dict[str, list] = {
+        "duanzi": [],
+        "dad-joke": [],
+        "answer": [],
+        "luck": [],
+        "kfc": [],
+        "fabing": [],
+        "changya": [],
+        "color": [],
+        "chemical": [],
+    }
+
+    static_sources = (
+        ("duanzi", f"{SIXTY_MODULE_BASE}/duanzi/duanzi.json", 11),
+        ("dad-joke", f"{SIXTY_MODULE_BASE}/dad-joke/dad-joke.json", 23),
+        ("answer", f"{SIXTY_MODULE_BASE}/answer/answer.json", 31),
+        ("luck", f"{SIXTY_MODULE_BASE}/luck/luck.json", 43),
+        ("kfc", V50_POOL_URL, 59),
+        ("fabing", f"{SIXTY_MODULE_BASE}/fabing/fabing.json", 67),
+    )
+
+    for category, url, salt in static_sources:
+        try:
+            source = fetch_pool_list(url, category)
+            indices = pick_pool_indices(len(source), target, salt)
+            if category == "duanzi":
+                pools[category] = [
+                    {"text": clean_text(source[index]), "source": "60s 段子"}
+                    for index in indices
+                    if clean_text(source[index])
+                ]
+            elif category == "dad-joke":
+                pools[category] = [
+                    {
+                        "category": "dad-joke",
+                        "title": "冷笑话",
+                        "body": clean_text(source[index]),
+                        "meta": f"Dad Joke · 第 {index + 1} 条",
+                    }
+                    for index in indices
+                    if clean_text(source[index])
+                ]
+            elif category == "answer":
+                for index in indices:
+                    row = source[index]
+                    if not isinstance(row, dict):
+                        continue
+                    answer = clean_text(row.get("answer"))
+                    if not answer:
+                        continue
+                    item = {
+                        "category": "answer",
+                        "title": "答案之书",
+                        "body": answer,
+                        "meta": f"答案之书 · 第 {index + 1} 条",
+                    }
+                    answer_en = clean_text(row.get("answer_en"))
+                    if answer_en:
+                        item["extra"] = answer_en
+                    pools[category].append(item)
+            elif category == "luck":
+                for index in indices:
+                    row = source[index]
+                    if not isinstance(row, dict):
+                        continue
+                    contents = [
+                        clean_text(item)
+                        for item in (row.get("content") if isinstance(row.get("content"), list) else [])
+                        if clean_text(item)
+                    ]
+                    if not contents:
+                        continue
+                    pools[category].append(
+                        {
+                            "category": "luck",
+                            "title": clean_inline(row.get("good-luck")) or "今日运势",
+                            "body": contents[(target.toordinal() + index) % len(contents)],
+                        }
+                    )
+            elif category == "kfc":
+                pools[category] = [
+                    {
+                        "category": "kfc",
+                        "title": "疯狂星期四",
+                        "body": clean_text(source[index]),
+                        "meta": f"v50 文案 · 第 {index + 1} 条",
+                    }
+                    for index in indices
+                    if clean_text(source[index])
+                ]
+            elif category == "fabing":
+                pools[category] = [
+                    {
+                        "category": "fabing",
+                        "title": "发病文学",
+                        "body": clean_text(source[index]).replace("[name]", "主人"),
+                        "meta": "互联网整活文案",
+                    }
+                    for index in indices
+                    if clean_text(source[index])
+                ]
+        except (
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            TimeoutError,
+            OSError,
+            ValueError,
+        ) as error:
+            print(f"{category} 本地池抓取失败（{type(error).__name__}）。", flush=True)
+
+    color_indices = pick_pool_indices(len(COLOR_SEEDS), target, 71)
+    pools["color"] = [color_light_item(*COLOR_SEEDS[index]) for index in color_indices]
+
+    try:
+        chemistry_source = read_json(CHEMISTRY_POOL_FILE)
+        if isinstance(chemistry_source, list):
+            chemistry_indices = pick_pool_indices(len(chemistry_source), target, 83)
+            for index in chemistry_indices:
+                row = chemistry_source[index]
+                if not isinstance(row, dict):
+                    continue
+                cid = row.get("cid")
+                name = clean_inline(row.get("name"))
+                formula = clean_inline(row.get("formula"))
+                if not isinstance(cid, int) or not name:
+                    continue
+                item = {
+                    "category": "chemical",
+                    "title": name,
+                    "body": f"分子式：{formula}" if formula else "",
+                    "link": f"https://pubchem.ncbi.nlm.nih.gov/compound/{cid}",
+                    "linkLabel": "在 PubChem 查看",
+                    "image": f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{cid}/PNG",
+                }
+                mass = clean_inline(row.get("mass"))
+                if mass:
+                    item["meta"] = f"分子量 {mass}"
+                name_en = clean_inline(row.get("nameEn"))
+                if name_en:
+                    item["extra"] = name_en
+                pools["chemical"].append(item)
+        else:
+            raise ValueError("化学池文件不是列表")
+    except (OSError, ValueError, TypeError) as error:
+        print(f"化学池不可用（{type(error).__name__}）。", flush=True)
+
+    pools["changya"] = fetch_changya_pool()
+
+    return {
+        "date": target.isoformat(),
+        "generatedAt": now_iso(),
+        "pools": pools,
+    }
+
+
 def child_text(element: ET.Element, names: set[str]) -> str:
     for child in list(element):
         local = child.tag.rsplit("}", 1)[-1]
@@ -1209,12 +1537,20 @@ def main() -> None:
     )
     write_issue(issue)
 
+    light_pool = build_light_pool(target)
+    atomic_write_json(LIGHT_POOL_FILE, light_pool)
+    pool_counts = ", ".join(
+        f"{key} {len(value)}"
+        for key, value in light_pool["pools"].items()
+        if value
+    )
     print(
         f"已写入 {LATEST_FILE.relative_to(ROOT)}："
         f"国内 {len(issue['domestic'])} 条，国外 {len(issue['international'])} 条，"
         f"微博 {len(issue['weibo'])} 条。",
         flush=True,
     )
+    print(f"已写入 {LIGHT_POOL_FILE.relative_to(ROOT)}：{pool_counts}", flush=True)
 
 
 if __name__ == "__main__":

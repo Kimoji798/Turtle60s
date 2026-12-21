@@ -287,6 +287,38 @@ class PipelineTests(unittest.TestCase):
         picked = fetch_issue.fallback_joke(target, pool[0])
         self.assertNotEqual(picked["text"], pool[0])
 
+    def test_pick_pool_indices_are_deterministic_and_unique(self) -> None:
+        target = dt.date(2026, 12, 21)
+        first = fetch_issue.pick_pool_indices(20, target, 11, 6)
+        second = fetch_issue.pick_pool_indices(20, target, 11, 6)
+        self.assertEqual(first, second)
+        self.assertEqual(len(first), 6)
+        self.assertEqual(len(set(first)), 6)
+        self.assertTrue(all(0 <= index < 20 for index in first))
+
+    def test_checked_in_light_pool_shape(self) -> None:
+        if not fetch_issue.LIGHT_POOL_FILE.exists():
+            self.skipTest("light.json is not present")
+        pool = json.loads(fetch_issue.LIGHT_POOL_FILE.read_text(encoding="utf-8"))
+        self.assertRegex(pool["date"], r"^\d{4}-\d{2}-\d{2}$")
+        self.assertTrue(pool["generatedAt"])
+        categories = (
+            "duanzi",
+            "dad-joke",
+            "answer",
+            "luck",
+            "kfc",
+            "fabing",
+            "changya",
+            "color",
+            "chemical",
+        )
+        for category in categories:
+            self.assertIsInstance(pool["pools"].get(category), list)
+        self.assertGreater(len(pool["pools"]["duanzi"]), 0)
+        self.assertGreater(len(pool["pools"]["chemical"]), 0)
+        self.assertGreater(len(pool["pools"]["color"]), 0)
+
     def test_checked_in_latest_issue_shape(self) -> None:
         if not fetch_issue.LATEST_FILE.exists():
             self.skipTest("latest.json is not present")

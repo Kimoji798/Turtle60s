@@ -1,0 +1,191 @@
+[
+  {
+    "cid": 962,
+    "name": "水",
+    "nameEn": "Water",
+    "formula": "H2O",
+    "mass": "18.015"
+  },
+  {
+    "cid": 280,
+    "name": "二氧化碳",
+    "nameEn": "Carbon Dioxide",
+    "formula": "CO2",
+    "mass": "44.009"
+  },
+  {
+    "cid": 977,
+    "name": "氧气",
+    "nameEn": "Oxygen",
+    "formula": "O2",
+    "mass": "31.999"
+  },
+  {
+    "cid": 947,
+    "name": "氮气",
+    "nameEn": "Nitrogen",
+    "formula": "N2",
+    "mass": "28.014"
+  },
+  {
+    "cid": 281,
+    "name": "一氧化碳",
+    "nameEn": "Carbon Monoxide",
+    "formula": "CO",
+    "mass": "28.010"
+  },
+  {
+    "cid": 1119,
+    "name": "二氧化硫",
+    "nameEn": "Sulfur Dioxide",
+    "formula": "O2S",
+    "mass": "64.07"
+  },
+  {
+    "cid": 297,
+    "name": "甲烷",
+    "nameEn": "Methane",
+    "formula": "CH4",
+    "mass": "16.043"
+  },
+  {
+    "cid": 702,
+    "name": "乙醇",
+    "nameEn": "Ethanol",
+    "formula": "C2H6O",
+    "mass": "46.07"
+  },
+  {
+    "cid": 887,
+    "name": "甲醇",
+    "nameEn": "Methanol",
+    "formula": "CH4O",
+    "mass": "32.042"
+  },
+  {
+    "cid": 176,
+    "name": "乙酸",
+    "nameEn": "Acetic Acid",
+    "formula": "C2H4O2",
+    "mass": "60.05"
+  },
+  {
+    "cid": 311,
+    "name": "柠檬酸",
+    "nameEn": "Citric Acid",
+    "formula": "C6H8O7",
+    "mass": "192.12"
+  },
+  {
+    "cid": 2519,
+    "name": "咖啡因",
+    "nameEn": "Caffeine",
+    "formula": "C8H10N4O2",
+    "mass": "194.19"
+  },
+  {
+    "cid": 2244,
+    "name": "阿司匹林",
+    "nameEn": "Aspirin",
+    "formula": "C9H8O4",
+    "mass": "180.16"
+  },
+  {
+    "cid": 5793,
+    "name": "葡萄糖",
+    "nameEn": "D-Glucose",
+    "formula": "C6H12O6",
+    "mass": "180.16"
+  },
+  {
+    "cid": 5988,
+    "name": "蔗糖",
+    "nameEn": "Sucrose",
+    "formula": "C12H22O11",
+    "mass": "342.30"
+  },
+  {
+    "cid": 54670067,
+    "name": "维生素C",
+    "nameEn": "L-Ascorbic Acid",
+    "formula": "C6H8O6",
+    "mass": "176.12"
+  },
+  {
+    "cid": 5234,
+    "name": "氯化钠",
+    "nameEn": "Sodium Chloride",
+    "formula": "ClNa",
+    "mass": "58.44"
+  },
+  {
+    "cid": 1176,
+    "name": "尿素",
+    "nameEn": "Urea",
+    "formula": "CH4N2O",
+    "mass": "60.056"
+  },
+  {
+    "cid": 241,
+    "name": "苯",
+    "nameEn": "Benzene",
+    "formula": "C6H6",
+    "mass": "78.11"
+  },
+  {
+    "cid": 1140,
+    "name": "甲苯",
+    "nameEn": "Toluene",
+    "formula": "C7H8",
+    "mass": "92.14"
+  },
+  {
+    "cid": 180,
+    "name": "丙酮",
+    "nameEn": "Acetone",
+    "formula": "C3H6O",
+    "mass": "58.08"
+  },
+  {
+    "cid": 222,
+    "name": "氨",
+    "nameEn": "Ammonia",
+    "formula": "H3N",
+    "mass": "17.031"
+  },
+  {
+    "cid": 784,
+    "name": "过氧化氢",
+    "nameEn": "Hydrogen Peroxide",
+    "formula": "H2O2",
+    "mass": "34.015"
+  },
+  {
+    "cid": 10112,
+    "name": "碳酸钙",
+    "nameEn": "Calcium Carbonate",
+    "formula": "CCaO3",
+    "mass": "100.09"
+  },
+  {
+    "cid": 1118,
+    "name": "硫酸",
+    "nameEn": "Sulfuric Acid",
+    "formula": "H2O4S",
+    "mass": "98.08"
+  },
+  {
+    "cid": 313,
+    "name": "盐酸",
+    "nameEn": "Hydrochloric Acid",
+    "formula": "ClH",
+    "mass": "36.46"
+  },
+  {
+    "cid": 14798,
+    "name": "氢氧化钠",
+    "nameEn": "Sodium Hydroxide",
+    "formula": "HNaO",
+    "mass": "39.997"
+  }
+]

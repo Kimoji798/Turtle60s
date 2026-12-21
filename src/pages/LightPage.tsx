@@ -1,50 +1,53 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { PageHeader } from '../components/PageHeader'
 import { JokeCard } from '../components/IssueSections'
 import { RandomBox } from '../components/RandomBox'
-import { fetchLiveJoke, getLiveErrorMessage } from '../lib/live'
+import { loadLightPools } from '../lib/data'
+import type { LightPools } from '../lib/light'
 import type { Issue } from '../types'
 
 export function LightPage({ issue }: { issue: Issue }) {
+  const [pools, setPools] = useState<LightPools | null>(null)
+  const [poolLoading, setPoolLoading] = useState(true)
+  const [poolError, setPoolError] = useState('')
   const [joke, setJoke] = useState(issue.joke)
-  const [jokeRefreshing, setJokeRefreshing] = useState(false)
-  const [jokeError, setJokeError] = useState('')
-  const jokeRequest = useRef<AbortController | null>(null)
+  const [jokeCursor, setJokeCursor] = useState(-1)
 
   useEffect(() => {
-    jokeRequest.current?.abort()
-    jokeRequest.current = null
     setJoke(issue.joke)
-    setJokeRefreshing(false)
-    setJokeError('')
+    setJokeCursor(-1)
   }, [issue.date, issue.joke.source, issue.joke.text])
 
   useEffect(() => {
-    return () => jokeRequest.current?.abort()
+    let cancelled = false
+    setPoolLoading(true)
+    setPoolError('')
+
+    loadLightPools()
+      .then((data) => {
+        if (cancelled) return
+        setPools(data)
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setPoolError('随机盒子暂时没有拿到，晚点刷新看看。')
+        }
+      })
+      .finally(() => {
+        if (!cancelled) setPoolLoading(false)
+      })
+
+    return () => {
+      cancelled = true
+    }
   }, [])
 
-  const refreshJoke = async () => {
-    if (jokeRefreshing) return
-
-    const controller = new AbortController()
-    jokeRequest.current?.abort()
-    jokeRequest.current = controller
-    setJokeRefreshing(true)
-    setJokeError('')
-
-    try {
-      const next = await fetchLiveJoke(controller.signal)
-      if (controller.signal.aborted) return
-      setJoke(next)
-    } catch (requestError) {
-      if (controller.signal.aborted) return
-      setJokeError(getLiveErrorMessage(requestError))
-    } finally {
-      if (jokeRequest.current === controller) {
-        jokeRequest.current = null
-        setJokeRefreshing(false)
-      }
-    }
+  const jokes = pools?.pools.duanzi ?? []
+  const cycleJoke = () => {
+    if (jokes.length === 0) return
+    const next = (jokeCursor + 1) % jokes.length
+    setJokeCursor(next)
+    setJoke(jokes[next])
   }
 
   return (
@@ -58,11 +61,9 @@ export function LightPage({ issue }: { issue: Issue }) {
         <JokeCard
           text={joke.text}
           source={joke.source}
-          refreshing={jokeRefreshing}
-          error={jokeError}
-          onRefresh={() => void refreshJoke()}
+          onRefresh={jokes.length > 0 ? cycleJoke : undefined}
         />
-        <RandomBox />
+        <RandomBox pools={pools} loading={poolLoading} error={poolError} />
       </main>
     </>
   )
