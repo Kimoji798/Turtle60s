@@ -36,6 +36,11 @@ function deltaInfo(
   }
 }
 
+function valueTone(value?: number): string {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return ''
+  return value > 0 ? 'life-value-up' : value < 0 ? 'life-value-down' : ''
+}
+
 function Delta({
   value,
   pct,
@@ -373,7 +378,9 @@ function GoldContent({ gold }: { gold?: GoldData }) {
       <div className="gold-hero">
         <div>
           <span className="gold-hero-label">{goldLabel(primary.name)}</span>
-          <strong className="gold-hero-price">{primary.sellPrice}</strong>
+          <strong className={`gold-hero-price ${valueTone(primary.change)}`}>
+            {primary.sellPrice}
+          </strong>
           <span className="gold-hero-unit">{primary.unit}</span>
           <Delta
             value={primary.change}
@@ -382,7 +389,7 @@ function GoldContent({ gold }: { gold?: GoldData }) {
           />
         </div>
         {primary.highPrice || primary.lowPrice ? (
-          <p className="gold-hero-range">
+          <p className={`gold-hero-range ${valueTone(primary.change)}`}>
             {primary.lowPrice ? `低 ${primary.lowPrice}` : null}
             {primary.lowPrice && primary.highPrice ? ' · ' : null}
             {primary.highPrice ? `高 ${primary.highPrice}` : null}
@@ -395,7 +402,7 @@ function GoldContent({ gold }: { gold?: GoldData }) {
           {others.map((metal) => (
             <div className="gold-cell" key={metal.name}>
               <span>{goldLabel(metal.name)}</span>
-              <strong>{metal.sellPrice}</strong>
+              <strong className={valueTone(metal.change)}>{metal.sellPrice}</strong>
               <small>{metal.unit}</small>
               <Delta value={metal.change} pct={metal.changePct} />
             </div>
@@ -416,7 +423,9 @@ function GoldContent({ gold }: { gold?: GoldData }) {
                     key={`${section.title}-${index}`}
                   >
                     <span>{row.name}</span>
-                    <strong>{row.price}</strong>
+                    <strong className={valueTone(primary.change)}>
+                      {row.price}
+                    </strong>
                     <small>{row.unit}</small>
                   </div>
                 ))}
@@ -454,7 +463,7 @@ function MetalQuotesContent({
           <div className="metal-row" key={item.name}>
             <span className="metal-name">{item.name}</span>
             <span className="metal-price">
-              <strong>{item.price}</strong>
+              <strong className={valueTone(item.change)}>{item.price}</strong>
               <small>{item.unit}</small>
             </span>
             <Delta value={item.change} pct={item.changePct} />
@@ -480,7 +489,9 @@ function OilContent({ oil }: { oil?: OilData }) {
           <div className="oil-row" key={item.name}>
             <span className="oil-name">{item.name.replace('#', '号')}</span>
             <span className="oil-price">
-              <strong>{item.price.toFixed(2)}</strong>
+              <strong className={valueTone(item.change)}>
+                {item.price.toFixed(2)}
+              </strong>
               <small>{item.unit}</small>
             </span>
             <Delta value={item.change} pct={item.changePct} />
@@ -511,7 +522,9 @@ function ExchangeContent({ exchange }: { exchange?: ExchangeData }) {
           <div className="exchange-row" key={item.currency}>
             <span className="exchange-name">{exchangeRateLabel(item)}</span>
             <span className="exchange-rate">
-              <strong>{item.rate.toFixed(4)}</strong>
+              <strong className={valueTone(item.change)}>
+                {item.rate.toFixed(4)}
+              </strong>
               <small>{item.unit}</small>
             </span>
             <Delta

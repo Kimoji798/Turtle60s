@@ -32,6 +32,8 @@
   --border-soft: rgba(31, 42, 37, 0.08);
   --border-strong: rgba(31, 42, 37, 0.18);
   --shadow: 0 18px 48px rgba(31, 42, 37, 0.06);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --standalone-top: 0px;
   --serif: "Iowan Old Style", "Palatino Linotype", "Songti SC", "STSong",
     "Noto Serif SC", "SimSun", Georgia, serif;
   --sans: "Avenir Next", "SF Pro Text", -apple-system, BlinkMacSystemFont,
@@ -100,10 +102,14 @@ button {
     linear-gradient(180deg, #f8f3e9 0%, #f2ebdd 100%);
 }
 
+html[data-standalone='true'] {
+  --standalone-top: 52px;
+}
+
 .page {
   width: min(100% - 32px, 680px);
   margin: 0 auto;
-  padding: calc(8px + env(safe-area-inset-top)) 0
+  padding: calc(4px + max(var(--safe-top), var(--standalone-top))) 0
     calc(32px + env(safe-area-inset-bottom));
 }
 
@@ -122,7 +128,7 @@ button {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 6px 2px 16px;
+  padding: 4px 2px 16px;
 }
 
 .brand {
@@ -1873,6 +1879,28 @@ a.history-title:hover {
 
 .life-delta-flat {
   color: var(--muted-light);
+}
+
+.life-value-up,
+.gold-hero-price.life-value-up,
+.gold-hero-range.life-value-up,
+.gold-cell strong.life-value-up,
+.gold-detail-row strong.life-value-up,
+.metal-price strong.life-value-up,
+.oil-price strong.life-value-up,
+.exchange-rate strong.life-value-up {
+  color: var(--danger);
+}
+
+.life-value-down,
+.gold-hero-price.life-value-down,
+.gold-hero-range.life-value-down,
+.gold-cell strong.life-value-down,
+.gold-detail-row strong.life-value-down,
+.metal-price strong.life-value-down,
+.oil-price strong.life-value-down,
+.exchange-rate strong.life-value-down {
+  color: var(--success);
 }
 
 .gold-hero-delta {

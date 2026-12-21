@@ -2,6 +2,11 @@ import { useId, useMemo } from 'react'
 import { refreshTimeLabel } from '../lib/dates'
 import type { ChannelData, ChannelItem } from '../types'
 
+function valueTone(value?: number): string {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return ''
+  return value > 0 ? 'life-value-up' : value < 0 ? 'life-value-down' : ''
+}
+
 const MARKET_ORDER = ['A股', '港股', '美股', '日股', '欧股', '亚太']
 
 function formatIndexPrice(value?: number): string {
@@ -100,7 +105,9 @@ export function StockSection({
                     <>
                       <span className="metal-name">{item.title}</span>
                       <span className="metal-price">
-                        <strong>{formatIndexPrice(item.price)}</strong>
+                        <strong className={valueTone(item.change)}>
+                          {formatIndexPrice(item.price)}
+                        </strong>
                       </span>
                       <StockDelta
                         change={item.change}

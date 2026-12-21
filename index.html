@@ -18,6 +18,16 @@
             var meta = document.querySelector('meta[name="theme-color"]');
             if (meta) meta.setAttribute('content', '#0d120f');
           }
+          var iosVersion = Number(
+            (window.navigator.userAgent.match(/OS (\d+)_/) || [])[1] || 0,
+          );
+          if (
+            window.navigator.standalone === true &&
+            iosVersion >= 26 &&
+            Math.min(window.screen.width, window.screen.height) < 600
+          ) {
+            document.documentElement.dataset.standalone = 'true';
+          }
         } catch (error) {
           document.documentElement.dataset.theme = 'light';
         }
