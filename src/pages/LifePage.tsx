@@ -3,12 +3,34 @@ import { PageHeader } from '../components/PageHeader'
 import { ArrowUpRightIcon } from '../components/Icons'
 import type {
   BingWallpaper,
+  ExchangeData,
+  ExchangeItem,
   GoldData,
   HistoryData,
   Hitokoto,
   Issue,
+  OilData,
   WeatherCity,
 } from '../types'
+
+type DeltaTone = 'up' | 'down' | 'flat'
+
+function deltaInfo(
+  value?: number,
+  pct?: number,
+  digits = 2,
+): { text: string; tone: DeltaTone } | null {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return null
+  const sign = value > 0 ? '+' : ''
+  const pctText =
+    typeof pct === 'number' && Number.isFinite(pct)
+      ? ` (${pct > 0 ? '+' : ''}${pct.toFixed(2)}%)`
+      : ''
+  return {
+    text: `${sign}${value.toFixed(digits)}${pctText}`,
+    tone: value > 0 ? 'up' : value < 0 ? 'down' : 'flat',
+  }
+}
 
 function WeatherPanel({ cities }: { cities?: WeatherCity[] }) {
   const weather = cities ?? []
@@ -264,6 +286,7 @@ function GoldPanel({ gold }: { gold?: GoldData }) {
       .filter((value): value is string => Boolean(value))
       .sort()
       .at(-1) ?? gold?.date
+  const primaryDelta = deltaInfo(primary?.change, primary?.changePct)
 
   return (
     <section className="panel life-panel gold-panel" aria-labelledby="gold-title">
@@ -286,6 +309,13 @@ function GoldPanel({ gold }: { gold?: GoldData }) {
               <span className="gold-hero-label">{goldLabel(primary.name)}</span>
               <strong className="gold-hero-price">{primary.sellPrice}</strong>
               <span className="gold-hero-unit">{primary.unit}</span>
+              {primaryDelta ? (
+                <span
+                  className={`life-delta life-delta-${primaryDelta.tone} gold-hero-delta`}
+                >
+                  较昨日 {primaryDelta.text}
+                </span>
+              ) : null}
             </div>
             {primary.highPrice || primary.lowPrice ? (
               <p className="gold-hero-range">
@@ -298,13 +328,21 @@ function GoldPanel({ gold }: { gold?: GoldData }) {
 
           {others.length > 0 ? (
             <div className="gold-grid">
-              {others.map((metal) => (
-                <div className="gold-cell" key={metal.name}>
-                  <span>{goldLabel(metal.name)}</span>
-                  <strong>{metal.sellPrice}</strong>
-                  <small>{metal.unit}</small>
-                </div>
-              ))}
+              {others.map((metal) => {
+                const delta = deltaInfo(metal.change, metal.changePct)
+                return (
+                  <div className="gold-cell" key={metal.name}>
+                    <span>{goldLabel(metal.name)}</span>
+                    <strong>{metal.sellPrice}</strong>
+                    <small>{metal.unit}</small>
+                    {delta ? (
+                      <span className={`life-delta life-delta-${delta.tone}`}>
+                        较昨日 {delta.text}
+                      </span>
+                    ) : null}
+                  </div>
+                )
+              })}
             </div>
           ) : null}
 
@@ -338,6 +376,112 @@ function GoldPanel({ gold }: { gold?: GoldData }) {
         </>
       ) : (
         <p className="empty-state">金价暂时没有拿到，晚点刷新看看。</p>
+      )}
+    </section>
+  )
+}
+
+function OilPanel({ oil }: { oil?: OilData }) {
+  const items = oil?.items ?? []
+  return (
+    <section className="panel life-panel oil-panel" aria-labelledby="oil-title">
+      <header className="panel-head panel-head-tight">
+        <div>
+          <p className="eyebrow">FUEL / SHAANXI</p>
+          <h2 id="oil-title" className="panel-title panel-title-dark">
+            油价
+          </h2>
+        </div>
+        {items.length > 0 ? (
+          <span className="panel-count">{oil?.region ?? '陕西省'}</span>
+        ) : null}
+      </header>
+
+      {items.length > 0 ? (
+        <>
+          <div className="oil-list">
+            {items.map((item) => {
+              const delta = deltaInfo(item.change, item.changePct)
+              return (
+                <div className="oil-row" key={item.name}>
+                  <span className="oil-name">{item.name.replace('#', '号')}</span>
+                  <span className="oil-price">
+                    <strong>{item.price.toFixed(2)}</strong>
+                    <small>{item.unit}</small>
+                  </span>
+                  {delta ? (
+                    <span className={`life-delta life-delta-${delta.tone}`}>
+                      较昨日 {delta.text}
+                    </span>
+                  ) : null}
+                </div>
+              )
+            })}
+          </div>
+          {oil?.trend ? <p className="oil-trend">{oil.trend}</p> : null}
+          <div className="panel-foot">
+            <span>陕西油价 · 60s</span>
+            {oil?.updated ? <span>更新 {oil.updated}</span> : null}
+          </div>
+        </>
+      ) : (
+        <p className="empty-state">陕西油价暂时没有拿到，晚点刷新看看。</p>
+      )}
+    </section>
+  )
+}
+
+function exchangeRateLabel(item: ExchangeItem): string {
+  return `${item.multiplier === 100 ? '100 ' : ''}${item.label}`
+}
+
+function ExchangePanel({ exchange }: { exchange?: ExchangeData }) {
+  const items = exchange?.items ?? []
+  return (
+    <section
+      className="panel life-panel exchange-panel"
+      aria-labelledby="exchange-title"
+    >
+      <header className="panel-head panel-head-tight">
+        <div>
+          <p className="eyebrow">FX / CNY</p>
+          <h2 id="exchange-title" className="panel-title panel-title-dark">
+            汇率
+          </h2>
+        </div>
+        {items.length > 0 ? (
+          <span className="panel-count">{items.length} 种</span>
+        ) : null}
+      </header>
+
+      {items.length > 0 ? (
+        <>
+          <div className="exchange-list">
+            {items.map((item) => {
+              const delta = deltaInfo(item.change, item.changePct, 4)
+              return (
+                <div className="exchange-row" key={item.currency}>
+                  <span className="exchange-name">{exchangeRateLabel(item)}</span>
+                  <span className="exchange-rate">
+                    <strong>{item.rate.toFixed(4)}</strong>
+                    <small>{item.unit}</small>
+                  </span>
+                  {delta ? (
+                    <span className={`life-delta life-delta-${delta.tone}`}>
+                      较昨日 {delta.text}
+                    </span>
+                  ) : null}
+                </div>
+              )
+            })}
+          </div>
+          <div className="panel-foot">
+            <span>人民币汇率 · 60s</span>
+            {exchange?.updated ? <span>更新 {exchange.updated}</span> : null}
+          </div>
+        </>
+      ) : (
+        <p className="empty-state">汇率暂时没有拿到，晚点刷新看看。</p>
       )}
     </section>
   )
@@ -383,8 +527,10 @@ export function LifePage({ issue }: { issue: Issue }) {
         <WeatherPanel cities={issue.weather} />
         <HistoryPanel history={issue.history} />
         <GoldPanel gold={issue.gold} />
-        <QuotePanel hitokoto={issue.hitokoto} />
+        <OilPanel oil={issue.oil} />
+        <ExchangePanel exchange={issue.exchange} />
         <BingPanel bing={issue.bing} />
+        <QuotePanel hitokoto={issue.hitokoto} />
       </main>
     </>
   )

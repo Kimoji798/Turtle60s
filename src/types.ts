@@ -80,6 +80,8 @@ export interface GoldMetal {
   lowPrice?: string
   unit?: string
   updated?: string
+  change?: number
+  changePct?: number
 }
 
 export interface GoldStore {
@@ -109,6 +111,40 @@ export interface GoldData {
   stores: GoldStore[]
   banks: GoldBank[]
   recycle: GoldRecycle[]
+}
+
+export interface OilItem {
+  name: string
+  price: number
+  unit: string
+  change?: number
+  changePct?: number
+}
+
+export interface OilData {
+  region: string
+  updated?: string
+  link?: string | null
+  nextAdjustment?: string
+  trend?: string
+  items: OilItem[]
+}
+
+export interface ExchangeItem {
+  currency: string
+  label: string
+  rate: number
+  multiplier: number
+  unit: string
+  change?: number
+  changePct?: number
+}
+
+export interface ExchangeData {
+  base: string
+  updated?: string
+  previousDate?: string | null
+  items: ExchangeItem[]
 }
 
 export interface WeatherCity {
@@ -149,6 +185,8 @@ export interface Issue {
   weather?: WeatherCity[]
   channels?: Record<string, ChannelData>
   gold?: GoldData
+  oil?: OilData
+  exchange?: ExchangeData
 }
 
 export interface ArchiveEntry {

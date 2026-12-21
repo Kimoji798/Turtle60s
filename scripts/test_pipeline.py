@@ -383,6 +383,36 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(rows[0][0], "周大福")
         self.assertEqual(rows[0][2], "1111元/克")
 
+        fetch_issue.apply_gold_changes(
+            gold,
+            {
+                "国际金价": {"change": "-10", "changePct": "-1.0%"},
+                "国内金价": {"change": "-2", "changePct": "-0.2%"},
+            },
+            7,
+        )
+        self.assertLess(gold["metals"][0]["change"], 0)
+        self.assertEqual(gold["metals"][0]["changePct"], -1.0)
+
+    def test_oil_history_parser(self) -> None:
+        html_text = """
+        <div class="flex flex-row items-center px-4 py-2.5">
+          <div class="w-[140px] shrink-0">2026-12-11</div>
+          <span class="w-10 text-right tabular-nums">7.45</span>
+          <span class="w-10 text-right tabular-nums">7.90</span>
+          <span class="w-10 text-right tabular-nums">8.35</span>
+          <span class="w-10 text-right tabular-nums">9.54</span>
+          <span class="w-10 text-right tabular-nums">7.58</span>
+          <span class="w-10 text-right tabular-nums">8.03</span>
+          <span class="w-10 text-right tabular-nums">8.41</span>
+          <span class="w-10 text-right tabular-nums">8.71</span>
+        </div>
+        """
+        rows = fetch_issue.parse_oil_history(html_text)
+        self.assertEqual(rows[0][0], dt.date(2026, 12, 11))
+        self.assertEqual(rows[0][1][1], 7.90)
+        self.assertEqual(fetch_issue.normalize_fuel_name("92#汽油"), "92汽油")
+
     def test_checked_in_latest_issue_shape(self) -> None:
         if not fetch_issue.LATEST_FILE.exists():
             self.skipTest("latest.json is not present")
@@ -393,7 +423,9 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(issue["joke"]["text"])
         self.assertTrue(issue["image"].startswith("https://"))
         self.assertTrue(issue.get("tip"))
-        self.assertEqual(len(issue["sources"]), 11)
+        self.assertGreater(len(issue.get("oil", {}).get("items", [])), 0)
+        self.assertGreater(len(issue.get("exchange", {}).get("items", [])), 0)
+        self.assertEqual(len(issue["sources"]), 13)
         self.assertLessEqual(len(issue["domestic"]), 6)
         self.assertLessEqual(len(issue["international"]), 6)
 

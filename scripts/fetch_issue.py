@@ -60,6 +60,16 @@ BROWSER_USER_AGENT = (
 )
 BAIDU_HISTORY_BASE = "https://baike.baidu.com/cms/home/eventsOnHistory"
 BING_IMAGE_API = "https://global.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&setmkt=zh-cn"
+OIL_REGION = "陕西"
+OIL_HISTORY_URL = "https://www.soyoujia.cn/shaanxi/lishi"
+FX_CURRENCIES = (
+    ("USD", "美元", 1),
+    ("EUR", "欧元", 1),
+    ("GBP", "英镑", 1),
+    ("JPY", "日元", 100),
+    ("HKD", "港币", 1),
+)
+FRANKFURTER_BASE = "https://api.frankfurter.app"
 HITOKOTO_RAW_URL = (
     "https://raw.githubusercontent.com/vikiboss/60s/main/src/modules/hitokoto/hitokoto.json"
 )
@@ -1489,6 +1499,7 @@ def fetch_channels(target: dt.date) -> tuple[dict, str]:
 
 
 GOLD_HTML_URL = "http://www.huangjinjiage.cn/jinrijinjia.html"
+GOLD_HOME_URL = "http://www.huangjinjiage.cn/"
 
 
 def clean_html_cell(value: str) -> str:
@@ -1514,6 +1525,70 @@ def gold_html_table(html_text: str, heading: str) -> list[list[str]]:
     return rows
 
 
+def gold_html_quotes(html_text: str) -> dict[str, dict]:
+    quotes: dict[str, dict] = {}
+    for row_html in re.findall(r'<tr[^>]*id="jiage\d+"[^>]*>(.*?)</tr>', html_text, re.S):
+        cells = [
+            clean_html_cell(cell)
+            for cell in re.findall(r"<td[^>]*>(.*?)</td>", row_html, re.S)
+        ]
+        if len(cells) >= 4 and cells[0]:
+            quotes[cells[0]] = {
+                "latest": cells[1],
+                "change": cells[2],
+                "changePct": cells[3],
+                "date": cells[-1],
+            }
+    return quotes
+
+
+def to_float(value: object) -> float | None:
+    if isinstance(value, (int, float)):
+        return float(value)
+    text = clean_inline(value).replace(",", "").replace("%", "").strip()
+    if not text or text in {"-", "—", "N/A", "--"}:
+        return None
+    try:
+        return float(text)
+    except ValueError:
+        return None
+
+
+def apply_gold_changes(
+    gold: dict,
+    quotes: dict[str, dict] | None,
+    usd_cny: float | None,
+) -> None:
+    if not quotes:
+        return
+
+    international = quotes.get("国际金价", {})
+    domestic = quotes.get("国内金价", {})
+    inter_change = to_float(international.get("change"))
+    inter_pct = to_float(international.get("changePct"))
+    domestic_change = to_float(domestic.get("change"))
+    domestic_pct = to_float(domestic.get("changePct"))
+
+    for metal in gold.get("metals", []):
+        name = metal.get("name", "")
+        change: float | None = None
+        change_pct: float | None = None
+        if name in {"今日金价", "黄金价格"} and inter_change is not None and usd_cny:
+            change = inter_change * usd_cny / 31.1035
+            change_pct = inter_pct
+        elif name in {"黄金_9999", "黄金_T+D"} and domestic_change is not None:
+            change = domestic_change
+            change_pct = domestic_pct
+        elif name in {"伦敦金(现货黄金)", "纽约黄金(美国)"} and inter_change is not None:
+            change = inter_change
+            change_pct = inter_pct
+
+        if change is not None:
+            metal["change"] = round(change, 2)
+        if change_pct is not None:
+            metal["changePct"] = round(change_pct, 2)
+
+
 def fetch_gold_tables() -> dict:
     raw = http_get(
         GOLD_HTML_URL,
@@ -1523,6 +1598,14 @@ def fetch_gold_tables() -> dict:
         headers={"User-Agent": BROWSER_USER_AGENT},
     )
     html_text = raw.decode("utf-8", errors="replace")
+    home_raw = http_get(
+        GOLD_HOME_URL,
+        accept="text/html,application/xhtml+xml",
+        timeout=25,
+        retries=1,
+        headers={"User-Agent": BROWSER_USER_AGENT},
+    )
+    home_html = home_raw.decode("utf-8", errors="replace")
 
     stores: list[dict] = []
     for cells in gold_html_table(html_text, "各大金店今日金价"):
@@ -1569,7 +1652,12 @@ def fetch_gold_tables() -> dict:
             }
         )
 
-    return {"stores": stores, "banks": banks, "recycle": recycle}
+    return {
+        "stores": stores,
+        "banks": banks,
+        "recycle": recycle,
+        "quotes": gold_html_quotes(home_html),
+    }
 
 
 def normalize_gold(data: object) -> dict | None:
@@ -1636,26 +1724,38 @@ def normalize_gold(data: object) -> dict | None:
     }
 
 
-def fetch_gold() -> tuple[dict | None, str]:
+def fetch_gold(exchange: dict | None = None) -> tuple[dict | None, str]:
     try:
         data = fetch_sixty_data("gold-price")
         gold = normalize_gold(data)
         if gold is None:
             raise ValueError("金价返回格式不正确")
-        if not gold["stores"] or not gold["banks"] or not gold["recycle"]:
-            try:
-                tables = fetch_gold_tables()
-                for key in ("stores", "banks", "recycle"):
-                    if not gold[key]:
-                        gold[key] = tables.get(key, [])
-            except (
-                urllib.error.HTTPError,
-                urllib.error.URLError,
-                TimeoutError,
-                OSError,
-                ValueError,
-            ) as table_error:
-                print(f"金店表格补抓失败（{type(table_error).__name__}）。", flush=True)
+        usd_cny = None
+        if exchange:
+            usd = next(
+                (
+                    item
+                    for item in exchange.get("items", [])
+                    if item.get("currency") == "USD"
+                ),
+                None,
+            )
+            if usd and isinstance(usd.get("rate"), (int, float)):
+                usd_cny = float(usd["rate"])
+        try:
+            tables = fetch_gold_tables()
+            for key in ("stores", "banks", "recycle"):
+                if not gold[key]:
+                    gold[key] = tables.get(key, [])
+            apply_gold_changes(gold, tables.get("quotes"), usd_cny)
+        except (
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            TimeoutError,
+            OSError,
+            ValueError,
+        ) as table_error:
+            print(f"金店表格补抓失败（{type(table_error).__name__}）。", flush=True)
         return gold, "ok"
     except (
         urllib.error.HTTPError,
@@ -1666,6 +1766,209 @@ def fetch_gold() -> tuple[dict | None, str]:
         RuntimeError,
     ) as error:
         print(f"金价接口不可用（{type(error).__name__}）。", flush=True)
+        return None, "error"
+
+
+OIL_HISTORY_HEADERS = (
+    "89汽油",
+    "92汽油",
+    "95汽油",
+    "98汽油",
+    "0柴油",
+    "-10柴油",
+    "-20柴油",
+    "-35柴油",
+)
+
+
+def parse_oil_history(html_text: str) -> list[tuple[dt.date, list[float]]]:
+    rows: list[tuple[dt.date, list[float]]] = []
+    pattern = re.compile(
+        r'<div class="w-\[140px\][^"]*">(\d{4}-\d{2}-\d{2})</div>(.*?)(?=<div class="w-\[140px\]|$)',
+        re.S,
+    )
+    for date_text, body in pattern.findall(html_text):
+        prices = re.findall(
+            r'<span class="w-10[^"]*tabular-nums[^"]*">([\d.]+)</span>',
+            body,
+        )
+        if len(prices) < len(OIL_HISTORY_HEADERS):
+            continue
+        try:
+            day = dt.date.fromisoformat(date_text)
+        except ValueError:
+            continue
+        rows.append((day, [float(price) for price in prices[: len(OIL_HISTORY_HEADERS)]]))
+    rows.sort(key=lambda row: row[0], reverse=True)
+    return rows
+
+
+def previous_oil_prices(target: dt.date) -> dict[str, float]:
+    raw = http_get(
+        OIL_HISTORY_URL,
+        accept="text/html,application/xhtml+xml",
+        timeout=25,
+        retries=1,
+        headers={"User-Agent": BROWSER_USER_AGENT},
+    )
+    rows = parse_oil_history(raw.decode("utf-8", errors="replace"))
+    for day, prices in rows:
+        if day < target:
+            return dict(zip(OIL_HISTORY_HEADERS, prices))
+    return {}
+
+
+def normalize_fuel_name(name: object) -> str:
+    return clean_inline(name).replace("#", "").replace("号", "").replace(" ", "")
+
+
+def fetch_oil(target: dt.date) -> tuple[dict | None, str]:
+    try:
+        data = fetch_sixty_data(
+            f"fuel-price?region={urllib.parse.quote(OIL_REGION)}",
+            timeout=20,
+        )
+        if not isinstance(data, dict) or not isinstance(data.get("items"), list):
+            raise ValueError("油价返回格式不正确")
+
+        previous: dict[str, float] = {}
+        try:
+            previous = previous_oil_prices(target)
+        except (
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            TimeoutError,
+            OSError,
+            ValueError,
+        ) as error:
+            print(f"油价历史补抓失败（{type(error).__name__}）。", flush=True)
+
+        items: list[dict] = []
+        for row in data.get("items", []):
+            if not isinstance(row, dict):
+                continue
+            name = clean_inline(row.get("name"))
+            price = to_float(row.get("price"))
+            if not name or price is None:
+                continue
+            item = {
+                "name": name,
+                "price": round(price, 4),
+                "unit": "元/升",
+            }
+            previous_price = previous.get(normalize_fuel_name(name))
+            if previous_price is not None and previous_price > 0:
+                change = price - previous_price
+                item["change"] = round(change, 2)
+                item["changePct"] = round(change / previous_price * 100, 2)
+            items.append(item)
+
+        if not items:
+            raise ValueError("油价没有可用条目")
+
+        trend = data.get("trend") if isinstance(data.get("trend"), dict) else {}
+        region = clean_inline(data.get("region")) or OIL_REGION
+        if region == OIL_REGION:
+            region = f"{region}省"
+
+        return {
+            "region": region,
+            "updated": clean_inline(data.get("updated")),
+            "link": parse_url(data.get("link")),
+            "nextAdjustment": clean_inline(trend.get("next_adjustment_date")),
+            "trend": clean_inline(trend.get("description")),
+            "items": items,
+        }, "ok"
+    except (
+        urllib.error.HTTPError,
+        urllib.error.URLError,
+        TimeoutError,
+        OSError,
+        ValueError,
+        RuntimeError,
+    ) as error:
+        print(f"油价接口不可用（{type(error).__name__}）。", flush=True)
+        return None, "error"
+
+
+def fetch_exchange(target: dt.date) -> tuple[dict | None, str]:
+    try:
+        data = fetch_sixty_data("exchange-rate", timeout=20)
+        if not isinstance(data, dict) or not isinstance(data.get("rates"), list):
+            raise ValueError("汇率返回格式不正确")
+        current = {
+            clean_inline(item.get("currency")): to_float(item.get("rate"))
+            for item in data.get("rates", [])
+            if isinstance(item, dict) and clean_inline(item.get("currency"))
+        }
+
+        previous: dict[str, float] = {}
+        previous_date = None
+        previous_day = target - dt.timedelta(days=1)
+        try:
+            currencies = ",".join(currency for currency, _label, _multiplier in FX_CURRENCIES)
+            raw = http_get(
+                f"{FRANKFURTER_BASE}/{previous_day.isoformat()}?from=CNY&to={currencies}",
+                accept="application/json",
+                timeout=20,
+                retries=1,
+            )
+            payload = json.loads(raw.decode("utf-8-sig"))
+            if isinstance(payload, dict) and isinstance(payload.get("rates"), dict):
+                previous = {
+                    str(key).upper(): float(value)
+                    for key, value in payload["rates"].items()
+                    if isinstance(value, (int, float))
+                }
+                previous_date = clean_inline(payload.get("date")) or None
+        except (
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            TimeoutError,
+            OSError,
+            ValueError,
+        ) as error:
+            print(f"汇率历史补抓失败（{type(error).__name__}）。", flush=True)
+
+        items: list[dict] = []
+        for currency, label, multiplier in FX_CURRENCIES:
+            rate = current.get(currency)
+            if not rate:
+                continue
+            converted = 1 / rate * multiplier
+            item = {
+                "currency": currency,
+                "label": label,
+                "rate": round(converted, 6),
+                "multiplier": multiplier,
+                "unit": "元",
+            }
+            previous_rate = previous.get(currency)
+            if previous_rate:
+                previous_converted = 1 / previous_rate * multiplier
+                change = converted - previous_converted
+                item["change"] = round(change, 6)
+                item["changePct"] = round(change / previous_converted * 100, 2)
+            items.append(item)
+
+        if not items:
+            raise ValueError("汇率没有可用条目")
+
+        return {
+            "base": clean_inline(data.get("base_code")) or "CNY",
+            "updated": clean_inline(data.get("updated")),
+            "previousDate": previous_date,
+            "items": items,
+        }, "ok"
+    except (
+        urllib.error.HTTPError,
+        urllib.error.URLError,
+        TimeoutError,
+        OSError,
+        ValueError,
+        RuntimeError,
+    ) as error:
+        print(f"汇率接口不可用（{type(error).__name__}）。", flush=True)
         return None, "error"
 
 
@@ -1970,9 +2273,11 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
     hitokoto, hitokoto_status = fetch_hitokoto(target, previous_hitokoto)
     bing, bing_status = fetch_bing()
 
-    print("正在抓取资讯频道和金价…", flush=True)
+    print("正在抓取资讯频道、油价、汇率和金价…", flush=True)
     channels, channels_status = fetch_channels(target)
-    gold, gold_status = fetch_gold()
+    oil, oil_status = fetch_oil(target)
+    exchange, exchange_status = fetch_exchange(target)
+    gold, gold_status = fetch_gold(exchange)
 
     sources = [
         {
@@ -2030,6 +2335,16 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
             "label": "金价",
             "status": gold_status,
         },
+        {
+            "id": "oil",
+            "label": "陕西油价",
+            "status": oil_status,
+        },
+        {
+            "id": "exchange",
+            "label": "汇率",
+            "status": exchange_status,
+        },
     ]
 
     issue = {
@@ -2063,6 +2378,10 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
         issue["channels"] = channels
     if gold is not None:
         issue["gold"] = gold
+    if oil is not None:
+        issue["oil"] = oil
+    if exchange is not None:
+        issue["exchange"] = exchange
     return issue
 
 

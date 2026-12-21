@@ -1742,6 +1742,128 @@ a.history-title:hover {
   font-size: 9px;
 }
 
+.life-delta {
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.life-delta-up {
+  color: var(--accent-deep);
+}
+
+.life-delta-down {
+  color: var(--success);
+}
+
+.life-delta-flat {
+  color: var(--muted-light);
+}
+
+.gold-hero-delta {
+  width: 100%;
+  margin-top: 2px;
+}
+
+.gold-cell .life-delta {
+  font-size: 9.5px;
+  line-height: 1.4;
+}
+
+.oil-list,
+.exchange-list {
+  display: grid;
+}
+
+.oil-row,
+.exchange-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--border-soft);
+}
+
+.oil-row:first-child,
+.exchange-row:first-child {
+  padding-top: 4px;
+  border-top: 0;
+}
+
+.oil-row:last-child,
+.exchange-row:last-child {
+  padding-bottom: 2px;
+}
+
+.oil-name,
+.exchange-name {
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.oil-price,
+.exchange-rate {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 5px;
+}
+
+.oil-price strong,
+.exchange-rate strong {
+  color: var(--deep);
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.exchange-rate strong {
+  font-size: 20px;
+}
+
+.oil-price small,
+.exchange-rate small {
+  color: var(--muted-light);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.oil-row .life-delta,
+.exchange-row .life-delta {
+  grid-column: 2;
+  justify-self: end;
+}
+
+.oil-trend {
+  margin: 13px 0 0;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: rgba(23, 74, 58, 0.055);
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.oil-panel {
+  border-color: rgba(23, 74, 58, 0.12);
+}
+
+.exchange-panel {
+  border-color: rgba(30, 92, 121, 0.12);
+  background:
+    radial-gradient(340px 180px at 100% 0%, rgba(71, 135, 160, 0.08), transparent 68%),
+    var(--paper-strong);
+}
+
 .bottom-nav {
   position: fixed;
   z-index: 60;
