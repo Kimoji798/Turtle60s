@@ -343,6 +343,7 @@ def normalize_60s(payload: dict, target: dt.date, fallback_source: str) -> dict 
         "source_updated_label": label,
         "source_status": "ok",
         "source_detail": fallback_source,
+        "tip": clean_text(data.get("tip")),
     }
 
 
@@ -2048,6 +2049,8 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
         "sources": sources,
     }
 
+    if digest.get("tip"):
+        issue["tip"] = digest["tip"]
     if history is not None:
         issue["history"] = history
     if weather:

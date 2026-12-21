@@ -28,6 +28,12 @@ export function buildCopyText(issue: Issue): string {
     lines.push('')
   }
 
+  if (issue.tip) {
+    lines.push('【60s微语】')
+    lines.push(issue.tip)
+    lines.push('')
+  }
+
   if (issue.domestic.length > 0) {
     lines.push('【国内新闻】')
     issue.domestic.forEach((story) => {

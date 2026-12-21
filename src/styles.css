@@ -514,6 +514,31 @@ button {
   line-height: 1;
 }
 
+.digest-tip {
+  margin: 24px 0 0;
+  padding: 14px 15px 14px 17px;
+  border-left: 2px solid var(--accent-soft);
+  border-radius: 0 14px 14px 0;
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.digest-tip-label {
+  display: block;
+  margin-bottom: 6px;
+  color: rgba(248, 241, 227, 0.6);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.digest-tip p {
+  margin: 0;
+  color: rgba(252, 247, 237, 0.88);
+  font-family: var(--serif);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
 .digest-footer {
   display: flex;
   align-items: center;

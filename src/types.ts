@@ -142,6 +142,7 @@ export interface Issue {
   sourceUpdatedLabel: string | null
   generatedAt: string
   sources: SourceStatus[]
+  tip?: string
   history?: HistoryData
   bing?: BingWallpaper
   hitokoto?: Hitokoto

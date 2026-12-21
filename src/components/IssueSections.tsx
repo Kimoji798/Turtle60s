@@ -33,6 +33,13 @@ export function DigestCard({ issue }: { issue: Issue }) {
         <p className="empty-state empty-state-light">这一期的 60 秒内容暂时没有拿到。</p>
       )}
 
+      {issue.tip ? (
+        <blockquote className="digest-tip">
+          <span className="digest-tip-label">60s 微语</span>
+          <p>{issue.tip}</p>
+        </blockquote>
+      ) : null}
+
       <footer className="digest-footer">
         <span>来源 · 60s 日报</span>
         {issue.image ? (

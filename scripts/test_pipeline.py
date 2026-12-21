@@ -29,12 +29,14 @@ class PipelineTests(unittest.TestCase):
                 "news": [f"第 {index} 条新闻" for index in range(15)],
                 "created": "2026/12/21 08:11",
                 "updated": "2026/12/21 08:11",
+                "tip": "测试微语",
             }
         }
         result = fetch_issue.normalize_60s(payload, target, "test")
         self.assertIsNotNone(result)
         self.assertEqual(len(result["digest"]), 15)
         self.assertEqual(result["source_updated_label"], "08:11")
+        self.assertEqual(result["tip"], "测试微语")
 
         payload["data"]["date"] = "2026-12-20"
         self.assertIsNone(fetch_issue.normalize_60s(payload, target, "test"))
@@ -390,6 +392,7 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(issue["weekday"].startswith("星期"))
         self.assertTrue(issue["joke"]["text"])
         self.assertTrue(issue["image"].startswith("https://"))
+        self.assertTrue(issue.get("tip"))
         self.assertEqual(len(issue["sources"]), 11)
         self.assertLessEqual(len(issue["domestic"]), 6)
         self.assertLessEqual(len(issue["international"]), 6)
