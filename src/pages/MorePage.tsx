@@ -34,9 +34,6 @@ export function MorePage({
               </h2>
             </div>
           </header>
-          <p className="more-copy">
-            翻一翻以前的 60 秒、新闻、热榜和段子。
-          </p>
           <button
             type="button"
             className="secondary-button more-button"

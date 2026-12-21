@@ -382,9 +382,9 @@ export function LifePage({ issue }: { issue: Issue }) {
       <main>
         <WeatherPanel cities={issue.weather} />
         <HistoryPanel history={issue.history} />
-        <BingPanel bing={issue.bing} />
         <GoldPanel gold={issue.gold} />
         <QuotePanel hitokoto={issue.hitokoto} />
+        <BingPanel bing={issue.bing} />
       </main>
     </>
   )

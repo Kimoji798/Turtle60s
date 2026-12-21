@@ -996,13 +996,6 @@ button {
   width: 100%;
 }
 
-.more-copy {
-  margin: 0 0 16px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.75;
-}
-
 .more-button {
   width: 100%;
 }
@@ -1063,15 +1056,6 @@ button {
   font-size: 12.5px;
 }
 
-.random-foot {
-  margin: 17px 0 0;
-  padding-top: 12px;
-  border-top: 1px dashed var(--border);
-  color: var(--muted-light);
-  font-size: 10.5px;
-  line-height: 1.65;
-}
-
 .light-card {
   margin-top: 4px;
   padding-top: 16px;
@@ -1079,7 +1063,18 @@ button {
 }
 
 .light-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
   margin-bottom: 4px;
+}
+
+.light-copy {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 6px 9px;
+  font-size: 11px;
 }
 
 .light-card-title {

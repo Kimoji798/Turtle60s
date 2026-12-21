@@ -1,11 +1,12 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   LIGHT_CATEGORIES,
   type LightCategoryKey,
   type LightItem,
   type LightPools,
 } from '../lib/light'
-import { ArrowUpRightIcon, RefreshIcon } from './Icons'
+import { ArrowUpRightIcon, CopyIcon, RefreshIcon } from './Icons'
+import { copyText } from '../lib/clipboard'
 
 interface RandomBoxProps {
   pools: LightPools | null
@@ -13,11 +14,49 @@ interface RandomBoxProps {
   error?: string
 }
 
-function LightCard({ item }: { item: LightItem }) {
+type CopyState = 'idle' | 'done' | 'error'
+
+function lightCopyText(item: LightItem): string {
+  if (item.category === 'luck') {
+    return [item.title, item.body].filter(Boolean).join('\n')
+  }
+  if (item.category === 'changya') {
+    return item.title
+  }
+  if (item.category === 'color') {
+    return [item.title, item.body].filter(Boolean).join(' ')
+  }
+  if (item.category === 'chemical') {
+    return item.body.replace(/^分子式[：:]\s*/, '') || item.title
+  }
+  return item.body || item.title
+}
+
+interface LightCardProps {
+  item: LightItem
+  onCopy: () => void
+  copyState: CopyState
+}
+
+function LightCard({ item, onCopy, copyState }: LightCardProps) {
   return (
     <div className="light-card" aria-live="polite">
       <div className="light-card-head">
         <h3 className="light-card-title">{item.title}</h3>
+        <button
+          type="button"
+          className="pill light-copy"
+          onClick={onCopy}
+          aria-label="复制当前内容"
+          title="复制当前内容"
+        >
+          <CopyIcon size={14} />
+          {copyState === 'done'
+            ? '已复制'
+            : copyState === 'error'
+              ? '复制失败'
+              : '复制'}
+        </button>
       </div>
 
       {item.swatches && item.swatches.length > 0 ? (
@@ -92,6 +131,20 @@ export function RandomBox({ pools, loading, error }: RandomBoxProps) {
   const [positions, setPositions] = useState<
     Partial<Record<LightCategoryKey, number>>
   >({})
+  const [copyState, setCopyState] = useState<CopyState>('idle')
+  const copyTimer = useRef<number | null>(null)
+
+  useEffect(() => {
+    setCopyState('idle')
+  }, [active, positions[active]])
+
+  useEffect(() => {
+    return () => {
+      if (copyTimer.current !== null) {
+        window.clearTimeout(copyTimer.current)
+      }
+    }
+  }, [])
 
   useEffect(() => {
     if (
@@ -112,6 +165,19 @@ export function RandomBox({ pools, loading, error }: RandomBoxProps) {
       ...previous,
       [active]: ((previous[active] ?? 0) + 1) % items.length,
     }))
+  }
+
+  const copyCurrent = async () => {
+    if (!current) return
+    const copied = await copyText(lightCopyText(current))
+    setCopyState(copied ? 'done' : 'error')
+    if (copyTimer.current !== null) {
+      window.clearTimeout(copyTimer.current)
+    }
+    copyTimer.current = window.setTimeout(() => {
+      setCopyState('idle')
+      copyTimer.current = null
+    }, 1800)
   }
 
   return (
@@ -152,7 +218,11 @@ export function RandomBox({ pools, loading, error }: RandomBoxProps) {
       ) : null}
 
       {current ? (
-        <LightCard item={current} />
+        <LightCard
+          item={current}
+          onCopy={() => void copyCurrent()}
+          copyState={copyState}
+        />
       ) : loading ? (
         <div className="random-state">
           <span className="mini-spinner" aria-hidden="true" />
@@ -164,9 +234,6 @@ export function RandomBox({ pools, loading, error }: RandomBoxProps) {
         </p>
       )}
 
-      <p className="random-foot">
-        每天预抓一批，点「换一条」在当前类别里本地轮换，不会每次实时请求接口。
-      </p>
     </section>
   )
 }
