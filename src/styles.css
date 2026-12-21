@@ -215,6 +215,8 @@ button {
 .text-button:focus-visible,
 .story-row:focus-visible,
 .hot-row:focus-visible,
+.channel-row:focus-visible,
+.channel-view-select:focus-visible,
 .archive-row:focus-visible,
 .page-tab:focus-visible,
 .random-chip:focus-visible,
@@ -223,6 +225,7 @@ button {
 .light-image-wrap:focus-visible,
 .history-title:focus-visible,
 .bing-frame:focus-visible,
+.gold-more summary:focus-visible,
 .source-details summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
@@ -1416,6 +1419,277 @@ a.history-title:hover {
   color: var(--muted-light);
   font-size: 11px;
   letter-spacing: 0.02em;
+}
+
+.news-group-tabs {
+  margin-bottom: 8px;
+}
+
+.news-group-tabs .page-tab {
+  min-height: 34px;
+  padding: 8px 15px;
+  font-size: 12px;
+}
+
+.news-channel-tabs {
+  margin-bottom: 18px;
+}
+
+.news-channel-tabs .page-tab {
+  min-height: 34px;
+  padding: 7px 12px;
+  font-size: 11.5px;
+}
+
+.channel-tools {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.channel-view-select {
+  max-width: 138px;
+  min-height: 32px;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.4);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.channel-list {
+  display: grid;
+}
+
+.channel-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 17px;
+  align-items: start;
+  gap: 9px;
+  padding: 13px 0;
+  border-top: 1px solid var(--border-soft);
+  color: inherit;
+  text-decoration: none;
+}
+
+.channel-row:first-child {
+  padding-top: 5px;
+  border-top: 0;
+}
+
+.channel-row:last-child {
+  padding-bottom: 2px;
+}
+
+.channel-row-static {
+  grid-template-columns: 24px minmax(0, 1fr);
+}
+
+.channel-rank {
+  padding-top: 3px;
+  color: var(--accent-deep);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.channel-main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.channel-title {
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.5;
+  transition: color 0.16s ease;
+}
+
+.channel-subtitle {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.58;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.channel-meta {
+  margin-top: 5px;
+  color: var(--muted-light);
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.channel-arrow {
+  align-self: start;
+  margin-top: 4px;
+  color: var(--muted-light);
+  opacity: 0.65;
+}
+
+.channel-row:hover .channel-title {
+  color: var(--accent-deep);
+}
+
+.gold-panel {
+  border-color: rgba(153, 111, 38, 0.16);
+  background:
+    radial-gradient(360px 180px at 100% 0%, rgba(204, 156, 63, 0.1), transparent 68%),
+    var(--paper-strong);
+}
+
+.gold-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 15px;
+  border: 1px solid rgba(23, 74, 58, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.42);
+}
+
+.gold-hero > div {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 7px;
+}
+
+.gold-hero-label {
+  width: 100%;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.gold-hero-price {
+  color: var(--deep);
+  font-family: var(--serif);
+  font-size: 37px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.gold-hero-unit {
+  color: var(--muted);
+  font-size: 10.5px;
+}
+
+.gold-hero-range {
+  margin: 0;
+  color: var(--muted-light);
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.gold-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+  margin-top: 8px;
+}
+
+.gold-cell {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 0 2px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.gold-cell span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gold-cell strong {
+  color: var(--ink);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.gold-cell small {
+  color: var(--muted-light);
+  font-size: 9.5px;
+}
+
+.gold-more {
+  margin-top: 14px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.gold-more summary {
+  color: var(--accent-deep);
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.gold-detail {
+  margin-top: 13px;
+}
+
+.gold-detail h3 {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.gold-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+}
+
+.gold-detail-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 0;
+  border-top: 1px solid var(--border-soft);
+}
+
+.gold-detail-row span {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gold-detail-row strong {
+  color: var(--ink);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gold-detail-row small {
+  color: var(--muted-light);
+  font-size: 9px;
 }
 
 .bottom-nav {

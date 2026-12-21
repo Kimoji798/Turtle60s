@@ -338,6 +338,49 @@ class PipelineTests(unittest.TestCase):
         self.assertGreater(len(pool["pools"]["chemical"]), 0)
         self.assertGreater(len(pool["pools"]["color"]), 0)
 
+    def test_channel_normalization(self) -> None:
+        items = fetch_issue.normalize_channel_items(
+            "zhihu",
+            "hot",
+            [
+                {
+                    "title": "测试话题",
+                    "link": "https://www.zhihu.com/question/1",
+                    "hot_value_desc": "123 万热度",
+                    "detail": "测试详情",
+                }
+            ],
+        )
+        self.assertEqual(items[0]["title"], "测试话题")
+        self.assertEqual(items[0]["url"], "https://www.zhihu.com/question/1")
+        self.assertEqual(items[0]["meta"], "123 万热度")
+        self.assertEqual(items[0]["subtitle"], "测试详情")
+
+    def test_gold_normalization_and_table_parser(self) -> None:
+        gold = fetch_issue.normalize_gold(
+            {
+                "date": "2026-12-21",
+                "metals": [
+                    {
+                        "name": "今日金价",
+                        "sell_price": "781.25",
+                        "today_price": "784.25",
+                        "unit": "元/克",
+                    }
+                ],
+                "stores": [{"brand": "周大福", "product": "黄金", "price": "1111", "unit": "元/克"}],
+                "banks": [{"bank": "工商银行", "product": "如意金条", "price": "805.77", "unit": "元/克"}],
+                "recycle": [{"type": "黄金回收", "price": "771", "purity": "99.9%", "unit": "元/克"}],
+            }
+        )
+        self.assertIsNotNone(gold)
+        self.assertEqual(gold["metals"][0]["sellPrice"], "781.25")
+        self.assertEqual(gold["stores"][0]["brand"], "周大福")
+        html_text = '<h2 class="body-txt">各大金店今日金价</h2><div><table><tr><td>周大福</td><td>黄金价格</td><td>1111元/克</td><td>铂金价格</td><td>-</td></tr></table></div>'
+        rows = fetch_issue.gold_html_table(html_text, "各大金店今日金价")
+        self.assertEqual(rows[0][0], "周大福")
+        self.assertEqual(rows[0][2], "1111元/克")
+
     def test_checked_in_latest_issue_shape(self) -> None:
         if not fetch_issue.LATEST_FILE.exists():
             self.skipTest("latest.json is not present")
@@ -347,7 +390,7 @@ class PipelineTests(unittest.TestCase):
         self.assertTrue(issue["weekday"].startswith("星期"))
         self.assertTrue(issue["joke"]["text"])
         self.assertTrue(issue["image"].startswith("https://"))
-        self.assertEqual(len(issue["sources"]), 9)
+        self.assertEqual(len(issue["sources"]), 11)
         self.assertLessEqual(len(issue["domestic"]), 6)
         self.assertLessEqual(len(issue["international"]), 6)
 

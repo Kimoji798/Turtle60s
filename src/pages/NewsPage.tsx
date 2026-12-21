@@ -1,5 +1,12 @@
+import { ChannelPanel } from '../components/ChannelPanel'
 import { PageHeader } from '../components/PageHeader'
 import { StorySection, WeiboSection } from '../components/IssueSections'
+import {
+  NEWS_CHANNEL_MAP,
+  NEWS_GROUPS,
+  newsGroupForChannel,
+} from '../lib/news'
+import type { NewsChannelKey } from '../lib/news'
 import type { NewsSection } from '../lib/routing'
 import type { Issue } from '../types'
 
@@ -8,27 +15,49 @@ interface NewsPageProps {
   section: NewsSection
 }
 
-const sections: Array<{
-  key: NewsSection
-  label: string
-  count: (issue: Issue) => number
-}> = [
-  { key: 'domestic', label: '国内', count: (issue) => issue.domestic.length },
-  { key: 'world', label: '国外', count: (issue) => issue.international.length },
-  { key: 'weibo', label: '微博', count: (issue) => issue.weibo.length },
-]
+function countForChannel(issue: Issue, key: NewsChannelKey): number {
+  if (key === 'domestic') return issue.domestic.length
+  if (key === 'world') return issue.international.length
+  if (key === 'weibo') return issue.weibo.length
+  return issue.channels?.[key]?.views[0]?.items.length ?? 0
+}
 
 export function NewsPage({ issue, section }: NewsPageProps) {
+  const activeGroup = newsGroupForChannel(section)
+  const activeChannel = NEWS_CHANNEL_MAP[section]
+
   return (
     <>
       <PageHeader
         issue={issue}
         title="资讯"
-        lead="国内、国外和微博热榜，分开看更轻松。"
+        lead="新闻、热榜、榜单和科技，分组看更清楚。"
       />
 
-      <nav className="page-tabs" aria-label="资讯分类">
-        {sections.map((item) => {
+      <nav
+        className="page-tabs news-group-tabs"
+        aria-label="资讯分组"
+      >
+        {NEWS_GROUPS.map((group) => {
+          const isActive = group.key === activeGroup.key
+          return (
+            <a
+              key={group.key}
+              className={`page-tab ${isActive ? 'page-tab-active' : ''}`}
+              href={`#/news/${group.defaultChannel}`}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              {group.label}
+            </a>
+          )
+        })}
+      </nav>
+
+      <nav
+        className="page-tabs news-channel-tabs"
+        aria-label={`${activeGroup.label}频道`}
+      >
+        {activeGroup.channels.map((item) => {
           const isActive = item.key === section
           return (
             <a
@@ -38,7 +67,9 @@ export function NewsPage({ issue, section }: NewsPageProps) {
               aria-current={isActive ? 'page' : undefined}
             >
               {item.label}
-              <span className="page-tab-count">{item.count(issue)}</span>
+              <span className="page-tab-count">
+                {countForChannel(issue, item.key)}
+              </span>
             </a>
           )
         })}
@@ -64,6 +95,17 @@ export function NewsPage({ issue, section }: NewsPageProps) {
         ) : null}
 
         {section === 'weibo' ? <WeiboSection items={issue.weibo} /> : null}
+
+        {section !== 'domestic' &&
+        section !== 'world' &&
+        section !== 'weibo' ? (
+          <ChannelPanel
+            channel={issue.channels?.[section]}
+            fallbackLabel={activeChannel.label}
+            groupLabel={activeGroup.label}
+            emptyText="今天暂缺，明天抓取时会自动重试。"
+          />
+        ) : null}
       </main>
     </>
   )

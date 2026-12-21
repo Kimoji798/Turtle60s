@@ -3,6 +3,7 @@ import { PageHeader } from '../components/PageHeader'
 import { ArrowUpRightIcon } from '../components/Icons'
 import type {
   BingWallpaper,
+  GoldData,
   HistoryData,
   Hitokoto,
   Issue,
@@ -208,6 +209,140 @@ function BingPanel({ bing }: { bing?: BingWallpaper }) {
   )
 }
 
+function goldLabel(name: string): string {
+  return name
+    .replace('(现货黄金)', '')
+    .replace('(美国)', '')
+    .replace('黄金_', '黄金 ')
+}
+
+function GoldPanel({ gold }: { gold?: GoldData }) {
+  const metals = gold?.metals ?? []
+  const seen = new Set<string>()
+  const goldMetals = metals.filter((metal) => {
+    if (!metal.name.includes('金') || metal.name === '黄金价格') return false
+    if (seen.has(metal.name)) return false
+    seen.add(metal.name)
+    return true
+  })
+  const primary =
+    goldMetals.find((metal) => metal.name === '今日金价') ?? goldMetals[0]
+  const others = goldMetals
+    .filter((metal) => metal !== primary)
+    .slice(0, 4)
+  const details = gold
+    ? [
+        {
+          title: '品牌金店',
+          rows: gold.stores.map((item) => ({
+            name: item.brand,
+            price: item.price,
+            unit: item.unit,
+          })),
+        },
+        {
+          title: '银行金条',
+          rows: gold.banks.map((item) => ({
+            name: item.bank,
+            price: item.price,
+            unit: item.unit,
+          })),
+        },
+        {
+          title: '黄金回收',
+          rows: gold.recycle.map((item) => ({
+            name: item.type,
+            price: item.price,
+            unit: item.unit,
+          })),
+        },
+      ].filter((section) => section.rows.length > 0)
+    : []
+  const updated =
+    metals
+      .map((metal) => metal.updated)
+      .filter((value): value is string => Boolean(value))
+      .sort()
+      .at(-1) ?? gold?.date
+
+  return (
+    <section className="panel life-panel gold-panel" aria-labelledby="gold-title">
+      <header className="panel-head panel-head-tight">
+        <div>
+          <p className="eyebrow">GOLD / DAILY PRICE</p>
+          <h2 id="gold-title" className="panel-title panel-title-dark">
+            金价
+          </h2>
+        </div>
+        {goldMetals.length > 0 ? (
+          <span className="panel-count">{goldMetals.length} 项</span>
+        ) : null}
+      </header>
+
+      {primary ? (
+        <>
+          <div className="gold-hero">
+            <div>
+              <span className="gold-hero-label">{goldLabel(primary.name)}</span>
+              <strong className="gold-hero-price">{primary.sellPrice}</strong>
+              <span className="gold-hero-unit">{primary.unit}</span>
+            </div>
+            {primary.highPrice || primary.lowPrice ? (
+              <p className="gold-hero-range">
+                {primary.lowPrice ? `低 ${primary.lowPrice}` : null}
+                {primary.lowPrice && primary.highPrice ? ' · ' : null}
+                {primary.highPrice ? `高 ${primary.highPrice}` : null}
+              </p>
+            ) : null}
+          </div>
+
+          {others.length > 0 ? (
+            <div className="gold-grid">
+              {others.map((metal) => (
+                <div className="gold-cell" key={metal.name}>
+                  <span>{goldLabel(metal.name)}</span>
+                  <strong>{metal.sellPrice}</strong>
+                  <small>{metal.unit}</small>
+                </div>
+              ))}
+            </div>
+          ) : null}
+
+          {details.length > 0 ? (
+            <details className="gold-more">
+              <summary>查看更多金价</summary>
+              {details.map((section) => (
+                <div className="gold-detail" key={section.title}>
+                  <h3>{section.title}</h3>
+                  <div className="gold-detail-grid">
+                    {section.rows.map((row, index) => (
+                      <div
+                        className="gold-detail-row"
+                        key={`${section.title}-${index}`}
+                      >
+                        <span>{row.name}</span>
+                        <strong>{row.price}</strong>
+                        <small>{row.unit}</small>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </details>
+          ) : null}
+
+          <div className="panel-foot">
+            <span>金价网 · 60s</span>
+            {updated ? <span>更新 {updated}</span> : null}
+          </div>
+        </>
+      ) : (
+        <p className="empty-state">金价暂时没有拿到，晚点刷新看看。</p>
+      )}
+    </section>
+  )
+}
+
 function QuotePanel({ hitokoto }: { hitokoto?: Hitokoto }) {
   return (
     <section className="panel quote-panel" aria-labelledby="quote-title">
@@ -243,12 +378,13 @@ export function LifePage({ issue }: { issue: Issue }) {
       <PageHeader
         issue={issue}
         title="生活"
-        lead="三地天气、历史上的今天、一张壁纸和一句话。"
+        lead="三地天气、历史上的今天、一张壁纸、金价和一句话。"
       />
       <main>
         <WeatherPanel cities={issue.weather} />
         <HistoryPanel history={issue.history} />
         <BingPanel bing={issue.bing} />
+        <GoldPanel gold={issue.gold} />
         <QuotePanel hitokoto={issue.hitokoto} />
       </main>
     </>

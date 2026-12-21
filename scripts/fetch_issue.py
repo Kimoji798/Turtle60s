@@ -39,6 +39,16 @@ USER_AGENT = "Turtle60s/1.0 (+https://github.com/Kimoji798/Turtle60s)"
 WEEKDAYS = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
 
 API_BASE = os.environ.get("SIXTY_API_BASE", "https://60s.viki.moe").rstrip("/")
+CHANNEL_API_BASES = tuple(
+    dict.fromkeys(
+        base.strip().rstrip("/")
+        for base in os.environ.get(
+            "SIXTY_CHANNEL_API_BASES",
+            f"{API_BASE},https://60s.crystelf.top,https://60s.zellon.top,https://60s.okbaike.com",
+        ).split(",")
+        if base.strip()
+    )
+)
 RAW_60S_BASE = os.environ.get(
     "SIXTY_RAW_BASE",
     "https://raw.githubusercontent.com/vikiboss/60s-static-host/main/static/60s",
@@ -1112,6 +1122,552 @@ def build_light_pool(target: dt.date) -> dict:
     }
 
 
+CHANNEL_SPECS = (
+    ("zhihu", "知乎", (("hot", "热榜", "zhihu"),)),
+    ("douyin", "抖音", (("hot", "热榜", "douyin"),)),
+    ("bili", "B站", (("hot", "热榜", "bili"),)),
+    ("rednote", "小红书", (("hot", "热榜", "rednote"),)),
+    ("dongchedi", "懂车帝", (("hot", "热榜", "dongchedi"),)),
+    ("tieba", "百度贴吧", (("hot", "热榜", "baidu/tieba"),)),
+    (
+        "douban",
+        "豆瓣",
+        (
+            ("movie", "电影", "douban/weekly/movie"),
+            ("tv_chinese", "国产剧", "douban/weekly/tv_chinese"),
+            ("tv_global", "全球剧", "douban/weekly/tv_global"),
+            ("show_chinese", "国内综艺", "douban/weekly/show_chinese"),
+            ("show_global", "全球综艺", "douban/weekly/show_global"),
+        ),
+    ),
+    (
+        "maoyan",
+        "猫眼",
+        (
+            ("movie", "实时票房", "maoyan/realtime/movie"),
+            ("tv", "电视收视", "maoyan/realtime/tv"),
+            ("web", "网播热度", "maoyan/realtime/web"),
+        ),
+    ),
+    ("ncm", "网易云音乐", (("hot", "热歌榜", "ncm-rank/3778678"),)),
+    (
+        "it-news",
+        "IT之家",
+        (
+            ("latest", "最新", "it-news"),
+            ("day", "日榜", "it-news/rank?type=day"),
+            ("week", "周榜", "it-news/rank?type=week"),
+            ("month", "月榜", "it-news/rank?type=month"),
+        ),
+    ),
+    ("ai-news", "AI资讯", (("latest", "快报", "ai-news?date={date}"),)),
+    (
+        "hacker-news",
+        "Hacker News",
+        (
+            ("top", "Top", "hn:top"),
+            ("new", "New", "hn:new"),
+            ("best", "Best", "hn:best"),
+        ),
+    ),
+)
+
+
+def fetch_sixty_data(
+    path: str,
+    *,
+    bases: tuple[str, ...] = CHANNEL_API_BASES,
+    timeout: int = 25,
+) -> object:
+    clean_path = path.strip().lstrip("/")
+    last_error: Exception | None = None
+
+    for base in bases:
+        url = f"{base}/v2/{clean_path}"
+        url = f"{url}{'&' if '?' in url else '?'}encoding=json"
+        try:
+            raw = http_get(
+                url,
+                accept="application/json",
+                timeout=timeout,
+                retries=0,
+                headers={"Cache-Control": "no-cache"},
+            )
+            payload = json.loads(raw.decode("utf-8-sig"))
+            if not isinstance(payload, dict):
+                raise ValueError("接口返回格式不正确")
+            if payload.get("code") != 200:
+                raise ValueError(str(payload.get("message") or payload.get("code")))
+            return payload.get("data")
+        except (
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            TimeoutError,
+            OSError,
+            ValueError,
+        ) as error:
+            last_error = error
+
+    raise RuntimeError(f"接口请求失败：{last_error}")
+
+
+def channel_entry(
+    title: object,
+    url: object = None,
+    meta: object = None,
+    subtitle: object = None,
+) -> dict | None:
+    clean_title = clean_inline(title)
+    if not clean_title:
+        return None
+    entry: dict[str, str] = {"title": truncate(clean_title, 140)}
+    parsed_url = parse_url(html.unescape(url)) if isinstance(url, str) else parse_url(url)
+    if parsed_url:
+        entry["url"] = parsed_url
+    clean_meta = clean_text(meta)
+    if clean_meta:
+        entry["meta"] = truncate(clean_meta, 80)
+    clean_subtitle = clean_text(subtitle)
+    if clean_subtitle:
+        entry["subtitle"] = truncate(clean_subtitle, 220)
+    return entry
+
+
+def fetch_hn_view(view: str) -> list:
+    raw = http_get(
+        f"https://hacker-news.firebaseio.com/v0/{view}stories.json",
+        accept="application/json",
+        timeout=25,
+        retries=1,
+    )
+    ids = json.loads(raw.decode("utf-8-sig"))
+    if not isinstance(ids, list):
+        raise ValueError("Hacker News 列表格式不正确")
+
+    story_ids = [int(item) for item in ids[:10] if isinstance(item, (int, str)) and str(item).isdigit()]
+
+    def fetch_story(story_id: int) -> dict | None:
+        try:
+            detail_raw = http_get(
+                f"https://hacker-news.firebaseio.com/v0/item/{story_id}.json",
+                accept="application/json",
+                timeout=20,
+                retries=1,
+            )
+            detail = json.loads(detail_raw.decode("utf-8-sig"))
+            if isinstance(detail, dict) and detail.get("title"):
+                return detail
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, ValueError):
+            return None
+        return None
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
+        details = list(pool.map(fetch_story, story_ids))
+
+    rows = []
+    for detail in details:
+        if not isinstance(detail, dict):
+            continue
+        created_at = detail.get("time")
+        created = (
+            dt.datetime.fromtimestamp(created_at, tz=dt.timezone.utc).astimezone(TZ).strftime("%Y-%m-%d %H:%M")
+            if isinstance(created_at, (int, float))
+            else ""
+        )
+        rows.append(
+            {
+                "title": clean_inline(detail.get("title")),
+                "link": parse_url(detail.get("url"))
+                or f"https://news.ycombinator.com/item?id={detail.get('id')}",
+                "score": detail.get("score") or 0,
+                "author": clean_inline(detail.get("by")),
+                "created": created,
+            }
+        )
+    return rows
+
+
+def normalize_channel_items(channel: str, view: str, data: object) -> list[dict]:
+    if channel == "maoyan":
+        if not isinstance(data, dict):
+            return []
+        rows = data.get("list")
+        if not isinstance(rows, list):
+            return []
+        entries: list[dict] = []
+        for row in rows[:10]:
+            if not isinstance(row, dict):
+                continue
+            if view == "movie":
+                entry = channel_entry(
+                    row.get("movie_name"),
+                    meta=row.get("box_office_desc"),
+                    subtitle=row.get("release_info"),
+                )
+            elif view == "tv":
+                market_rate = row.get("market_rate")
+                entry = channel_entry(
+                    row.get("programme_name"),
+                    meta=f"收视率 {market_rate}%" if isinstance(market_rate, (int, float)) else "",
+                    subtitle=row.get("channel_name"),
+                )
+            else:
+                entry = channel_entry(
+                    row.get("series_name"),
+                    meta=row.get("curr_heat_desc"),
+                    subtitle=row.get("release_info"),
+                )
+            if entry:
+                entries.append(entry)
+        return entries
+
+    if channel == "ai-news":
+        rows = data.get("news") if isinstance(data, dict) else None
+        if not isinstance(rows, list):
+            return []
+        entries = []
+        for row in rows[:10]:
+            if not isinstance(row, dict):
+                continue
+            entry = channel_entry(
+                row.get("title"),
+                row.get("link"),
+                meta=row.get("source"),
+                subtitle=row.get("detail"),
+            )
+            if entry:
+                entries.append(entry)
+        return entries
+
+    if not isinstance(data, list):
+        return []
+
+    entries = []
+    for row in data[:10]:
+        if not isinstance(row, dict):
+            continue
+        entry = None
+        if channel == "zhihu":
+            entry = channel_entry(
+                row.get("title"),
+                row.get("link"),
+                meta=row.get("hot_value_desc"),
+                subtitle=row.get("detail"),
+            )
+        elif channel == "douyin":
+            hot_value = row.get("hot_value")
+            entry = channel_entry(
+                row.get("title"),
+                row.get("link"),
+                meta=f"热度 {hot_value}" if hot_value is not None else "",
+                subtitle=row.get("title"),
+            )
+        elif channel == "bili":
+            entry = channel_entry(row.get("title"), row.get("link"), meta="B站热搜")
+        elif channel == "rednote":
+            entry = channel_entry(
+                row.get("title"),
+                row.get("link"),
+                meta=row.get("score"),
+            )
+        elif channel == "dongchedi":
+            entry = channel_entry(
+                row.get("title"),
+                row.get("url"),
+                meta=row.get("score_desc"),
+            )
+        elif channel == "tieba":
+            entry = channel_entry(
+                row.get("title"),
+                row.get("url"),
+                meta=f"讨论 {row.get('score_desc')}" if row.get("score_desc") else "",
+                subtitle=row.get("desc"),
+            )
+        elif channel == "douban":
+            rating = row.get("rating")
+            entry = channel_entry(
+                row.get("title"),
+                row.get("url"),
+                meta=f"评分 {rating}" if rating else "",
+                subtitle=row.get("card_subtitle"),
+            )
+        elif channel == "ncm":
+            artists = row.get("artist")
+            artist_names = (
+                " / ".join(
+                    clean_inline(item.get("name"))
+                    for item in artists
+                    if isinstance(item, dict) and clean_inline(item.get("name"))
+                )
+                if isinstance(artists, list)
+                else ""
+            )
+            entry = channel_entry(
+                row.get("title"),
+                row.get("link"),
+                meta=artist_names,
+            )
+        elif channel == "it-news":
+            entry = channel_entry(
+                row.get("title"),
+                row.get("link"),
+                meta=row.get("created"),
+                subtitle=row.get("description"),
+            )
+        elif channel == "hacker-news":
+            entry = channel_entry(
+                row.get("title"),
+                row.get("link"),
+                meta=f"{row.get('score', 0)} points · {row.get('author', '')}",
+            )
+        if entry:
+            entries.append(entry)
+    return entries
+
+
+def fetch_channels(target: dt.date) -> tuple[dict, str]:
+    jobs: list[tuple[str, str, str, str, str]] = []
+    for channel, label, view_specs in CHANNEL_SPECS:
+        for view_key, view_label, raw_path in view_specs:
+            jobs.append((channel, label, view_key, view_label, raw_path))
+
+    def fetch_job(
+        job: tuple[str, str, str, str, str],
+    ) -> tuple[str, str, str, list[dict], str]:
+        channel, label, view_key, view_label, raw_path = job
+        path = raw_path.replace("{date}", target.isoformat())
+        try:
+            if path.startswith("hn:"):
+                data = fetch_hn_view(path[3:])
+            else:
+                data = fetch_sixty_data(path, timeout=12)
+            items = normalize_channel_items(channel, view_key, data)
+            if not items:
+                return channel, view_key, view_label, [], f"{label} / {view_label} 暂时没有内容。"
+            return channel, view_key, view_label, items, ""
+        except (
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            TimeoutError,
+            OSError,
+            ValueError,
+            RuntimeError,
+        ) as error:
+            message = f"{label} / {view_label} 抓取失败（{type(error).__name__}）。"
+            return channel, view_key, view_label, [], message
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(fetch_job, jobs))
+
+    views_by_channel: dict[str, list[dict]] = {}
+    labels_by_channel: dict[str, str] = {}
+    for channel, label, _view_key, _view_label, _path in jobs:
+        labels_by_channel[channel] = label
+
+    for channel, view_key, view_label, items, message in results:
+        if message:
+            print(message, flush=True)
+        if items:
+            views_by_channel.setdefault(channel, []).append(
+                {"key": view_key, "label": view_label, "items": items}
+            )
+
+    channels: dict[str, dict] = {}
+    for channel, label, _views in CHANNEL_SPECS:
+        views = views_by_channel.get(channel)
+        if views:
+            channels[channel] = {"label": labels_by_channel.get(channel, label), "views": views}
+
+    if len(channels) == len(CHANNEL_SPECS):
+        status = "ok"
+    elif channels:
+        status = "partial"
+    else:
+        status = "error"
+    return channels, status
+
+
+GOLD_HTML_URL = "http://www.huangjinjiage.cn/jinrijinjia.html"
+
+
+def clean_html_cell(value: str) -> str:
+    return clean_text(html.unescape(re.sub(r"<[^>]+>", " ", value)))
+
+
+def gold_html_table(html_text: str, heading: str) -> list[list[str]]:
+    match = re.search(
+        rf"<h2[^>]*>[^<]*{re.escape(heading)}[^<]*</h2>.*?<table[^>]*>(.*?)</table>",
+        html_text,
+        re.S,
+    )
+    if not match:
+        return []
+    rows: list[list[str]] = []
+    for row_html in re.findall(r"<tr[^>]*>(.*?)</tr>", match.group(1), re.S):
+        cells = [
+            clean_html_cell(cell)
+            for cell in re.findall(r"<td[^>]*>(.*?)</td>", row_html, re.S)
+        ]
+        if cells:
+            rows.append(cells)
+    return rows
+
+
+def fetch_gold_tables() -> dict:
+    raw = http_get(
+        GOLD_HTML_URL,
+        accept="text/html,application/xhtml+xml",
+        timeout=25,
+        retries=1,
+        headers={"User-Agent": BROWSER_USER_AGENT},
+    )
+    html_text = raw.decode("utf-8", errors="replace")
+
+    stores: list[dict] = []
+    for cells in gold_html_table(html_text, "各大金店今日金价"):
+        if len(cells) < 3:
+            continue
+        pairs = [(cells[1], cells[2])]
+        if len(cells) >= 5:
+            pairs.append((cells[3], cells[4]))
+        for product, price in pairs:
+            if "黄金" not in product or price in {"", "-"}:
+                continue
+            stores.append(
+                {
+                    "brand": cells[0],
+                    "product": product.replace("价格", ""),
+                    "price": price.replace("元/克", "").strip(),
+                    "unit": "元/克",
+                }
+            )
+
+    banks: list[dict] = []
+    for cells in gold_html_table(html_text, "银行金条今日金价"):
+        if len(cells) < 3 or cells[2] in {"", "-"}:
+            continue
+        banks.append(
+            {
+                "bank": cells[0],
+                "product": cells[1].replace("价格", ""),
+                "price": cells[2].replace("元/克", "").strip(),
+                "unit": "元/克",
+            }
+        )
+
+    recycle: list[dict] = []
+    for cells in gold_html_table(html_text, "黄金回收今日金价"):
+        if len(cells) < 3 or cells[1] in {"", "-"}:
+            continue
+        recycle.append(
+            {
+                "type": cells[0].replace("价格", ""),
+                "price": cells[1].replace("元/克", "").strip(),
+                "purity": cells[2],
+                "unit": "元/克",
+            }
+        )
+
+    return {"stores": stores, "banks": banks, "recycle": recycle}
+
+
+def normalize_gold(data: object) -> dict | None:
+    if not isinstance(data, dict):
+        return None
+
+    def rows(key: str) -> list:
+        value = data.get(key)
+        return value if isinstance(value, list) else []
+
+    metals = [
+        {
+            "name": clean_inline(row.get("name")),
+            "sellPrice": clean_inline(row.get("sell_price")),
+            "todayPrice": clean_inline(row.get("today_price")),
+            "highPrice": clean_inline(row.get("high_price")),
+            "lowPrice": clean_inline(row.get("low_price")),
+            "unit": clean_inline(row.get("unit")),
+            "updated": clean_inline(row.get("updated")),
+        }
+        for row in rows("metals")
+        if isinstance(row, dict) and clean_inline(row.get("name"))
+    ]
+    stores = [
+        {
+            "brand": clean_inline(row.get("brand")),
+            "product": clean_inline(row.get("product")),
+            "price": clean_inline(row.get("price")),
+            "unit": clean_inline(row.get("unit")),
+        }
+        for row in rows("stores")
+        if isinstance(row, dict) and clean_inline(row.get("brand"))
+    ]
+    banks = [
+        {
+            "bank": clean_inline(row.get("bank")),
+            "product": clean_inline(row.get("product")),
+            "price": clean_inline(row.get("price")),
+            "unit": clean_inline(row.get("unit")),
+        }
+        for row in rows("banks")
+        if isinstance(row, dict) and clean_inline(row.get("bank"))
+    ]
+    recycle = [
+        {
+            "type": clean_inline(row.get("type")),
+            "price": clean_inline(row.get("price")),
+            "purity": clean_inline(row.get("purity")),
+            "unit": clean_inline(row.get("unit")),
+        }
+        for row in rows("recycle")
+        if isinstance(row, dict) and clean_inline(row.get("type"))
+    ]
+
+    if not metals and not stores and not banks and not recycle:
+        return None
+
+    return {
+        "date": clean_inline(data.get("date")),
+        "metals": metals,
+        "stores": stores,
+        "banks": banks,
+        "recycle": recycle,
+    }
+
+
+def fetch_gold() -> tuple[dict | None, str]:
+    try:
+        data = fetch_sixty_data("gold-price")
+        gold = normalize_gold(data)
+        if gold is None:
+            raise ValueError("金价返回格式不正确")
+        if not gold["stores"] or not gold["banks"] or not gold["recycle"]:
+            try:
+                tables = fetch_gold_tables()
+                for key in ("stores", "banks", "recycle"):
+                    if not gold[key]:
+                        gold[key] = tables.get(key, [])
+            except (
+                urllib.error.HTTPError,
+                urllib.error.URLError,
+                TimeoutError,
+                OSError,
+                ValueError,
+            ) as table_error:
+                print(f"金店表格补抓失败（{type(table_error).__name__}）。", flush=True)
+        return gold, "ok"
+    except (
+        urllib.error.HTTPError,
+        urllib.error.URLError,
+        TimeoutError,
+        OSError,
+        ValueError,
+        RuntimeError,
+    ) as error:
+        print(f"金价接口不可用（{type(error).__name__}）。", flush=True)
+        return None, "error"
+
+
 def child_text(element: ET.Element, names: set[str]) -> str:
     for child in list(element):
         local = child.tag.rsplit("}", 1)[-1]
@@ -1413,6 +1969,10 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
     hitokoto, hitokoto_status = fetch_hitokoto(target, previous_hitokoto)
     bing, bing_status = fetch_bing()
 
+    print("正在抓取资讯频道和金价…", flush=True)
+    channels, channels_status = fetch_channels(target)
+    gold, gold_status = fetch_gold()
+
     sources = [
         {
             "id": "60s",
@@ -1459,6 +2019,16 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
             "label": "今日壁纸",
             "status": bing_status,
         },
+        {
+            "id": "channels",
+            "label": "资讯频道",
+            "status": channels_status,
+        },
+        {
+            "id": "gold",
+            "label": "金价",
+            "status": gold_status,
+        },
     ]
 
     issue = {
@@ -1486,6 +2056,10 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
         issue["hitokoto"] = hitokoto
     if bing is not None:
         issue["bing"] = bing
+    if channels:
+        issue["channels"] = channels
+    if gold is not None:
+        issue["gold"] = gold
     return issue
 
 

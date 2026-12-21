@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import type { NewsChannelKey } from './news'
+import { isNewsChannelKey } from './news'
 
 export type AppPage = 'today' | 'news' | 'light' | 'life' | 'more'
-export type NewsSection = 'domestic' | 'world' | 'weibo'
+export type NewsSection = NewsChannelKey
 
 export interface AppRoute {
   page: AppPage
@@ -16,8 +18,7 @@ function parseHash(hash: string): AppRoute {
     const section = segments[1]
     return {
       page: 'news',
-      newsSection:
-        section === 'world' || section === 'weibo' ? section : 'domestic',
+      newsSection: isNewsChannelKey(section) ? section : 'domestic',
     }
   }
 

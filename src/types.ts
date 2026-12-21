@@ -54,6 +54,63 @@ export interface Hitokoto {
   index: number
 }
 
+export interface ChannelItem {
+  title: string
+  url?: string
+  meta?: string
+  subtitle?: string
+}
+
+export interface ChannelView {
+  key: string
+  label: string
+  items: ChannelItem[]
+}
+
+export interface ChannelData {
+  label: string
+  views: ChannelView[]
+}
+
+export interface GoldMetal {
+  name: string
+  sellPrice: string
+  todayPrice?: string
+  highPrice?: string
+  lowPrice?: string
+  unit?: string
+  updated?: string
+}
+
+export interface GoldStore {
+  brand: string
+  product?: string
+  price: string
+  unit?: string
+}
+
+export interface GoldBank {
+  bank: string
+  product?: string
+  price: string
+  unit?: string
+}
+
+export interface GoldRecycle {
+  type: string
+  price: string
+  purity?: string
+  unit?: string
+}
+
+export interface GoldData {
+  date?: string
+  metals: GoldMetal[]
+  stores: GoldStore[]
+  banks: GoldBank[]
+  recycle: GoldRecycle[]
+}
+
 export interface WeatherCity {
   name: string
   location: string
@@ -89,6 +146,8 @@ export interface Issue {
   bing?: BingWallpaper
   hitokoto?: Hitokoto
   weather?: WeatherCity[]
+  channels?: Record<string, ChannelData>
+  gold?: GoldData
 }
 
 export interface ArchiveEntry {
