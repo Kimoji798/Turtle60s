@@ -217,21 +217,21 @@ export function RandomBox({ pools, loading, error }: RandomBoxProps) {
           <button
             type="button"
             className="pill random-refresh"
+            onClick={nextBatch}
+            disabled={loading || batchCount < 2}
+            title="换当天预抓的下一组内容"
+          >
+            <RefreshIcon size={15} />
+            换一批
+          </button>
+          <button
+            type="button"
+            className="pill random-refresh"
             onClick={cycle}
             disabled={loading || batchItems.length < 2}
           >
             <RefreshIcon size={15} />
             换一条
-          </button>
-          <button
-            type="button"
-            className="pill random-refresh"
-            onClick={nextBatch}
-            disabled={loading || batchCount < 2}
-            title={`换当天预抓的下一组内容`}
-          >
-            <RefreshIcon size={15} />
-            换一批
           </button>
         </div>
       </header>
