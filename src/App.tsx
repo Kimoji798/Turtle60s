@@ -79,6 +79,7 @@ export default function App() {
   const [archiveLoading, setArchiveLoading] = useState(false)
   const [archivePendingDate, setArchivePendingDate] = useState<string | null>(null)
   const [sheet, setSheet] = useState<Sheet>(null)
+  const [archivePreservePage, setArchivePreservePage] = useState(false)
   const [toast, setToast] = useState('')
   const [standalone, setStandalone] = useState(detectStandalone)
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null)
@@ -272,10 +273,14 @@ export default function App() {
     }
   }, [ensureArchiveIndex, route.page])
 
-  const openArchive = useCallback(() => {
-    setSheet('archive')
-    void ensureArchiveIndex()
-  }, [ensureArchiveIndex])
+  const openArchive = useCallback(
+    (preservePage = false) => {
+      setArchivePreservePage(preservePage)
+      setSheet('archive')
+      void ensureArchiveIndex()
+    },
+    [ensureArchiveIndex],
+  )
 
   const closeSheet = useCallback(() => {
     archiveRequestRef.current += 1
@@ -292,9 +297,12 @@ export default function App() {
   const selectArchive = useCallback(
     async (date: string) => {
       if (latestRef.current?.date === date) {
+        viewDateRef.current = null
         setViewDate(null)
         setSheet(null)
-        window.location.hash = '#/today'
+        if (!archivePreservePage) {
+          window.location.hash = '#/today'
+        }
         return
       }
 
@@ -310,7 +318,9 @@ export default function App() {
         viewDateRef.current = date
         setViewDate(date)
         setSheet(null)
-        window.location.hash = '#/today'
+        if (!archivePreservePage) {
+          window.location.hash = '#/today'
+        }
       } catch {
         if (archiveRequestRef.current === requestId) {
           showToast(`${dateLabel(date)} 这一期暂时打不开`)
@@ -321,7 +331,7 @@ export default function App() {
         }
       }
     },
-    [archiveIssue, showToast],
+    [archiveIssue, archivePreservePage, showToast],
   )
 
   const handleCopy = useCallback(async () => {
@@ -407,6 +417,7 @@ export default function App() {
               viewingArchive={isArchive}
               onToggleTheme={toggleTheme}
               onBackToLatest={backToLatest}
+              onOpenArchive={() => openArchive(true)}
             />
 
             <IssueNotice
@@ -427,10 +438,13 @@ export default function App() {
               <NewsPage
                 issue={displayedIssue}
                 section={route.newsSection ?? 'domestic'}
+                archive={isArchive}
               />
             ) : null}
 
-            {route.page === 'light' ? <LightPage issue={displayedIssue} /> : null}
+            {route.page === 'light' ? (
+              <LightPage issue={displayedIssue} archive={isArchive} />
+            ) : null}
 
             {route.page === 'life' ? (
               <LifePage
@@ -451,7 +465,7 @@ export default function App() {
                 onSelectArchive={(date) => void selectArchive(date)}
                 onCopy={() => void handleCopy()}
                 onInstall={() => void handleInstall()}
-                onOpenArchive={openArchive}
+                onOpenArchive={() => openArchive()}
               />
             ) : null}
           </>

@@ -100,34 +100,58 @@ export async function loadLatestIssue(signal?: AbortSignal): Promise<Issue> {
   return issue
 }
 
-let lightPoolsCache: LightPools | null = null
-let lightPoolsRequest: Promise<LightPools> | null = null
+const lightPoolsCache = new Map<string, LightPools>()
+const lightPoolsRequests = new Map<string, Promise<LightPools>>()
 
 export function getCachedLightPools(date?: string): LightPools | null {
-  if (!lightPoolsCache) return null
-  if (date && lightPoolsCache.date !== date) return null
-  return lightPoolsCache
+  if (date) return lightPoolsCache.get(date) ?? null
+  return [...lightPoolsCache.values()].at(-1) ?? null
+}
+
+function cacheLightPools(pools: LightPools): LightPools {
+  lightPoolsCache.set(pools.date, pools)
+  return pools
 }
 
 export function loadLightPools(date?: string): Promise<LightPools> {
   const cached = getCachedLightPools(date)
   if (cached) return Promise.resolve(cached)
 
-  if (!lightPoolsRequest) {
-    lightPoolsRequest = getJson<unknown>('light.json')
-      .then((pools) => {
-        if (!isLightPools(pools)) {
-          throw new Error('随机盒子数据格式不正确')
-        }
-        lightPoolsCache = pools
-        return pools
-      })
-      .finally(() => {
-        lightPoolsRequest = null
-      })
-  }
+  const key = date ?? '__latest__'
+  const pending = lightPoolsRequests.get(key)
+  if (pending) return pending
 
-  return lightPoolsRequest
+  const request = (async () => {
+    let pools: LightPools | null = null
+
+    if (date) {
+      try {
+        const archived = await getJson<unknown>(`archive/light/${date}.json`)
+        if (isLightPools(archived) && archived.date === date) {
+          pools = archived
+        }
+      } catch {
+        // Older archive entries may predate per-day random pools.
+      }
+    }
+
+    if (!pools) {
+      const latest = await getJson<unknown>('light.json')
+      if (!isLightPools(latest)) {
+        throw new Error('随机盒子数据格式不正确')
+      }
+      if (date && latest.date !== date) {
+        throw new Error('这一期的随机盒子没有存档')
+      }
+      pools = latest
+    }
+
+    return cacheLightPools(pools)
+  })()
+  lightPoolsRequests.set(key, request)
+  return request.finally(() => {
+    lightPoolsRequests.delete(key)
+  })
 }
 
 export function readCachedIssue(): Issue | null {

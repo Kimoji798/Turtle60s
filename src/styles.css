@@ -1033,6 +1033,13 @@ html[data-standalone='true'] {
   margin-bottom: 20px;
 }
 
+.random-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+}
+
 .random-refresh {
   flex: 0 0 auto;
 }
@@ -2486,6 +2493,15 @@ a.history-title:hover {
 @media (max-width: 380px) {
   .page {
     width: min(100% - 24px, 680px);
+  }
+
+  .topbar {
+    gap: 10px;
+  }
+
+  .topbar-actions .pill {
+    padding: 8px 9px;
+    font-size: 11px;
   }
 
   .brand-name {

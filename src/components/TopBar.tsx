@@ -6,6 +6,7 @@ interface TopBarProps {
   viewingArchive: boolean
   onToggleTheme: () => void
   onBackToLatest: () => void
+  onOpenArchive: () => void
 }
 
 export function TopBar({
@@ -13,6 +14,7 @@ export function TopBar({
   viewingArchive,
   onToggleTheme,
   onBackToLatest,
+  onOpenArchive,
 }: TopBarProps) {
   return (
     <header className="topbar">
@@ -25,10 +27,22 @@ export function TopBar({
 
       <div className="topbar-actions">
         {viewingArchive ? (
-          <button type="button" className="pill pill-strong" onClick={onBackToLatest}>
-            回到最新
+          <button
+            type="button"
+            className="pill pill-strong topbar-back"
+            onClick={onBackToLatest}
+            aria-label="回到最新"
+          >
+            最新
           </button>
         ) : null}
+        <button
+          type="button"
+          className="pill topbar-archive"
+          onClick={onOpenArchive}
+        >
+          往期
+        </button>
         <button
           type="button"
           className="icon-button theme-toggle"

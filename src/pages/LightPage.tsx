@@ -6,7 +6,13 @@ import { getCachedLightPools, loadLightPools } from '../lib/data'
 import type { LightPools } from '../lib/light'
 import type { Issue } from '../types'
 
-export function LightPage({ issue }: { issue: Issue }) {
+export function LightPage({
+  issue,
+  archive = false,
+}: {
+  issue: Issue
+  archive?: boolean
+}) {
   const cachedPools = getCachedLightPools(issue.date)
   const [pools, setPools] = useState<LightPools | null>(cachedPools)
   const [poolLoading, setPoolLoading] = useState(cachedPools === null)
@@ -40,7 +46,11 @@ export function LightPage({ issue }: { issue: Issue }) {
       })
       .catch(() => {
         if (!cancelled) {
-          setPoolError('随机盒子暂时没有拿到，晚点刷新看看。')
+          setPoolError(
+            archive
+              ? '这一期的随机盒子还没有存档。'
+              : '随机盒子暂时没有拿到，晚点刷新看看。',
+          )
         }
       })
       .finally(() => {
@@ -50,7 +60,7 @@ export function LightPage({ issue }: { issue: Issue }) {
     return () => {
       cancelled = true
     }
-  }, [issue.date])
+  }, [archive, issue.date])
 
   const jokes = pools?.pools.duanzi ?? []
   const cycleJoke = () => {

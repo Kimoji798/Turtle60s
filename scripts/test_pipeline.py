@@ -340,6 +340,52 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(len(set(first)), 10)
         self.assertTrue(all(0 <= index < 20 for index in first))
 
+    def test_gold_validation_rejects_shifted_rows(self) -> None:
+        metals = []
+        for name, (lower, upper) in fetch_issue.GOLD_PRICE_BOUNDS.items():
+            if name in {"伦敦金(现货黄金)", "纽约黄金(美国)"}:
+                sell = 3600.0
+            elif name == "白银价格":
+                sell = 9.0
+            elif name == "铂金价格":
+                sell = 281.0
+            elif name == "钯金价格":
+                sell = 190.0
+            else:
+                sell = 774.0
+            spread = max(0.1, sell * 0.01)
+            metals.append(
+                {
+                    "name": name,
+                    "sellPrice": str(sell),
+                    "highPrice": str(round(sell + spread, 2)),
+                    "lowPrice": str(round(sell - spread, 2)),
+                }
+            )
+        gold = {"metals": metals}
+        self.assertTrue(fetch_issue.validate_gold(gold))
+        gold["metals"][0].update(
+            {"sellPrice": "281.1", "highPrice": "191.7", "lowPrice": "194.9"}
+        )
+        self.assertFalse(fetch_issue.validate_gold(gold))
+
+    def test_changya_does_not_repeat_previous_day(self) -> None:
+        current_path = fetch_issue.LIGHT_POOL_FILE
+        previous_path = fetch_issue.ARCHIVE_LIGHT_DIR / "2026-12-21.json"
+        if not current_path.exists() or not previous_path.exists():
+            self.skipTest("light pools are not present")
+        current = json.loads(current_path.read_text(encoding="utf-8"))
+        previous = json.loads(previous_path.read_text(encoding="utf-8"))
+        current_keys = {
+            item.get("link") or item.get("audioUrl") or item.get("title")
+            for item in current["pools"].get("changya", [])
+        }
+        previous_keys = {
+            item.get("link") or item.get("audioUrl") or item.get("title")
+            for item in previous["pools"].get("changya", [])
+        }
+        self.assertFalse(current_keys & previous_keys)
+
     def test_checked_in_light_pool_shape(self) -> None:
         if not fetch_issue.LIGHT_POOL_FILE.exists():
             self.skipTest("light.json is not present")

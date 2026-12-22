@@ -16,6 +16,7 @@ import type { Issue } from '../types'
 interface NewsPageProps {
   issue: Issue
   section: NewsSection
+  archive?: boolean
 }
 
 function countForChannel(
@@ -30,7 +31,7 @@ function countForChannel(
   return issue.channels?.[key]?.views[0]?.items.length ?? 0
 }
 
-export function NewsPage({ issue, section }: NewsPageProps) {
+export function NewsPage({ issue, section, archive = false }: NewsPageProps) {
   const activeGroup = newsGroupForChannel(section)
   const activeChannel = NEWS_CHANNEL_MAP[section]
   const liveChannel = isLiveChannel(section) ? section : null
@@ -140,7 +141,7 @@ export function NewsPage({ issue, section }: NewsPageProps) {
           <WeiboSection
             items={issue.weibo}
             entertainment={issue.weiboEntertainment}
-            live
+            live={!archive}
             initialRefreshedAt={issue.generatedAt}
             onLiveCount={(count) => handleLiveCount('weibo', count)}
           />
@@ -154,7 +155,7 @@ export function NewsPage({ issue, section }: NewsPageProps) {
             channel={channel}
             fallbackLabel={activeChannel.label}
             emptyText="今天暂缺，明天抓取时会自动重试。"
-            live={liveChannel !== null}
+            live={!archive && liveChannel !== null}
             liveChannelKey={liveChannel ?? undefined}
             initialRefreshedAt={issue.generatedAt}
             onLiveCount={(count) => handleLiveCount(section, count)}

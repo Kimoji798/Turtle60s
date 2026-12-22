@@ -131,12 +131,20 @@ export function RandomBox({ pools, loading, error }: RandomBoxProps) {
   const [positions, setPositions] = useState<
     Partial<Record<LightCategoryKey, number>>
   >({})
+  const [batches, setBatches] = useState<
+    Partial<Record<LightCategoryKey, number>>
+  >({})
   const [copyState, setCopyState] = useState<CopyState>('idle')
   const copyTimer = useRef<number | null>(null)
 
   useEffect(() => {
+    setBatches({})
+    setPositions({})
+  }, [pools?.date])
+
+  useEffect(() => {
     setCopyState('idle')
-  }, [active, positions[active]])
+  }, [active, batches[active], positions[active]])
 
   useEffect(() => {
     return () => {
@@ -155,16 +163,33 @@ export function RandomBox({ pools, loading, error }: RandomBoxProps) {
     }
   }, [active, available])
 
+  const activeCategory =
+    LIGHT_CATEGORIES.find((category) => category.key === active) ??
+    LIGHT_CATEGORIES[0]
+  const batchSize = activeCategory.batchSize
   const items = groups?.[active] ?? []
+  const batchCount = Math.max(1, Math.ceil(items.length / batchSize))
+  const batch = Math.min(batches[active] ?? 0, batchCount - 1)
+  const batchItems = items.slice(batch * batchSize, (batch + 1) * batchSize)
   const position = positions[active] ?? 0
-  const current = items.length > 0 ? items[position % items.length] : null
+  const current =
+    batchItems.length > 0 ? batchItems[position % batchItems.length] : null
 
   const cycle = () => {
-    if (items.length < 2) return
+    if (batchItems.length < 2) return
     setPositions((previous) => ({
       ...previous,
-      [active]: ((previous[active] ?? 0) + 1) % items.length,
+      [active]: ((previous[active] ?? 0) + 1) % batchItems.length,
     }))
+  }
+
+  const nextBatch = () => {
+    if (batchCount < 2) return
+    setBatches((previous) => ({
+      ...previous,
+      [active]: (batch + 1) % batchCount,
+    }))
+    setPositions((previous) => ({ ...previous, [active]: 0 }))
   }
 
   const copyCurrent = async () => {
@@ -188,15 +213,27 @@ export function RandomBox({ pools, loading, error }: RandomBoxProps) {
             随机盒子
           </h2>
         </div>
-        <button
-          type="button"
-          className="pill random-refresh"
-          onClick={cycle}
-          disabled={loading || items.length < 2}
-        >
-          <RefreshIcon size={15} />
-          换一条
-        </button>
+        <div className="random-actions">
+          <button
+            type="button"
+            className="pill random-refresh"
+            onClick={cycle}
+            disabled={loading || batchItems.length < 2}
+          >
+            <RefreshIcon size={15} />
+            换一条
+          </button>
+          <button
+            type="button"
+            className="pill random-refresh"
+            onClick={nextBatch}
+            disabled={loading || batchCount < 2}
+            title={`换当天预抓的下一组内容`}
+          >
+            <RefreshIcon size={15} />
+            换一批
+          </button>
+        </div>
       </header>
 
       {available.length > 0 ? (

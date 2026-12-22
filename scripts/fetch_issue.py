@@ -30,6 +30,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "public" / "data"
 ARCHIVE_DIR = DATA_DIR / "archive"
+ARCHIVE_LIGHT_DIR = ARCHIVE_DIR / "light"
 LATEST_FILE = DATA_DIR / "latest.json"
 ARCHIVE_INDEX = ARCHIVE_DIR / "index.json"
 JOKES_FILE = Path(__file__).resolve().parent / "fallback_jokes.json"
@@ -160,6 +161,8 @@ WEATHER_CITIES = (
 LIGHT_POOL_FILE = DATA_DIR / "light.json"
 CHEMISTRY_POOL_FILE = Path(__file__).resolve().parent / "chemistry_pool.json"
 LIGHT_POOL_SIZE = 10
+LIGHT_DAILY_POOL_SIZE = 50
+CHANGYA_DAILY_POOL_SIZE = 25
 CHANGYA_SEEDS = (
     "7o62vihNpccBDyDPv",
     "7onVzoWsr2m12T3Jn",
@@ -1030,9 +1033,14 @@ def normalize_changya_piece(item: object) -> dict | None:
     return {key: value for key, value in light_item.items() if value is not None}
 
 
-def fetch_changya_pool(target: dt.date, count: int = 5) -> list[dict]:
+def fetch_changya_pool(
+    target: dt.date,
+    count: int = 5,
+    exclude_keys: set[str] | None = None,
+) -> list[dict]:
     pool: list[dict] = []
-    seen: set[str] = set()
+    seen: set[str] = set(exclude_keys or ())
+    excluded = set(exclude_keys or ())
     start = target.toordinal() % len(CHANGYA_SEEDS)
 
     for offset in range(len(CHANGYA_SEEDS)):
@@ -1066,13 +1074,18 @@ def fetch_changya_pool(target: dt.date, count: int = 5) -> list[dict]:
             )
             if not isinstance(pieces, list):
                 raise ValueError("唱鸭 pieces 格式不正确")
-            indices = pick_pool_indices(len(pieces), target, 97 + offset, count - len(pool))
+            indices = pick_pool_indices(
+                len(pieces),
+                target,
+                97 + offset,
+                count - len(pool),
+            )
             for index in indices:
                 item = normalize_changya_piece(pieces[index])
                 if item is None:
                     continue
                 key = str(item.get("link") or item.get("audioUrl") or item.get("title") or "")
-                if key and key not in seen:
+                if key and key not in seen and key not in excluded:
                     seen.add(key)
                     pool.append(item)
                     if len(pool) >= count:
@@ -1126,7 +1139,20 @@ def fetch_pool_list(url: str, label: str) -> list:
     return payload
 
 
-def build_light_pool(target: dt.date) -> dict:
+def build_light_pool(target: dt.date, previous_light: dict | None = None) -> dict:
+    previous_changya: set[str] = set()
+    if (
+        isinstance(previous_light, dict)
+        and isinstance(previous_light.get("date"), str)
+        and previous_light["date"] < target.isoformat()
+    ):
+        for item in previous_light.get("pools", {}).get("changya", []):
+            if not isinstance(item, dict):
+                continue
+            key = str(item.get("link") or item.get("audioUrl") or item.get("title") or "")
+            if key:
+                previous_changya.add(key)
+
     pools: dict[str, list] = {
         "duanzi": [],
         "dad-joke": [],
@@ -1151,7 +1177,12 @@ def build_light_pool(target: dt.date) -> dict:
     for category, url, salt in static_sources:
         try:
             source = fetch_pool_list(url, category)
-            indices = pick_pool_indices(len(source), target, salt)
+            indices = pick_pool_indices(
+                len(source),
+                target,
+                salt,
+                LIGHT_DAILY_POOL_SIZE,
+            )
             if category == "duanzi":
                 pools[category] = [
                     {"text": clean_text(source[index]), "source": "60s 段子"}
@@ -1237,13 +1268,23 @@ def build_light_pool(target: dt.date) -> dict:
         ) as error:
             print(f"{category} 本地池抓取失败（{type(error).__name__}）。", flush=True)
 
-    color_indices = pick_pool_indices(len(COLOR_SEEDS), target, 71)
+    color_indices = pick_pool_indices(
+        len(COLOR_SEEDS),
+        target,
+        71,
+        LIGHT_DAILY_POOL_SIZE,
+    )
     pools["color"] = [color_light_item(*COLOR_SEEDS[index]) for index in color_indices]
 
     try:
         chemistry_source = read_json(CHEMISTRY_POOL_FILE)
         if isinstance(chemistry_source, list):
-            chemistry_indices = pick_pool_indices(len(chemistry_source), target, 83)
+            chemistry_indices = pick_pool_indices(
+                len(chemistry_source),
+                target,
+                83,
+                LIGHT_DAILY_POOL_SIZE,
+            )
             for index in chemistry_indices:
                 row = chemistry_source[index]
                 if not isinstance(row, dict):
@@ -1273,7 +1314,11 @@ def build_light_pool(target: dt.date) -> dict:
     except (OSError, ValueError, TypeError) as error:
         print(f"化学池不可用（{type(error).__name__}）。", flush=True)
 
-    pools["changya"] = fetch_changya_pool(target)
+    pools["changya"] = fetch_changya_pool(
+        target,
+        CHANGYA_DAILY_POOL_SIZE,
+        previous_changya,
+    )
 
     return {
         "date": target.isoformat(),
@@ -2462,14 +2507,81 @@ def fetch_copper() -> tuple[dict | None, str]:
     }, "ok"
 
 
+GOLD_PRICE_BOUNDS = {
+    "今日金价": (300.0, 2000.0),
+    "黄金价格": (300.0, 2000.0),
+    "黄金_9999": (300.0, 2000.0),
+    "黄金_T+D": (300.0, 2000.0),
+    "伦敦金(现货黄金)": (800.0, 5000.0),
+    "纽约黄金(美国)": (800.0, 5000.0),
+    "白银价格": (3.0, 100.0),
+    "铂金价格": (50.0, 2000.0),
+    "钯金价格": (50.0, 2000.0),
+}
+
+
+def validate_gold(gold: dict | None) -> bool:
+    if not isinstance(gold, dict):
+        return False
+    metals = {
+        clean_inline(row.get("name")): row
+        for row in gold.get("metals", [])
+        if isinstance(row, dict)
+    }
+    for name, (lower, upper) in GOLD_PRICE_BOUNDS.items():
+        row = metals.get(name)
+        if row is None:
+            return False
+        sell = to_float(row.get("sellPrice"))
+        if sell is None or not lower <= sell <= upper:
+            return False
+        high = to_float(row.get("highPrice"))
+        low = to_float(row.get("lowPrice"))
+        if high is not None and not lower <= high <= upper:
+            return False
+        if low is not None and not lower <= low <= upper:
+            return False
+        if high is not None and low is not None and low > high:
+            return False
+    return True
+
+
 def fetch_gold(
     exchange: dict | None = None,
+    previous: dict | None = None,
 ) -> tuple[dict | None, dict | None, str]:
     try:
-        data = fetch_sixty_data("gold-price")
-        gold = normalize_gold(data)
+        gold: dict | None = None
+        for attempt in range(3):
+            try:
+                data = fetch_sixty_data("gold-price")
+                candidate = normalize_gold(data)
+                if candidate is not None and validate_gold(candidate):
+                    gold = candidate
+                    break
+                print("金价数据校验未通过，稍后重试。", flush=True)
+            except (
+                urllib.error.HTTPError,
+                urllib.error.URLError,
+                TimeoutError,
+                OSError,
+                ValueError,
+                RuntimeError,
+            ) as error:
+                print(f"金价接口尝试失败（{type(error).__name__}）。", flush=True)
+            if attempt < 2:
+                time.sleep(2)
+
+        status = "ok"
         if gold is None:
-            raise ValueError("金价返回格式不正确")
+            previous_gold = previous.get("gold") if isinstance(previous, dict) else None
+            if validate_gold(previous_gold):
+                gold = previous_gold
+                status = "fallback"
+                print("今天金价数据不可用，暂用上一期完整金价。", flush=True)
+            else:
+                raise ValueError("金价数据校验失败")
+
         usd_cny = None
         if exchange:
             usd = next(
@@ -2498,7 +2610,7 @@ def fetch_gold(
             ValueError,
         ) as table_error:
             print(f"金店表格补抓失败（{type(table_error).__name__}）。", flush=True)
-        return gold, silver, "ok"
+        return gold, silver, status
     except (
         urllib.error.HTTPError,
         urllib.error.URLError,
@@ -2635,9 +2747,35 @@ def fetch_oil(target: dt.date) -> tuple[dict | None, str]:
 
 def fetch_exchange(target: dt.date) -> tuple[dict | None, str]:
     try:
-        data = fetch_sixty_data("exchange-rate", timeout=20)
-        if not isinstance(data, dict) or not isinstance(data.get("rates"), list):
-            raise ValueError("汇率返回格式不正确")
+        data = None
+        exchange_status = "ok"
+        for attempt in range(3):
+            try:
+                candidate = fetch_sixty_data("exchange-rate", timeout=20)
+                if not isinstance(candidate, dict) or not isinstance(candidate.get("rates"), list):
+                    raise ValueError("汇率返回格式不正确")
+                updated = parse_source_time(candidate.get("updated"))
+                if updated is not None and updated.date() < target:
+                    print("汇率接口还是上一日数据，稍后重试。", flush=True)
+                    if attempt < 2:
+                        time.sleep(2)
+                        continue
+                    exchange_status = "fallback"
+                data = candidate
+                break
+            except (
+                urllib.error.HTTPError,
+                urllib.error.URLError,
+                TimeoutError,
+                OSError,
+                ValueError,
+                RuntimeError,
+            ) as error:
+                print(f"汇率接口尝试失败（{type(error).__name__}）。", flush=True)
+                if attempt < 2:
+                    time.sleep(2)
+        if data is None:
+            raise ValueError("汇率接口不可用")
         current = {
             clean_inline(item.get("currency")): to_float(item.get("rate"))
             for item in data.get("rates", [])
@@ -2701,7 +2839,7 @@ def fetch_exchange(target: dt.date) -> tuple[dict | None, str]:
             "updated": clean_inline(data.get("updated")),
             "previousDate": previous_date,
             "items": items,
-        }, "ok"
+        }, exchange_status
     except (
         urllib.error.HTTPError,
         urllib.error.URLError,
@@ -3037,7 +3175,7 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
         channels_status = "partial"
     oil, oil_status = fetch_oil(target)
     exchange, exchange_status = fetch_exchange(target)
-    gold, silver, gold_status = fetch_gold(exchange)
+    gold, silver, gold_status = fetch_gold(exchange, previous)
     copper, copper_status = fetch_copper()
 
     sources = [
@@ -3162,6 +3300,18 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
     return issue
 
 
+def write_light_pool(pool: dict) -> None:
+    ARCHIVE_LIGHT_DIR.mkdir(parents=True, exist_ok=True)
+    atomic_write_json(ARCHIVE_LIGHT_DIR / f"{pool['date']}.json", pool)
+    current = read_json(LIGHT_POOL_FILE)
+    if (
+        not isinstance(current, dict)
+        or not isinstance(current.get("date"), str)
+        or current["date"] <= pool["date"]
+    ):
+        atomic_write_json(LIGHT_POOL_FILE, pool)
+
+
 def rebuild_archive_index() -> None:
     entries = []
     for path in ARCHIVE_DIR.glob("*.json"):
@@ -3252,8 +3402,12 @@ def main() -> None:
     )
     write_issue(issue)
 
-    light_pool = build_light_pool(target)
-    atomic_write_json(LIGHT_POOL_FILE, light_pool)
+    previous_light = read_json(LIGHT_POOL_FILE)
+    light_pool = build_light_pool(
+        target,
+        previous_light if isinstance(previous_light, dict) else None,
+    )
+    write_light_pool(light_pool)
     pool_counts = ", ".join(
         f"{key} {len(value)}"
         for key, value in light_pool["pools"].items()

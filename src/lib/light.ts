@@ -13,17 +13,18 @@ export type LightCategoryKey =
 export interface LightCategoryDef {
   key: LightCategoryKey
   label: string
+  batchSize: number
 }
 
 export const LIGHT_CATEGORIES: LightCategoryDef[] = [
-  { key: 'dad-joke', label: '冷笑话' },
-  { key: 'answer', label: '答案之书' },
-  { key: 'luck', label: '运势' },
-  { key: 'kfc', label: '疯狂星期四' },
-  { key: 'fabing', label: '发病文学' },
-  { key: 'changya', label: '听一首' },
-  { key: 'color', label: '颜色' },
-  { key: 'chemical', label: '化学' },
+  { key: 'dad-joke', label: '冷笑话', batchSize: 10 },
+  { key: 'answer', label: '答案之书', batchSize: 10 },
+  { key: 'luck', label: '运势', batchSize: 10 },
+  { key: 'kfc', label: '疯狂星期四', batchSize: 10 },
+  { key: 'fabing', label: '发病文学', batchSize: 10 },
+  { key: 'changya', label: '听一首', batchSize: 5 },
+  { key: 'color', label: '颜色', batchSize: 10 },
+  { key: 'chemical', label: '化学', batchSize: 10 },
 ]
 
 export interface LightSwatch {
