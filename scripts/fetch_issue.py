@@ -3173,6 +3173,36 @@ def generate_issue(target: dt.date, digest: dict, previous: dict | None) -> dict
         }
     elif channels_status == "ok":
         channels_status = "partial"
+
+    if isinstance(previous, dict) and isinstance(previous.get("channels"), dict):
+        used_channel_fallback = False
+        for channel_key, old_channel in previous["channels"].items():
+            if not isinstance(old_channel, dict):
+                continue
+            old_views = old_channel.get("views")
+            if not isinstance(old_views, list):
+                continue
+            current_channel = channels.get(channel_key)
+            if not isinstance(current_channel, dict):
+                channels[channel_key] = old_channel
+                used_channel_fallback = True
+                continue
+            current_views = current_channel.setdefault("views", [])
+            existing_keys = {
+                view.get("key")
+                for view in current_views
+                if isinstance(view, dict)
+            }
+            for old_view in old_views:
+                if (
+                    isinstance(old_view, dict)
+                    and old_view.get("key") not in existing_keys
+                ):
+                    current_views.append(old_view)
+                    used_channel_fallback = True
+        if used_channel_fallback and channels_status == "ok":
+            channels_status = "partial"
+
     oil, oil_status = fetch_oil(target)
     exchange, exchange_status = fetch_exchange(target)
     gold, silver, gold_status = fetch_gold(exchange, previous)

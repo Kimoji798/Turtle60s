@@ -371,10 +371,16 @@ class PipelineTests(unittest.TestCase):
 
     def test_changya_does_not_repeat_previous_day(self) -> None:
         current_path = fetch_issue.LIGHT_POOL_FILE
-        previous_path = fetch_issue.ARCHIVE_LIGHT_DIR / "2026-12-21.json"
-        if not current_path.exists() or not previous_path.exists():
+        if not current_path.exists():
             self.skipTest("light pools are not present")
         current = json.loads(current_path.read_text(encoding="utf-8"))
+        current_date = dt.date.fromisoformat(current["date"])
+        previous_path = (
+            fetch_issue.ARCHIVE_LIGHT_DIR
+            / f"{(current_date - dt.timedelta(days=1)).isoformat()}.json"
+        )
+        if not previous_path.exists():
+            self.skipTest("previous light pool is not present")
         previous = json.loads(previous_path.read_text(encoding="utf-8"))
         current_keys = {
             item.get("link") or item.get("audioUrl") or item.get("title")
