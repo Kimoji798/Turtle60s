@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PageHeader } from '../components/PageHeader'
 import { refreshTimeLabel } from '../lib/dates'
 import type { LifeSection } from '../lib/routing'
@@ -8,7 +8,10 @@ import {
   fetchLiveGold,
   fetchLiveOil,
   fetchLiveSilver,
+  readMarketCache,
+  writeMarketCache,
 } from '../lib/marketLive'
+import type { MarketSnapshot } from '../lib/marketLive'
 import { ArrowUpRightIcon, RefreshIcon } from '../components/Icons'
 import type {
   BingWallpaper,
@@ -569,6 +572,7 @@ function MarketChannel({
   copper,
   oil,
   exchange,
+  date,
   live = true,
 }: {
   gold?: GoldData
@@ -576,29 +580,31 @@ function MarketChannel({
   copper?: MetalQuoteData
   oil?: OilData
   exchange?: ExchangeData
+  date: string
   live?: boolean
 }) {
   const [active, setActive] = useState<MarketTab>('gold')
-  const [market, setMarket] = useState({
-    gold,
-    silver,
-    copper,
-    oil,
-    exchange,
+  const [market, setMarket] = useState<MarketSnapshot>(() => {
+    const cached = readMarketCache(date)
+    return cached?.market ?? { gold, silver, copper, oil, exchange }
   })
-  const [sources, setSources] = useState<Partial<Record<MarketTab, string>>>({})
+  const [sources, setSources] = useState<Partial<Record<MarketTab, string>>>(
+    () => readMarketCache(date)?.sources ?? {},
+  )
   const [refreshedAt, setRefreshedAt] = useState<
     Partial<Record<MarketTab, string>>
-  >({})
+  >(() => readMarketCache(date)?.refreshedAt ?? {})
   const [errors, setErrors] = useState<Partial<Record<MarketTab, boolean>>>({})
   const [refreshing, setRefreshing] = useState(false)
+  const refreshRef = useRef<() => Promise<void>>(async () => {})
 
   useEffect(() => {
-    setMarket({ gold, silver, copper, oil, exchange })
-    setSources({})
-    setRefreshedAt({})
+    const cached = readMarketCache(date)
+    setMarket(cached?.market ?? { gold, silver, copper, oil, exchange })
+    setSources(cached?.sources ?? {})
+    setRefreshedAt(cached?.refreshedAt ?? {})
     setErrors({})
-  }, [gold, silver, copper, oil, exchange])
+  }, [date, gold, silver, copper, oil, exchange])
 
   const activeLabel =
     MARKET_TABS.find((tab) => tab.key === active)?.label ?? '行情'
@@ -615,47 +621,75 @@ function MarketChannel({
     setRefreshing(true)
     setErrors((previous) => ({ ...previous, [active]: false }))
     try {
+      let nextMarket: MarketSnapshot = market
+      let nextSource = sources[active]
       if (active === 'gold') {
         const result = await fetchLiveGold(market.gold)
-        setMarket((previous) => ({ ...previous, gold: result.data }))
-        if (result.source) {
-          setSources((previous) => ({ ...previous, gold: result.source }))
-        }
+        nextMarket = { ...market, gold: result.data }
+        nextSource = result.source ?? nextSource
       } else if (active === 'silver') {
         const result = await fetchLiveSilver(market.silver)
-        setMarket((previous) => ({ ...previous, silver: result.data }))
-        if (result.source) {
-          setSources((previous) => ({ ...previous, silver: result.source }))
-        }
+        nextMarket = { ...market, silver: result.data }
+        nextSource = result.source ?? nextSource
       } else if (active === 'copper') {
         const result = await fetchLiveCopper(market.copper)
-        setMarket((previous) => ({ ...previous, copper: result.data }))
-        if (result.source) {
-          setSources((previous) => ({ ...previous, copper: result.source }))
-        }
+        nextMarket = { ...market, copper: result.data }
+        nextSource = result.source ?? nextSource
       } else if (active === 'oil') {
         const result = await fetchLiveOil(market.oil)
-        setMarket((previous) => ({ ...previous, oil: result.data }))
-        if (result.source) {
-          setSources((previous) => ({ ...previous, oil: result.source }))
-        }
+        nextMarket = { ...market, oil: result.data }
+        nextSource = result.source ?? nextSource
       } else {
         const result = await fetchLiveExchange()
-        setMarket((previous) => ({ ...previous, exchange: result.data }))
-        if (result.source) {
-          setSources((previous) => ({ ...previous, exchange: result.source }))
-        }
+        nextMarket = { ...market, exchange: result.data }
+        nextSource = result.source ?? nextSource
       }
-      setRefreshedAt((previous) => ({
-        ...previous,
+      const nextSources = nextSource
+        ? { ...sources, [active]: nextSource }
+        : sources
+      const nextRefreshed = {
+        ...refreshedAt,
         [active]: new Date().toISOString(),
-      }))
+      }
+      setMarket(nextMarket)
+      setSources(nextSources)
+      setRefreshedAt(nextRefreshed)
+      writeMarketCache(date, {
+        market: nextMarket,
+        sources: nextSources,
+        refreshedAt: nextRefreshed,
+      })
     } catch {
       setErrors((previous) => ({ ...previous, [active]: true }))
     } finally {
       setRefreshing(false)
     }
   }
+  refreshRef.current = refresh
+
+  useEffect(() => {
+    if (!live) return
+    const run = () => {
+      if (document.visibilityState === 'visible') {
+        void refreshRef.current()
+      }
+    }
+    const timer = window.setInterval(run, 5 * 60 * 1000)
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        void refreshRef.current()
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    return () => {
+      window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', onVisibility)
+    }
+  }, [live])
+
+  useEffect(() => {
+    if (live) void refreshRef.current()
+  }, [date, live])
 
   return (
     <>
@@ -819,6 +853,7 @@ export function LifePage({
             copper={issue.copper}
             oil={issue.oil}
             exchange={issue.exchange}
+            date={issue.date}
             live={!archive}
           />
         ) : null}

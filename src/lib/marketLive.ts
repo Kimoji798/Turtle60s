@@ -139,6 +139,52 @@ function currentMap<T extends { name: string }>(
   return new Map((items ?? []).map((item) => [item.name, item]))
 }
 
+export interface MarketSnapshot {
+  gold?: GoldData
+  silver?: MetalQuoteData
+  copper?: MetalQuoteData
+  oil?: OilData
+  exchange?: ExchangeData
+}
+
+export interface MarketCacheEntry {
+  market: MarketSnapshot
+  sources: Partial<Record<MarketTabKey, string>>
+  refreshedAt: Partial<Record<MarketTabKey, string>>
+}
+
+const marketCache = new Map<string, MarketCacheEntry>()
+
+export function readMarketCache(date: string): MarketCacheEntry | undefined {
+  return marketCache.get(date)
+}
+
+export function writeMarketCache(date: string, entry: MarketCacheEntry): void {
+  marketCache.set(date, entry)
+}
+
+function changeFromCurrent(
+  currentPrice: number | null,
+  currentChange: number | undefined,
+  newPrice: number | null,
+): { change?: number; changePct?: number } {
+  if (
+    currentPrice === null ||
+    typeof currentChange !== 'number' ||
+    !Number.isFinite(currentChange) ||
+    newPrice === null
+  ) {
+    return {}
+  }
+  const previous = currentPrice - currentChange
+  if (!(previous > 0)) return {}
+  const change = newPrice - previous
+  return {
+    change: Number(change.toFixed(2)),
+    changePct: Number((change / previous * 100).toFixed(2)),
+  }
+}
+
 export async function fetchLiveGold(
   current?: GoldData,
 ): Promise<LiveMarketResult<GoldData>> {
@@ -150,6 +196,12 @@ export async function fetchLiveGold(
     const name = text(row.name)
     if (!name) continue
     const previous = currentMetals.get(name)
+    const newSell = numberValue(row.sell_price)
+    const change = changeFromCurrent(
+      previous ? numberValue(previous.sellPrice) : null,
+      previous?.change,
+      newSell,
+    )
     metals.push({
       name,
       sellPrice: text(row.sell_price),
@@ -158,10 +210,16 @@ export async function fetchLiveGold(
       lowPrice: text(row.low_price),
       unit: text(row.unit),
       updated: text(row.updated),
-      ...(previous?.change !== undefined ? { change: previous.change } : {}),
-      ...(previous?.changePct !== undefined
-        ? { changePct: previous.changePct }
-        : {}),
+      ...(change.change !== undefined
+        ? { change: change.change }
+        : previous?.change !== undefined
+          ? { change: previous.change }
+          : {}),
+      ...(change.changePct !== undefined
+        ? { changePct: change.changePct }
+        : previous?.changePct !== undefined
+          ? { changePct: previous.changePct }
+          : {}),
     })
   }
   if (metals.length === 0) throw new Error('金价没有可用条目')
@@ -281,30 +339,48 @@ export async function fetchLiveSilver(
   const items: MetalQuoteItem[] = []
   const domesticPrevious = currentItems.get('国内银价')
   if (domesticPrice) {
+    const change = changeFromCurrent(
+      numberValue(domesticPrevious?.price),
+      domesticPrevious?.change,
+      numberValue(domesticPrice),
+    )
     items.push({
       name: '国内银价',
       price: domesticPrice,
       unit: '元/克',
-      ...(domesticPrevious?.change !== undefined
-        ? { change: domesticPrevious.change }
-        : {}),
-      ...(domesticPrevious?.changePct !== undefined
-        ? { changePct: domesticPrevious.changePct }
-        : {}),
+      ...(change.change !== undefined
+        ? { change: change.change }
+        : domesticPrevious?.change !== undefined
+          ? { change: domesticPrevious.change }
+          : {}),
+      ...(change.changePct !== undefined
+        ? { changePct: change.changePct }
+        : domesticPrevious?.changePct !== undefined
+          ? { changePct: domesticPrevious.changePct }
+          : {}),
     })
   }
   const internationalPrevious = currentItems.get('国际银价')
   if (internationalPrice) {
+    const change = changeFromCurrent(
+      numberValue(internationalPrevious?.price),
+      internationalPrevious?.change,
+      numberValue(internationalPrice),
+    )
     items.push({
       name: '国际银价',
       price: internationalPrice,
       unit: '美元/盎司',
-      ...(internationalPrevious?.change !== undefined
-        ? { change: internationalPrevious.change }
-        : {}),
-      ...(internationalPrevious?.changePct !== undefined
-        ? { changePct: internationalPrevious.changePct }
-        : {}),
+      ...(change.change !== undefined
+        ? { change: change.change }
+        : internationalPrevious?.change !== undefined
+          ? { change: internationalPrevious.change }
+          : {}),
+      ...(change.changePct !== undefined
+        ? { changePct: change.changePct }
+        : internationalPrevious?.changePct !== undefined
+          ? { changePct: internationalPrevious.changePct }
+          : {}),
     })
   }
 
@@ -423,14 +499,25 @@ export async function fetchLiveCopper(
     const price = numberValue(hgResult.value.price)
     if (price !== null) {
       const previous = items.find((item) => item.name.includes('COMEX'))
+      const change = changeFromCurrent(
+        numberValue(previous?.price),
+        previous?.change,
+        price,
+      )
       const comex: MetalQuoteItem = {
         name: 'COMEX 铜',
         price: price.toFixed(3),
         unit: '美元/磅',
-        ...(previous?.change !== undefined ? { change: previous.change } : {}),
-        ...(previous?.changePct !== undefined
-          ? { changePct: previous.changePct }
-          : {}),
+        ...(change.change !== undefined
+          ? { change: change.change }
+          : previous?.change !== undefined
+            ? { change: previous.change }
+            : {}),
+        ...(change.changePct !== undefined
+          ? { changePct: change.changePct }
+          : previous?.changePct !== undefined
+            ? { changePct: previous.changePct }
+            : {}),
       }
       const index = items.findIndex((item) => item.name.includes('COMEX'))
       if (index >= 0) items[index] = comex
@@ -470,14 +557,21 @@ export async function fetchLiveOil(
     const price = numberValue(row.price)
     if (!name || price === null) continue
     const previous = currentItems.get(name)
+    const change = changeFromCurrent(previous?.price ?? null, previous?.change, price)
     items.push({
       name,
       price,
       unit: '元/升',
-      ...(previous?.change !== undefined ? { change: previous.change } : {}),
-      ...(previous?.changePct !== undefined
-        ? { changePct: previous.changePct }
-        : {}),
+      ...(change.change !== undefined
+        ? { change: change.change }
+        : previous?.change !== undefined
+          ? { change: previous.change }
+          : {}),
+      ...(change.changePct !== undefined
+        ? { changePct: change.changePct }
+        : previous?.changePct !== undefined
+          ? { changePct: previous.changePct }
+          : {}),
     })
   }
   if (items.length === 0) throw new Error('油价没有可用条目')
