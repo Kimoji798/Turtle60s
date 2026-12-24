@@ -450,6 +450,7 @@ export default function App() {
               <LifePage
                 issue={displayedIssue}
                 section={route.lifeSection ?? 'weather'}
+                archive={isArchive}
               />
             ) : null}
 

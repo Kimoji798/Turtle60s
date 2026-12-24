@@ -1920,6 +1920,22 @@ a.history-title:hover {
   line-height: 1.4;
 }
 
+.market-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-height: 36px;
+  margin-bottom: 8px;
+}
+
+.market-refresh-meta {
+  color: var(--muted-light);
+  font-size: 10.5px;
+  line-height: 1.4;
+  text-align: right;
+}
+
 .market-content {
   min-height: 120px;
 }

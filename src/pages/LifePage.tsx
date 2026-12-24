@@ -1,7 +1,15 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { PageHeader } from '../components/PageHeader'
+import { refreshTimeLabel } from '../lib/dates'
 import type { LifeSection } from '../lib/routing'
-import { ArrowUpRightIcon } from '../components/Icons'
+import {
+  fetchLiveCopper,
+  fetchLiveExchange,
+  fetchLiveGold,
+  fetchLiveOil,
+  fetchLiveSilver,
+} from '../lib/marketLive'
+import { ArrowUpRightIcon, RefreshIcon } from '../components/Icons'
 import type {
   BingWallpaper,
   ExchangeData,
@@ -561,14 +569,93 @@ function MarketChannel({
   copper,
   oil,
   exchange,
+  live = true,
 }: {
   gold?: GoldData
   silver?: MetalQuoteData
   copper?: MetalQuoteData
   oil?: OilData
   exchange?: ExchangeData
+  live?: boolean
 }) {
   const [active, setActive] = useState<MarketTab>('gold')
+  const [market, setMarket] = useState({
+    gold,
+    silver,
+    copper,
+    oil,
+    exchange,
+  })
+  const [sources, setSources] = useState<Partial<Record<MarketTab, string>>>({})
+  const [refreshedAt, setRefreshedAt] = useState<
+    Partial<Record<MarketTab, string>>
+  >({})
+  const [errors, setErrors] = useState<Partial<Record<MarketTab, boolean>>>({})
+  const [refreshing, setRefreshing] = useState(false)
+
+  useEffect(() => {
+    setMarket({ gold, silver, copper, oil, exchange })
+    setSources({})
+    setRefreshedAt({})
+    setErrors({})
+  }, [gold, silver, copper, oil, exchange])
+
+  const activeLabel =
+    MARKET_TABS.find((tab) => tab.key === active)?.label ?? '行情'
+  const meta = refreshing
+    ? '正在刷新…'
+    : errors[active]
+      ? '刷新失败，仍显示上次数据'
+      : refreshedAt[active]
+        ? `最近刷新 ${refreshTimeLabel(refreshedAt[active])}`
+        : ''
+
+  const refresh = async () => {
+    if (!live || refreshing) return
+    setRefreshing(true)
+    setErrors((previous) => ({ ...previous, [active]: false }))
+    try {
+      if (active === 'gold') {
+        const result = await fetchLiveGold(market.gold)
+        setMarket((previous) => ({ ...previous, gold: result.data }))
+        if (result.source) {
+          setSources((previous) => ({ ...previous, gold: result.source }))
+        }
+      } else if (active === 'silver') {
+        const result = await fetchLiveSilver(market.silver)
+        setMarket((previous) => ({ ...previous, silver: result.data }))
+        if (result.source) {
+          setSources((previous) => ({ ...previous, silver: result.source }))
+        }
+      } else if (active === 'copper') {
+        const result = await fetchLiveCopper(market.copper)
+        setMarket((previous) => ({ ...previous, copper: result.data }))
+        if (result.source) {
+          setSources((previous) => ({ ...previous, copper: result.source }))
+        }
+      } else if (active === 'oil') {
+        const result = await fetchLiveOil(market.oil)
+        setMarket((previous) => ({ ...previous, oil: result.data }))
+        if (result.source) {
+          setSources((previous) => ({ ...previous, oil: result.source }))
+        }
+      } else {
+        const result = await fetchLiveExchange()
+        setMarket((previous) => ({ ...previous, exchange: result.data }))
+        if (result.source) {
+          setSources((previous) => ({ ...previous, exchange: result.source }))
+        }
+      }
+      setRefreshedAt((previous) => ({
+        ...previous,
+        [active]: new Date().toISOString(),
+      }))
+    } catch {
+      setErrors((previous) => ({ ...previous, [active]: true }))
+    } finally {
+      setRefreshing(false)
+    }
+  }
 
   return (
     <>
@@ -598,28 +685,55 @@ function MarketChannel({
         role="tabpanel"
         aria-labelledby={`market-tab-${active}`}
       >
+        <div className="market-toolbar">
+          {live ? (
+            <>
+              <span className="market-refresh-meta" aria-live="polite">
+                {meta}
+              </span>
+              <button
+                type="button"
+                className="pill live-refresh"
+                onClick={() => void refresh()}
+                disabled={refreshing}
+                aria-label={`刷新${activeLabel}`}
+              >
+                <RefreshIcon
+                  className={refreshing ? 'is-spinning' : undefined}
+                  size={14}
+                />
+                刷新
+              </button>
+            </>
+          ) : (
+            <span className="market-refresh-meta">往期数据</span>
+          )}
+        </div>
         <div className="market-content">
-          {active === 'gold' ? <GoldContent gold={gold} /> : null}
+          {active === 'gold' ? <GoldContent gold={market.gold} /> : null}
           {active === 'silver' ? (
             <MetalQuotesContent
-              data={silver}
-              source="金价网"
+              data={market.silver}
+              source={sources.silver ?? '金价网'}
               emptyText="银价暂时没有拿到，晚点刷新看看。"
             />
           ) : null}
           {active === 'copper' ? (
             <MetalQuotesContent
-              data={copper}
+              data={market.copper}
               source={
-                copper?.items.some((item) => item.name.includes('COMEX'))
+                sources.copper ??
+                (market.copper?.items.some((item) => item.name.includes('COMEX'))
                   ? '长江有色 / Yahoo'
-                  : '长江有色'
+                  : '长江有色')
               }
               emptyText="铜价暂时没有拿到，晚点刷新看看。"
             />
           ) : null}
-          {active === 'oil' ? <OilContent oil={oil} /> : null}
-          {active === 'exchange' ? <ExchangeContent exchange={exchange} /> : null}
+          {active === 'oil' ? <OilContent oil={market.oil} /> : null}
+          {active === 'exchange' ? (
+            <ExchangeContent exchange={market.exchange} />
+          ) : null}
         </div>
       </section>
     </>
@@ -664,9 +778,11 @@ const LIFE_CHANNELS: Array<{ key: LifeSection; label: string }> = [
 export function LifePage({
   issue,
   section,
+  archive = false,
 }: {
   issue: Issue
   section: LifeSection
+  archive?: boolean
 }) {
   return (
     <>
@@ -703,6 +819,7 @@ export function LifePage({
             copper={issue.copper}
             oil={issue.oil}
             exchange={issue.exchange}
+            live={!archive}
           />
         ) : null}
         {section === 'other' ? <BingPanel bing={issue.bing} /> : null}
