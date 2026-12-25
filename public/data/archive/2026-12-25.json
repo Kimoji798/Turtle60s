@@ -1,0 +1,3248 @@
+{
+  "version": 1,
+  "date": "2026-12-25",
+  "weekday": "星期五",
+  "lunar": "",
+  "digest": [
+    "国内机票价格大跳水：有航班 930 元跌至 125 元，多地低至 0.7 折",
+    "泉州、西安、开封、徐州多地明确，跨年夜不组织官方庆祝活动",
+    "多地有奖征集涉烟花爆竹线索，张家界永定区最高奖 10 万元",
+    "中疾控：全国流感活动整体上升趋缓，北方省份流感病毒检测阳性率下降",
+    "卫健委：今年育儿补贴已发放超过 2900 万人，明年 1 月 4 日开启新一年度申请",
+    "医保局：2027 年 1 月 1 日后回输 CAR-T 即可报销，符合条件患者自付费用有望降至 10 万元以内",
+    "2027 年度我国载人航天飞行任务清单：将组织实施嫦娥七号、揽月一号等八次飞行任务",
+    "本科高薪专业 10 年榜：本科毕业半年月薪 6435 元，信息安全连霸 9 年首次让位，微电子以 7814 元登顶第一",
+    "中国小学生数量前十省份出炉：6 个省份超 500 万人，广东是唯一超 1000 万人的省份，连续 7 年位居第一",
+    "香港拟把 “抓娃娃机” 列入博彩规管：可能令人成瘾，经营须申领有奖娱乐游戏牌照",
+    "乌拉圭将于 2027 年 1 月 1 日起对中国公民免签，最长停留期限为 90 天，并可申请延长 90 天",
+    "韩国今年前 11 个月接待外国游客 2115 万人次，同比增长 21.4%，已超过 2025 年全年",
+    "印度展示该国最大盾构机，直径 15.62 米，核心部件来自德国",
+    "特朗普 “金卡” 移民计划遇冷：一共收到 88 份申请，仅 3 份获批，定价已从 500 万降价到 100 万美元",
+    "俄乌圣诞节停火已生效，将持续 48 小时；欧盟及欧洲多国呼吁延长停火时间"
+  ],
+  "domestic": [
+    {
+      "title": "中国式现代化的底座愈加坚实（大国小家这一年）",
+      "url": "https://www.chinanews.com.cn/gn/2026/12-25/10754599.shtml",
+      "source": "中国新闻网",
+      "summary": "在枫未农事服务中心，种粮大户邱守先(右)在手机上查看农情信息。承亚波摄 秦皇岛在旗生态食品有限公司成型车间生产杂粮豆包。孟宪凤摄 从化区荔博园里的华农智慧巡园系统。邓小玲摄 数据来源：农业农村部",
+      "publishedAt": "2026-12-25T10:44:00+08:00",
+      "timeLabel": "10:44"
+    },
+    {
+      "title": "利用短久期利率债ETF积累周末票息，0-4年地方债ETF鹏华(159816.SZ)近3日合计“吸金”12.17亿元",
+      "url": "https://www.jiemian.com/article/15487885.html",
+      "source": "界面新闻",
+      "summary": "近期资金利率持续下探，10年国债收益率却连续两日上行，或反映市场对于长端定价的顾虑尚未消除。",
+      "publishedAt": "2026-12-25T10:28:14+08:00",
+      "timeLabel": "10:28"
+    },
+    {
+      "title": "第21届联合国互联网治理论坛在内罗毕召开 武汉大学主办闪电分论坛推动AI治理从共识走向行动",
+      "url": "https://www.chinanews.com.cn/gn/2026/12-25/10754610.shtml",
+      "source": "中国新闻网",
+      "summary": "12月14日，第21届联合国互联网治理论坛(IGF2026)在肯尼亚内罗毕开幕。来自165个国家的5000余名代表线下参会，共商人工智能时代互联网治理责任，联合国秘书长古特雷斯发表视频致辞。",
+      "publishedAt": "2026-12-25T10:41:10+08:00",
+      "timeLabel": "10:41"
+    },
+    {
+      "title": "恒生生物科技ETF鹏华(159130)标的指数涨超1%，我国创新药对外授权交易规模再创新高",
+      "url": "https://www.jiemian.com/article/15487888.html",
+      "source": "界面新闻",
+      "summary": "消息面上，据医药大数据服务平台医药魔方统计，2024年、2025年，我国创新药对外授权潜在交易总金额分别为519亿美元、1357亿美元。",
+      "publishedAt": "2026-12-25T10:28:06+08:00",
+      "timeLabel": "10:28"
+    },
+    {
+      "title": "销量或飙升500%！年夜饭“新宠”，是它→",
+      "url": "https://www.chinanews.com.cn/cj/2026/12-25/10754527.shtml",
+      "source": "中国新闻网",
+      "summary": "随着元旦、春节双节临近，各地海鲜贸易企业抓紧备货。吉林珲春口岸是我国进口帝王蟹的主要通道，最近，这里的冰冻和鲜活帝王蟹进口量都大幅增加。有企业负责人表示，春节前的半个月的订单销量可能会翻到平常的5倍。",
+      "publishedAt": "2026-12-25T10:37:20+08:00",
+      "timeLabel": "10:37"
+    },
+    {
+      "title": "小米汽车33个月销量冲百万，新势力交付效率重新洗牌",
+      "url": "https://www.jiemian.com/article/15487864.html",
+      "source": "界面新闻",
+      "summary": "百万辆到手，下一个考题是第二个百万辆。",
+      "publishedAt": "2026-12-25T10:27:56+08:00",
+      "timeLabel": "10:27"
+    }
+  ],
+  "international": [
+    {
+      "title": "液化天然气运输船“沙马尔号”被击中后 卡塔尔“气炸”了",
+      "url": "https://www.chinanews.com.cn/gj/2026/12-25/10754515.shtml",
+      "source": "中国新闻网·国际",
+      "summary": "卡塔尔“气炸”了｜国际早察",
+      "publishedAt": "2026-12-25T09:05:48+08:00",
+      "timeLabel": "09:05"
+    },
+    {
+      "title": "阿富汗宣布报复性打击巴基斯坦情报设施",
+      "url": "https://ckxxapp.ckxx.net/pages/2026/12/24/ae248bd941294313abbf0e19faf22398.html",
+      "source": "参考消息",
+      "summary": "",
+      "publishedAt": "2026-12-24T20:25:09+08:00",
+      "timeLabel": "12-24 20:25"
+    },
+    {
+      "title": "俄乌节日停火首日互指违规 监督机制与停火安排仍存分歧",
+      "url": "https://www.chinanews.com.cn/gj/2026/12-25/10754514.shtml",
+      "source": "中国新闻网·国际",
+      "summary": "当地时间12月24日，俄乌进入新一轮短期节日停火。乌方称前线多数方向局势平静，但仍有炮击、无人机袭击等违规事件；俄国防部则通报记录到数百起乌方违反停火的行为。",
+      "publishedAt": "2026-12-25T08:59:00+08:00",
+      "timeLabel": "08:59"
+    },
+    {
+      "title": "特朗普称台积电对美投资8150亿美元，与台积电公布数字存在巨大落差",
+      "url": "https://ckxxapp.ckxx.net/pages/2026/12/24/3c00ec5d654440f49e9add3970e2e619.html",
+      "source": "参考消息",
+      "summary": "",
+      "publishedAt": "2026-12-24T20:24:56+08:00",
+      "timeLabel": "12-24 20:24"
+    },
+    {
+      "title": "俄罗斯回应日本制裁 宣布禁止16人入境",
+      "url": "https://www.chinanews.com.cn/gj/2026/12-25/10754512.shtml",
+      "source": "中国新闻网·国际",
+      "summary": "中新网12月25日电 综合俄媒报道，俄罗斯外交部24日宣布，俄方无限期禁止15名日企日籍高管和1名日企英国籍高管进入俄罗斯联邦境内，作为对日方对俄制裁的回应。",
+      "publishedAt": "2026-12-25T08:33:40+08:00",
+      "timeLabel": "08:33"
+    },
+    {
+      "title": "外媒：因不满以色列参赛，西班牙再次抵制欧洲歌唱大赛",
+      "url": "https://ckxxapp.ckxx.net/pages/2026/12/24/eb2f6eb1189748f29d04c9793fe26963.html",
+      "source": "参考消息",
+      "summary": "",
+      "publishedAt": "2026-12-24T18:33:40+08:00",
+      "timeLabel": "12-24 18:33"
+    }
+  ],
+  "weibo": [
+    {
+      "title": "七旬老人贷款买880万保险无力续保",
+      "url": "https://s.weibo.com/weibo?q=%23%E4%B8%83%E6%97%AC%E8%80%81%E4%BA%BA%E8%B4%B7%E6%AC%BE%E4%B9%B0880%E4%B8%87%E4%BF%9D%E9%99%A9%E6%97%A0%E5%8A%9B%E7%BB%AD%E4%BF%9D%23&t=31&band_rank=1&Refer=top",
+      "hotValue": null
+    },
+    {
+      "title": "山姆取暖神器卖爆了",
+      "url": "https://s.weibo.com/weibo?q=%23%E5%B1%B1%E5%A7%86%E5%8F%96%E6%9A%96%E7%A5%9E%E5%99%A8%E5%8D%96%E7%88%86%E4%BA%86%23&t=31&band_rank=2&Refer=top",
+      "hotValue": null
+    },
+    {
+      "title": "2026年这些纪录被刷新",
+      "url": "https://s.weibo.com/weibo?q=%232026%E5%B9%B4%E8%BF%99%E4%BA%9B%E7%BA%AA%E5%BD%95%E8%A2%AB%E5%88%B7%E6%96%B0%23&t=31&band_rank=3&Refer=top",
+      "hotValue": null
+    },
+    {
+      "title": "王楚然把金晨拉到大家中间",
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E7%84%B6%E6%8A%8A%E9%87%91%E6%99%A8%E6%8B%89%E5%88%B0%E5%A4%A7%E5%AE%B6%E4%B8%AD%E9%97%B4%23&t=31&band_rank=4&Refer=top",
+      "hotValue": null
+    },
+    {
+      "title": "美国孕妇吸毒后身体歪曲似丧尸",
+      "url": "https://s.weibo.com/weibo?q=%23%E7%BE%8E%E5%9B%BD%E5%AD%95%E5%A6%87%E5%90%B8%E6%AF%92%E5%90%8E%E8%BA%AB%E4%BD%93%E6%AD%AA%E6%9B%B2%E4%BC%BC%E4%B8%A7%E5%B0%B8%23&t=31&band_rank=5&Refer=top",
+      "hotValue": null
+    },
+    {
+      "title": "酒局吃一半叫你去千万别去",
+      "url": "https://s.weibo.com/weibo?q=%E9%85%92%E5%B1%80%E5%90%83%E4%B8%80%E5%8D%8A%E5%8F%AB%E4%BD%A0%E5%8E%BB%E5%8D%83%E4%B8%87%E5%88%AB%E5%8E%BB&t=31&band_rank=6&Refer=top",
+      "hotValue": null
+    },
+    {
+      "title": "村支书被举报出轨生子当地连夜通报",
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9D%91%E6%94%AF%E4%B9%A6%E8%A2%AB%E4%B8%BE%E6%8A%A5%E5%87%BA%E8%BD%A8%E7%94%9F%E5%AD%90%E5%BD%93%E5%9C%B0%E8%BF%9E%E5%A4%9C%E9%80%9A%E6%8A%A5%23&t=31&band_rank=7&Refer=top",
+      "hotValue": null
+    },
+    {
+      "title": "PEL补偿方案",
+      "url": "https://s.weibo.com/weibo?q=%23PEL%E8%A1%A5%E5%81%BF%E6%96%B9%E6%A1%88%23&t=31&band_rank=8&Refer=top",
+      "hotValue": null
+    },
+    {
+      "title": "王楚然星光大赏邀请函就是午餐肉",
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E7%84%B6%E6%98%9F%E5%85%89%E5%A4%A7%E8%B5%8F%E9%82%80%E8%AF%B7%E5%87%BD%E5%B0%B1%E6%98%AF%E5%8D%88%E9%A4%90%E8%82%89%23&t=31&band_rank=9&Refer=top",
+      "hotValue": null
+    },
+    {
+      "title": "搞好股市也是捂好千家万户的钱袋子",
+      "url": "https://s.weibo.com/weibo?q=%23%E6%90%9E%E5%A5%BD%E8%82%A1%E5%B8%82%E4%B9%9F%E6%98%AF%E6%8D%82%E5%A5%BD%E5%8D%83%E5%AE%B6%E4%B8%87%E6%88%B7%E7%9A%84%E9%92%B1%E8%A2%8B%E5%AD%90%23&t=31&band_rank=10&Refer=top",
+      "hotValue": null
+    }
+  ],
+  "joke": {
+    "text": "如果全世界都不要你了，记得要来找我，我认识好几个人贩子。",
+    "source": "60s 段子"
+  },
+  "image": "https://cdn.jsdmirror.com/gh/vikiboss/60s-static-host@main/static/images/2026-12-25.png",
+  "sourceUpdatedAt": "2026-12-25T05:30:00+08:00",
+  "sourceUpdatedLabel": "05:30",
+  "generatedAt": "2026-12-25T10:48:53+08:00",
+  "sources": [
+    {
+      "id": "60s",
+      "label": "60s 日报",
+      "status": "fallback"
+    },
+    {
+      "id": "domestic",
+      "label": "国内新闻",
+      "status": "ok"
+    },
+    {
+      "id": "international",
+      "label": "国外新闻",
+      "status": "ok"
+    },
+    {
+      "id": "weibo",
+      "label": "微博热榜",
+      "status": "fallback"
+    },
+    {
+      "id": "joke",
+      "label": "每日段子",
+      "status": "ok"
+    },
+    {
+      "id": "history",
+      "label": "历史上的今天",
+      "status": "ok"
+    },
+    {
+      "id": "weather",
+      "label": "三地天气",
+      "status": "ok"
+    },
+    {
+      "id": "hitokoto",
+      "label": "每日一言",
+      "status": "ok"
+    },
+    {
+      "id": "bing",
+      "label": "今日壁纸",
+      "status": "ok"
+    },
+    {
+      "id": "channels",
+      "label": "资讯频道",
+      "status": "partial"
+    },
+    {
+      "id": "gold",
+      "label": "金价",
+      "status": "fallback"
+    },
+    {
+      "id": "silver",
+      "label": "银价",
+      "status": "ok"
+    },
+    {
+      "id": "copper",
+      "label": "铜价",
+      "status": "ok"
+    },
+    {
+      "id": "oil",
+      "label": "陕西油价",
+      "status": "ok"
+    },
+    {
+      "id": "exchange",
+      "label": "汇率",
+      "status": "fallback"
+    }
+  ],
+  "tip": "生活不会因为你哭泣而对你温柔，但会因为你的坚强而对你刮目相看，请变强",
+  "history": {
+    "date": "12-25",
+    "items": [
+      {
+        "title": "哈雷彗星第一次在人们预言的时间里出现",
+        "year": "1758",
+        "description": "哈雷彗星（周期彗星表编号：1P/Halley）是每76.1年环绕 太阳 一周的周期 彗星 ，因 英国 物理学家 爱德蒙·哈雷 （1656-1742）首先测定其",
+        "eventType": "event",
+        "link": "https://baike.baidu.com/item/%E5%93%88%E9%9B%B7%E5%BD%97%E6%98%9F"
+      },
+      {
+        "title": "美国希尔顿饭店创始人康拉德·希尔顿出生",
+        "year": "1887",
+        "description": "康拉德·希尔顿(Konrad N.Hilton，1887-1979)：名字是Conrad Hilton1887年月12月25日-1979年1月3日。美国最大的连锁酒店大王。.b",
+        "eventType": "birth",
+        "link": "https://baike.baidu.com/item/%E5%BA%B7%E6%8B%89%E5%BE%B7%C2%B7%E5%B8%8C%E5%B0%94%E9%A1%BF"
+      },
+      {
+        "title": "蔡锷组织护国军，讨袁战争开始，又称“护国运动”",
+        "year": "1915",
+        "description": "护国运动（1915年－1916年，又称护国战役、护国战争）是发生在 中国 近代的内战，起因是 袁世凯 在1915年12月于 北京 宣布接受 帝制 ，",
+        "eventType": "event",
+        "link": "https://baike.baidu.com/item/%E6%8A%A4%E5%9B%BD%E8%BF%90%E5%8A%A8"
+      },
+      {
+        "title": "埃及前总统萨达特出生",
+        "year": "1918",
+        "description": "穆罕默德·安瓦尔·萨达特 埃及 政治家和总统（台译沙达特Mohamed Anwar el-Sadat – محمد أنورالسادات Arabic）。",
+        "eventType": "birth",
+        "link": "https://baike.baidu.com/item/%E7%A9%86%E7%BD%95%E9%BB%98%E5%BE%B7%C2%B7%E5%AE%89%E7%93%A6%E5%B0%94%C2%B7%E8%90%A8%E8%BE%BE%E7%89%B9"
+      },
+      {
+        "title": "中国工程院原院长，“两弹元勋” 朱光亚出生",
+        "year": "1924",
+        "description": "朱光亚，男，1924年12月25日生，汉族，湖北武汉人。美国密执安大学研究生院物理系原子核物理专业研究生毕业，我国核科学事业的",
+        "eventType": "birth",
+        "link": "https://baike.baidu.com/item/%E6%9C%B1%E5%85%89%E4%BA%9A"
+      },
+      {
+        "title": "国民大会通过《中华民国宪法》",
+        "year": "1946",
+        "description": "1946年12月25日，国民大会通过。1947 年1月1日由中国南京国民党政府颁布，计14章 175 条。",
+        "eventType": "event",
+        "link": "https://baike.baidu.com/item/%E4%B8%AD%E5%8D%8E%E6%B0%91%E5%9B%BD%E5%AE%AA%E6%B3%95"
+      },
+      {
+        "title": "美国奥斯卡影后西席·斯贝西克出生",
+        "year": "1949",
+        "description": "西席·斯贝西克，1949年12月25日出生于美国的德克萨斯州，年少时她曾非常渴望成为一名歌星。满脸雀斑但身材苗条的斯贝西克在一次",
+        "eventType": "birth",
+        "link": "https://baike.baidu.com/item/%E8%A5%BF%E5%B8%AD%C2%B7%E6%96%AF%E8%B4%9D%E8%A5%BF%E5%85%8B"
+      },
+      {
+        "title": "爱国民主人士邵力子逝世",
+        "year": "1967",
+        "description": "邵力子（1882—1967），中国近代著名政治家、教育家。 复旦大学 杰出校友，早年加入 同盟会 ，并与 柳亚子 发起组织南社，提倡革新文",
+        "eventType": "death",
+        "link": "https://baike.baidu.com/item/%E9%82%B5%E5%8A%9B%E5%AD%90/8692683"
+      },
+      {
+        "title": "清华大学首任校长罗家伦逝世",
+        "year": "1969",
+        "description": "罗家伦（1897（ 丁酉 年）～1969），字志希，笔名毅。 绍兴 柯桥镇江头人[1] 。“ 五四运动 ”的命名者。他是我国近代著名的 教育",
+        "eventType": "death",
+        "link": "https://baike.baidu.com/item/%E7%BD%97%E5%AE%B6%E4%BC%A6"
+      },
+      {
+        "title": "喜剧演员查理·卓别林逝世",
+        "year": "1977",
+        "description": "查理·卓别林，英国喜剧演员、导演及反战人士，无声电影时期最有才能和影响最大的人物之一。他奠定了现代喜剧电影的基础，与巴斯特•基顿、哈罗德•劳埃德并称为“世界三大喜剧演员”。",
+        "eventType": "death",
+        "link": "https://baike.baidu.com/item/%E6%9F%A5%E7%90%86%C2%B7%E5%8D%93%E5%88%AB%E6%9E%97"
+      },
+      {
+        "title": "历史学家顾颉刚逝世",
+        "year": "1980",
+        "description": "中国现代著名历史学家、民俗学家，古史辨学派创始人，现代历史地理学和民俗学的开拓者、奠基人。原名诵坤，字铭坚，1893年生于",
+        "eventType": "death",
+        "link": "https://baike.baidu.com/item/%E9%A1%BE%E9%A2%89%E5%88%9A"
+      },
+      {
+        "title": "西班牙超现实主义画家、雕塑家胡安·米罗逝世",
+        "year": "1983",
+        "description": "胡安·米罗（Joan Miró，1893年4月20日—1983年12月25日），西班牙 画家 、 雕塑家 、陶艺家、版画家，超现实主义的代表人物。是和毕",
+        "eventType": "death",
+        "link": "https://baike.baidu.com/item/%E8%83%A1%E5%AE%89%C2%B7%E7%B1%B3%E7%BD%97"
+      },
+      {
+        "title": "苏联解体",
+        "year": "1991",
+        "description": "苏维埃（ 俄语 ：Союз Советских Социалистических Республик，简称CCCP， 英语 ：Union of",
+        "eventType": "event",
+        "link": "https://baike.baidu.com/item/%E8%8B%8F%E8%81%94"
+      }
+    ]
+  },
+  "weather": [
+    {
+      "name": "西安",
+      "location": "陕西西安",
+      "condition": "晴",
+      "temperature": 1,
+      "high": 2,
+      "low": -2,
+      "humidity": 36,
+      "windDirection": "南风",
+      "windPower": "3-4",
+      "aqi": 38,
+      "airQuality": "优",
+      "updated": "10:20",
+      "updatedAt": "2026-12-25T10:20:00+08:00",
+      "forecast": [
+        {
+          "date": "2026-12-26",
+          "weekday": "周六",
+          "condition": "晴间多云",
+          "high": 2,
+          "low": -4
+        },
+        {
+          "date": "2026-12-27",
+          "weekday": "周日",
+          "condition": "晴间多云",
+          "high": 4,
+          "low": -5
+        },
+        {
+          "date": "2026-12-28",
+          "weekday": "周一",
+          "condition": "多云",
+          "high": 6,
+          "low": -3
+        },
+        {
+          "date": "2026-12-29",
+          "weekday": "周二",
+          "condition": "晴间多云",
+          "high": 5,
+          "low": -3
+        },
+        {
+          "date": "2026-12-30",
+          "weekday": "周三",
+          "condition": "多云",
+          "high": 8,
+          "low": -2
+        }
+      ]
+    },
+    {
+      "name": "汉中",
+      "location": "陕西汉中",
+      "condition": "晴",
+      "temperature": 4,
+      "high": 6,
+      "low": -1,
+      "humidity": 49,
+      "windDirection": "南风",
+      "windPower": "3-4",
+      "aqi": 40,
+      "airQuality": "优",
+      "updated": "10:10",
+      "updatedAt": "2026-12-25T10:10:00+08:00",
+      "forecast": [
+        {
+          "date": "2026-12-26",
+          "weekday": "周六",
+          "condition": "晴间多云",
+          "high": 6,
+          "low": -4
+        },
+        {
+          "date": "2026-12-27",
+          "weekday": "周日",
+          "condition": "雾",
+          "high": 7,
+          "low": -5
+        },
+        {
+          "date": "2026-12-28",
+          "weekday": "周一",
+          "condition": "雾",
+          "high": 10,
+          "low": -4
+        },
+        {
+          "date": "2026-12-29",
+          "weekday": "周二",
+          "condition": "晴",
+          "high": 11,
+          "low": -2
+        },
+        {
+          "date": "2026-12-30",
+          "weekday": "周三",
+          "condition": "阴",
+          "high": 5,
+          "low": 0
+        }
+      ]
+    },
+    {
+      "name": "绥德",
+      "location": "陕西榆林绥德",
+      "condition": "晴",
+      "temperature": -11,
+      "high": -4,
+      "low": -17,
+      "humidity": 43,
+      "windDirection": "微风",
+      "windPower": "3-4",
+      "aqi": 57,
+      "airQuality": "良",
+      "updated": "10:00",
+      "updatedAt": "2026-12-25T10:00:00+08:00",
+      "forecast": [
+        {
+          "date": "2026-12-26",
+          "weekday": "周六",
+          "condition": "晴",
+          "high": -3,
+          "low": -12
+        },
+        {
+          "date": "2026-12-27",
+          "weekday": "周日",
+          "condition": "晴间多云",
+          "high": 0,
+          "low": -12
+        },
+        {
+          "date": "2026-12-28",
+          "weekday": "周一",
+          "condition": "阴",
+          "high": 2,
+          "low": -10
+        },
+        {
+          "date": "2026-12-29",
+          "weekday": "周二",
+          "condition": "晴",
+          "high": 3,
+          "low": -9
+        },
+        {
+          "date": "2026-12-30",
+          "weekday": "周三",
+          "condition": "阴",
+          "high": 2,
+          "low": -6
+        }
+      ]
+    }
+  ],
+  "hitokoto": {
+    "text": "与你相遇，自从那日开始。我的世界，就连琴键……都开始变得多姿多彩。",
+    "index": 1827
+  },
+  "bing": {
+    "title": "节日快乐！",
+    "headline": "节日快乐！",
+    "description": "",
+    "cover": "https://bing.com/th?id=OHR.LittleReindeer_ZH-CN2132257653_1920x1080.jpg",
+    "cover4k": "https://bing.com/th?id=OHR.LittleReindeer_ZH-CN2132257653_UHD.jpg",
+    "copyright": "冬日里的驯鹿，拉普兰大区，芬兰 (© Oliver Borchert/Shutterstock)"
+  },
+  "channels": {
+    "zhihu": {
+      "label": "知乎",
+      "views": [
+        {
+          "key": "hot",
+          "label": "热榜",
+          "items": [
+            {
+              "title": "如何看待Deepseek拿着最少的卡却被抱着最大的期望？",
+              "url": "https://www.zhihu.com/question/2119460478824996971",
+              "meta": "772 万热度",
+              "subtitle": "国内模型团队算力排名（B300）等效 第一.字节 约35万颗 第二.千问 约11万颗 第三.腾讯混元 约8万颗 第四.智谱 约4.4万颗 第五.MiniMax 约3.8万颗 第六.Deepseek 约3.5万颗 第七.月之暗面 约3.3万颗 而OpenAI和A畜有特么约180万颗，google140万 国内大批找梯子用梯子的，做梦都盼着大肥鱼能支棱起来，但是差不多特么50倍的算力差距，2027年昇腾据说可以交付的芯片在200-300万…"
+            },
+            {
+              "title": "杭州小伙花几十元「罩住自己过冬」，用金属架子和透明塑料薄膜自制「保暖房」，保暖性如何？会有安全隐患吗？",
+              "url": "https://www.zhihu.com/question/2115823133701821559",
+              "meta": "336 万热度",
+              "subtitle": "入冬以来，天气逐渐转凉，在社交平台上，一种“自制保暖房”的取暖方式持续走红。 近日，潮新闻·钱江晚报“浙里帮”关注到一个现象，网友纷纷在社交平台上晒出了自己的“自制保暖房”攻略。这种操作其实并不复杂，用金属架子和透明塑料薄膜，搭建一个类似蔬菜大棚的狭小空间，在里面靠阳光或小功率暖风机升温。评论区里，跟着操作成功的人不少，但“翻车”的案例也屡见不鲜。 不过，这种取暖方式虽然简单实惠，但背后也暗藏着安全风险。 网友小温刚参加工作不久，目前…"
+            },
+            {
+              "title": "特朗普称不会否决芯片管制法案，此前他表示该法案会引发大规模贸易战，原因有哪些？还可能有什么影响？",
+              "url": "https://www.zhihu.com/question/2119701216980759875",
+              "meta": "268 万热度",
+              "subtitle": "美国总统特朗普24日表示，尽管心存诸多疑虑，他仍将签署国会本周一致通过的一揽子全面出口管制措施，使之成为法律，并称“我不会否决”。 特朗普在佛罗里达州接受美国全国广播公司（NBC）电话采访时说：“我认为这项法案可能引发诸多问题，但我会签。”他表示很快就会落笔。 在此之前数日，特朗普对于该法案能否签署生效几乎一直保持沉默。他此前批评这套更严格的规定，称其会损害美国经济；而近期美国经济增长很大程度上依赖科技产业。 美国总统特朗普 23日凌…"
+            },
+            {
+              "title": "如何看待河北承德网友匿名举报后个人信息被泄露至被举报单位？",
+              "url": "https://www.zhihu.com/question/2119444355740128850",
+              "meta": "233 万热度",
+              "subtitle": "“匿名投诉河北承德实验中学每月休息日太少，没等来当地教体局的答复。11天后，被投诉中学的校方分管领导却回电解释。”河北承德市民洛女士反映，自己匿名投诉学校，教体局为何把联系方式给了被投诉方学校？ 2026年12月，承德市双滦区教育和体育局答复：”不存在长期、习惯性向涉事学校推送举报人信息的情况，学校不存在因为您留言举报而针对、胁迫您妹妹承认举报、刻意扣分处理的情形。因此不能支持您提出的书面道歉诉求。” 手机被借匿名留言，11天后接到学…"
+            },
+            {
+              "title": "曝字节跳动前AI负责人吴永辉即将离职，理由为「个人原因」，为何选择在此时离职？可能将由谁接替他的职位？",
+              "url": "https://www.zhihu.com/question/2119545259558564985",
+              "meta": "216 万热度",
+              "subtitle": "Odaily星球日报讯 据三位知情人士透露，两周前在一轮管理层调整中卸任字节跳动 AI 部门负责人的吴永辉，即将离开公司。 吴永辉已向员工告知该决定，理由为“个人原因”，官方尚未发布公告。本月早些时候，他所掌管的 Seed AI 部门负责人一职，由字节跳动 CEO 梁汝波接任。 吴永辉去年初加入字节跳动，此前任职于谷歌 DeepMind。知情人士：字节跳动前AI负责人吴永辉即将离职"
+            },
+            {
+              "title": "发改委明确虚拟货币「挖矿」活动释义并征求意见，会对相关产业链产生哪些影响？",
+              "url": "https://www.zhihu.com/question/2119094082106680312",
+              "meta": "208 万热度",
+              "subtitle": "12月22日，为进一步防范和处置虚拟货币相关风险，国家发展改革委会同有关部门研究起草了《关于明确“虚拟货币‘挖矿’活动”释义的通知》（公开征求意见稿），现向社会公开征求意见。此次公开征求意见的时间为2026年12月22日至2027年1月21日。 关于明确“虚拟货币‘挖矿’活动”释义的通知 为进一步防范和处置虚拟货币相关风险，现对《产业结构调整指导目录（2024年本）》第三类第一条第十九项第六款“虚拟货币‘挖矿’活动”作出如下释义。 虚…"
+            },
+            {
+              "title": "钱塘区成立工作组进驻娃哈哈下沙基地进行协调，最终可能会怎样收场？",
+              "url": "https://www.zhihu.com/question/2119539493283946746",
+              "meta": "197 万热度",
+              "subtitle": "娃哈哈下沙基地停产风波仍在延续。 时代周报记者获悉，近日，娃哈哈下沙基地员工因工厂停工等问题，向相关部门寻求帮助，并在娃哈哈下沙基地举行沟通协调会。 12月24日，时代周报记者从一名参与会议的员工获悉，沟通会于当天下午4点30分左右结束，目前仍在等待进一步结果。 此外，时代周报独家获悉，钱塘区有关部门已成立工作组进驻下沙基地，工作组成员包括钱塘区人社局、区总工会、区市场监督管理局、区司法局、白杨街道等多部门，12月25日上午将继续到场…"
+            },
+            {
+              "title": "天津一幼儿园被曝老师拿针扎小朋友虐待儿童，警方已立案，涉事者将承担哪些责任？为何此类事件屡禁不止？",
+              "url": "https://www.zhihu.com/question/2119516648440980165",
+              "meta": "194 万热度",
+              "subtitle": "近日，有网友发帖称，自家孩子在天津一家幼儿园遭到虐待，引发关注。 △网友社交媒体截图 其晒出的行政案件立案告知书显示，警方于2026年12月11日以“被虐待案”立案。 就此事，12月24日，大河报《看见》记者以家长身份致电涉事幼儿园，接线人员称，公安机关和教体局已在上周介入调查，最终以警方通报为准，孩子一直都在正常上课。 同日，天津市滨海新区教体局回应《看见》记者称，此事正在调查核实阶段，后续调查结果将适时对外通报。 被曝老师拿针扎小…"
+            },
+            {
+              "title": "为什么现在年轻人越来越反感公司团建？难道真的是大家不合群了吗？",
+              "url": "https://www.zhihu.com/question/2077726829763475122",
+              "meta": "187 万热度",
+              "subtitle": "现在公司团建都不太想去不想报名，但是都去又不好拒绝"
+            },
+            {
+              "title": "你有没有那种把自己「吹过的牛」实现了的经历?",
+              "url": "https://www.zhihu.com/question/444901263",
+              "meta": "183 万热度"
+            }
+          ]
+        }
+      ]
+    },
+    "douyin": {
+      "label": "抖音",
+      "views": [
+        {
+          "key": "hot",
+          "label": "热榜",
+          "items": [
+            {
+              "title": "人民日报：“经济寒冬论”是流感病毒",
+              "url": "https://www.douyin.com/search/%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%EF%BC%9A%E2%80%9C%E7%BB%8F%E6%B5%8E%E5%AF%92%E5%86%AC%E8%AE%BA%E2%80%9D%E6%98%AF%E6%B5%81%E6%84%9F%E7%97%85%E6%AF%92",
+              "meta": "热度 11998085",
+              "subtitle": "人民日报：“经济寒冬论”是流感病毒"
+            },
+            {
+              "title": "浙BA苍南81:77再胜宁波晋级",
+              "url": "https://www.douyin.com/search/%E6%B5%99BA%E8%8B%8D%E5%8D%9781%3A77%E5%86%8D%E8%83%9C%E5%AE%81%E6%B3%A2%E6%99%8B%E7%BA%A7",
+              "meta": "热度 11336140",
+              "subtitle": "浙BA苍南81:77再胜宁波晋级"
+            },
+            {
+              "title": "2026年这些纪录被刷新",
+              "url": "https://www.douyin.com/search/2026%E5%B9%B4%E8%BF%99%E4%BA%9B%E7%BA%AA%E5%BD%95%E8%A2%AB%E5%88%B7%E6%96%B0",
+              "meta": "热度 11143709",
+              "subtitle": "2026年这些纪录被刷新"
+            },
+            {
+              "title": "北民大四学生回应高速救火",
+              "url": "https://www.douyin.com/search/%E5%8C%97%E6%B0%91%E5%A4%A7%E5%9B%9B%E5%AD%A6%E7%94%9F%E5%9B%9E%E5%BA%94%E9%AB%98%E9%80%9F%E6%95%91%E7%81%AB",
+              "meta": "热度 11101074",
+              "subtitle": "北民大四学生回应高速救火"
+            },
+            {
+              "title": "小奶酪甜品节爽吃测评",
+              "url": "https://www.douyin.com/search/%E5%B0%8F%E5%A5%B6%E9%85%AA%E7%94%9C%E5%93%81%E8%8A%82%E7%88%BD%E5%90%83%E6%B5%8B%E8%AF%84",
+              "meta": "热度 10522725",
+              "subtitle": "小奶酪甜品节爽吃测评"
+            },
+            {
+              "title": "喜欢的从来不是穿搭而是感觉",
+              "url": "https://www.douyin.com/search/%E5%96%9C%E6%AC%A2%E7%9A%84%E4%BB%8E%E6%9D%A5%E4%B8%8D%E6%98%AF%E7%A9%BF%E6%90%AD%E8%80%8C%E6%98%AF%E6%84%9F%E8%A7%89",
+              "meta": "热度 10388660",
+              "subtitle": "喜欢的从来不是穿搭而是感觉"
+            },
+            {
+              "title": "让AI给你写一封信",
+              "url": "https://www.douyin.com/search/%E8%AE%A9AI%E7%BB%99%E4%BD%A0%E5%86%99%E4%B8%80%E5%B0%81%E4%BF%A1",
+              "meta": "热度 9236355",
+              "subtitle": "让AI给你写一封信"
+            },
+            {
+              "title": "我再也不愿见你在27年疲惫",
+              "url": "https://www.douyin.com/search/%E6%88%91%E5%86%8D%E4%B9%9F%E4%B8%8D%E6%84%BF%E8%A7%81%E4%BD%A0%E5%9C%A827%E5%B9%B4%E7%96%B2%E6%83%AB",
+              "meta": "热度 9224126",
+              "subtitle": "我再也不愿见你在27年疲惫"
+            },
+            {
+              "title": "我的年度大小事",
+              "url": "https://www.douyin.com/search/%E6%88%91%E7%9A%84%E5%B9%B4%E5%BA%A6%E5%A4%A7%E5%B0%8F%E4%BA%8B",
+              "meta": "热度 9143908",
+              "subtitle": "我的年度大小事"
+            },
+            {
+              "title": "新加坡巴士连撞45车 司机被击毙",
+              "url": "https://www.douyin.com/search/%E6%96%B0%E5%8A%A0%E5%9D%A1%E5%B7%B4%E5%A3%AB%E8%BF%9E%E6%92%9E45%E8%BD%A6%20%E5%8F%B8%E6%9C%BA%E8%A2%AB%E5%87%BB%E6%AF%99",
+              "meta": "热度 9143869",
+              "subtitle": "新加坡巴士连撞45车 司机被击毙"
+            }
+          ]
+        },
+        {
+          "key": "ent",
+          "label": "娱乐",
+          "items": [
+            {
+              "title": "金晨回应现在就出发争议",
+              "url": "https://www.douyin.com/search/%E9%87%91%E6%99%A8%E5%9B%9E%E5%BA%94%E7%8E%B0%E5%9C%A8%E5%B0%B1%E5%87%BA%E5%8F%91%E4%BA%89%E8%AE%AE",
+              "meta": "热度 11101074"
+            },
+            {
+              "title": "黄渤黄子韬在宇闪2里认亲",
+              "url": "https://www.douyin.com/search/%E9%BB%84%E6%B8%A4%E9%BB%84%E5%AD%90%E9%9F%AC%E5%9C%A8%E5%AE%87%E9%97%AA2%E9%87%8C%E8%AE%A4%E4%BA%B2",
+              "meta": "热度 9236355"
+            },
+            {
+              "title": "许飞给厉娜写的歌把所有人唱哭了",
+              "url": "https://www.douyin.com/search/%E8%AE%B8%E9%A3%9E%E7%BB%99%E5%8E%89%E5%A8%9C%E5%86%99%E7%9A%84%E6%AD%8C%E6%8A%8A%E6%89%80%E6%9C%89%E4%BA%BA%E5%94%B1%E5%93%AD%E4%BA%86",
+              "meta": "热度 8884426"
+            },
+            {
+              "title": "紫色大丽花多角关系太刺激",
+              "url": "https://www.douyin.com/search/%E7%B4%AB%E8%89%B2%E5%A4%A7%E4%B8%BD%E8%8A%B1%E5%A4%9A%E8%A7%92%E5%85%B3%E7%B3%BB%E5%A4%AA%E5%88%BA%E6%BF%80",
+              "meta": "热度 8347530"
+            },
+            {
+              "title": "孙悦喊你交年度答卷",
+              "url": "https://www.douyin.com/search/%E5%AD%99%E6%82%A6%E5%96%8A%E4%BD%A0%E4%BA%A4%E5%B9%B4%E5%BA%A6%E7%AD%94%E5%8D%B7",
+              "meta": "热度 8055266"
+            },
+            {
+              "title": "后会友期全员安慰许飞",
+              "url": "https://www.douyin.com/search/%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F%E5%85%A8%E5%91%98%E5%AE%89%E6%85%B0%E8%AE%B8%E9%A3%9E",
+              "meta": "热度 8041391"
+            },
+            {
+              "title": "所有人听到易立竞来了的反应",
+              "url": "https://www.douyin.com/search/%E6%89%80%E6%9C%89%E4%BA%BA%E5%90%AC%E5%88%B0%E6%98%93%E7%AB%8B%E7%AB%9E%E6%9D%A5%E4%BA%86%E7%9A%84%E5%8F%8D%E5%BA%94",
+              "meta": "热度 8022663"
+            },
+            {
+              "title": "刘浩存新剧为黄轩撑腰",
+              "url": "https://www.douyin.com/search/%E5%88%98%E6%B5%A9%E5%AD%98%E6%96%B0%E5%89%A7%E4%B8%BA%E9%BB%84%E8%BD%A9%E6%92%91%E8%85%B0",
+              "meta": "热度 8010062"
+            },
+            {
+              "title": "陈奕恒kisskiss",
+              "url": "https://www.douyin.com/search/%E9%99%88%E5%A5%95%E6%81%92kisskiss",
+              "meta": "热度 7710062"
+            },
+            {
+              "title": "虞书欣用天赋告别云初",
+              "url": "https://www.douyin.com/search/%E8%99%9E%E4%B9%A6%E6%AC%A3%E7%94%A8%E5%A4%A9%E8%B5%8B%E5%91%8A%E5%88%AB%E4%BA%91%E5%88%9D",
+              "meta": "热度 7709189"
+            }
+          ]
+        }
+      ]
+    },
+    "bili": {
+      "label": "B站",
+      "views": [
+        {
+          "key": "hot",
+          "label": "热榜",
+          "items": [
+            {
+              "title": "Anthropic被曝买中国生物实验数据",
+              "url": "https://search.bilibili.com/all?keyword=Anthropic%E8%A2%AB%E6%9B%9D%E4%B9%B0%E4%B8%AD%E5%9B%BD%E7%94%9F%E7%89%A9%E5%AE%9E%E9%AA%8C%E6%95%B0%E6%8D%AE",
+              "meta": "B站热搜"
+            },
+            {
+              "title": "山东要成为全国降雪中心了",
+              "url": "https://search.bilibili.com/all?keyword=%E5%B1%B1%E4%B8%9C%E8%A6%81%E6%88%90%E4%B8%BA%E5%85%A8%E5%9B%BD%E9%99%8D%E9%9B%AA%E4%B8%AD%E5%BF%83%E4%BA%86",
+              "meta": "B站热搜"
+            },
+            {
+              "title": "Deepseek Harness 更新",
+              "url": "https://search.bilibili.com/all?keyword=Deepseek%20Harness%20%E6%9B%B4%E6%96%B0",
+              "meta": "B站热搜"
+            },
+            {
+              "title": "国模如何突破算力封锁",
+              "url": "https://search.bilibili.com/all?keyword=%E5%9B%BD%E6%A8%A1%E5%A6%82%E4%BD%95%E7%AA%81%E7%A0%B4%E7%AE%97%E5%8A%9B%E5%B0%81%E9%94%81",
+              "meta": "B站热搜"
+            },
+            {
+              "title": "神奇先生怒斥毁灭大专",
+              "url": "https://search.bilibili.com/all?keyword=%E7%A5%9E%E5%A5%87%E5%85%88%E7%94%9F%E6%80%92%E6%96%A5%E6%AF%81%E7%81%AD%E5%A4%A7%E4%B8%93",
+              "meta": "B站热搜"
+            },
+            {
+              "title": "假如春晚小品全是网络热梗",
+              "url": "https://search.bilibili.com/all?keyword=%E5%81%87%E5%A6%82%E6%98%A5%E6%99%9A%E5%B0%8F%E5%93%81%E5%85%A8%E6%98%AF%E7%BD%91%E7%BB%9C%E7%83%AD%E6%A2%97",
+              "meta": "B站热搜"
+            },
+            {
+              "title": "自制实弥VS黑死眸高燃动画",
+              "url": "https://search.bilibili.com/all?keyword=%E8%87%AA%E5%88%B6%E5%AE%9E%E5%BC%A5VS%E9%BB%91%E6%AD%BB%E7%9C%B8%E9%AB%98%E7%87%83%E5%8A%A8%E7%94%BB",
+              "meta": "B站热搜"
+            },
+            {
+              "title": "三国志王道天下公测视频",
+              "url": "https://search.bilibili.com/all?keyword=%E4%B8%89%E5%9B%BD%E5%BF%97%E7%8E%8B%E9%81%93%E5%A4%A9%E4%B8%8B%E5%85%AC%E6%B5%8B%E8%A7%86%E9%A2%91",
+              "meta": "B站热搜"
+            },
+            {
+              "title": "2026年抽象影视作品大赏",
+              "url": "https://search.bilibili.com/all?keyword=2026%E5%B9%B4%E6%8A%BD%E8%B1%A1%E5%BD%B1%E8%A7%86%E4%BD%9C%E5%93%81%E5%A4%A7%E8%B5%8F",
+              "meta": "B站热搜"
+            },
+            {
+              "title": "5分钟讲完漫威宇宙",
+              "url": "https://search.bilibili.com/all?keyword=5%E5%88%86%E9%92%9F%E8%AE%B2%E5%AE%8C%E6%BC%AB%E5%A8%81%E5%AE%87%E5%AE%99",
+              "meta": "B站热搜"
+            }
+          ]
+        },
+        {
+          "key": "ent",
+          "label": "娱乐",
+          "items": [
+            {
+              "title": "【苏新皓】自制MV cover NCT U 《Make A Wish》，堪比专业制作，难道他真的是天才？",
+              "url": "https://www.bilibili.com/video/BV1MbZnYoEk1",
+              "meta": "播放 7509255",
+              "subtitle": "苏新皓的时光胶囊"
+            },
+            {
+              "title": "美美洗白变史诗翻车，赵露思的灾难性公关太炸裂了【小小的勇气】",
+              "url": "https://www.bilibili.com/video/BV1L6ZvY1EEU",
+              "meta": "播放 9874861",
+              "subtitle": "一只吐槽圆"
+            },
+            {
+              "title": "徐明浩 THE 8 in SUZHOU 一起干个杯吧",
+              "url": "https://www.bilibili.com/video/BV12tZEYSEeU",
+              "meta": "播放 283564",
+              "subtitle": "徐明浩"
+            },
+            {
+              "title": "【曹璐】中国绿卡VS 韩娱生存 曹璐带着“一腔热血”杀回Fiestar",
+              "url": "https://www.bilibili.com/video/BV1uBZsYTE8L",
+              "meta": "播放 534863",
+              "subtitle": "曹璐LuLu"
+            },
+            {
+              "title": "从未见过如此厚颜无耻之人？",
+              "url": "https://www.bilibili.com/video/BV1pdZ4YYETs",
+              "meta": "播放 1112549",
+              "subtitle": "山茶爱讲话"
+            },
+            {
+              "title": "澄清记者会变自爆卡车？这个视频专打你的嘴硬！",
+              "url": "https://www.bilibili.com/video/BV1wrZ8Y6EFT",
+              "meta": "播放 933736",
+              "subtitle": "是都酱呀"
+            },
+            {
+              "title": "【TF家族练习生】《星期五练习生》88：愚人节特辑——愚人节不愚人（才怪）",
+              "url": "https://www.bilibili.com/video/BV1h6ZbYHETM",
+              "meta": "播放 2434508",
+              "subtitle": "TF家族"
+            },
+            {
+              "title": "回去吧，咱别再折腾了，放过观众好不好？【赵露思新综艺风波解析】",
+              "url": "https://www.bilibili.com/video/BV1eCZHYKE5u",
+              "meta": "播放 1465742",
+              "subtitle": "降B_大调"
+            },
+            {
+              "title": "[COVER] WONWOO - TOMBOY (原曲 : HYUKOH)",
+              "url": "https://www.bilibili.com/video/BV1jaZhYvEFz",
+              "meta": "播放 233590",
+              "subtitle": "SEVENTEEN"
+            },
+            {
+              "title": "[校园人物]#蟑螂哥好笑吗？我只看到了一只绝望的蟑螂",
+              "url": "https://www.bilibili.com/video/BV1PBZaYnErd",
+              "meta": "播放 1183497",
+              "subtitle": "宇轩627-ユ"
+            }
+          ]
+        }
+      ]
+    },
+    "tieba": {
+      "label": "百度贴吧",
+      "views": [
+        {
+          "key": "hot",
+          "label": "热榜",
+          "items": [
+            {
+              "title": "做题王原型竟是贴吧老哥",
+              "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28377090&topic_name=%E5%81%9A%E9%A2%98%E7%8E%8B%E5%8E%9F%E5%9E%8B%E7%AB%9F%E6%98%AF%E8%B4%B4%E5%90%A7%E8%80%81%E5%93%A5",
+              "meta": "讨论 231.9w",
+              "subtitle": "刷屏的做题王和大阪漫画到底谁原创？有吧友考据原型是原来神系贴吧（当时是abstract吧）的一个吧主——羊五门。"
+            },
+            {
+              "title": "复联导演说片子是给小孩看的",
+              "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28377152&topic_name=%E5%A4%8D%E8%81%94%E5%AF%BC%E6%BC%94%E8%AF%B4%E7%89%87%E5%AD%90%E6%98%AF%E7%BB%99%E5%B0%8F%E5%AD%A9%E7%9C%8B%E7%9A%84",
+              "meta": "讨论 195.68w",
+              "subtitle": "《复联5》口碑崩盘，导演乔·罗素在接受采访时挽尊：我们很高兴有成年人看，但是别忘了，这是给孩子看的电影，外网漫威粉丝集体破绷。"
+            },
+            {
+              "title": "Bin谈Diable加入BLG",
+              "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28377200&topic_name=Bin%E8%B0%88Diable%E5%8A%A0%E5%85%A5BLG",
+              "meta": "讨论 166.46w",
+              "subtitle": "Bin在续约仪式上公开评价新下路Diable：大菠萝的加入对我们来说是比较好的，他是一个很年轻很有实力的AD选手，也非常敢打敢拼。"
+            },
+            {
+              "title": "观鸟人自己的年度总结",
+              "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28377126&topic_name=%E8%A7%82%E9%B8%9F%E4%BA%BA%E8%87%AA%E5%B7%B1%E7%9A%84%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93",
+              "meta": "讨论 137.23w",
+              "subtitle": "观鸟人的年终九宫格总结来了，这一年，你都看到了什么鸟？"
+            },
+            {
+              "title": "Diable回应加入LPL",
+              "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28377198&topic_name=Diable%E5%9B%9E%E5%BA%94%E5%8A%A0%E5%85%A5LPL",
+              "meta": "讨论 124.49w",
+              "subtitle": "韩援Diable签约BLG后公开回应，发布首条微博用拼音“xiexie”致谢。"
+            },
+            {
+              "title": "公测这么豪？贴吧活动送苹果DUO！",
+              "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28377113&topic_name=%E5%85%AC%E6%B5%8B%E8%BF%99%E4%B9%88%E8%B1%AA%EF%BC%9F%E8%B4%B4%E5%90%A7%E6%B4%BB%E5%8A%A8%E9%80%81%E8%8B%B9%E6%9E%9CDUO%EF%BC%81",
+              "meta": "讨论 97.41w",
+              "subtitle": "《三国志：王道天下》今日火爆公测！参与贴吧活动，即可机会抽取iPhoneDuo和大疆pocket4p等多重好礼！"
+            },
+            {
+              "title": "Diable削发明志",
+              "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28377166&topic_name=Diable%E5%89%8A%E5%8F%91%E6%98%8E%E5%BF%97",
+              "meta": "讨论 71.13w",
+              "subtitle": "BLG新韩援Diable在LPL联盟之夜首次亮相前剃“削发明志”，一头金发换成寸头，以全新面貌重新出发。"
+            },
+            {
+              "title": "抗吧文豪万字复盘天注定",
+              "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28377087&topic_name=%E6%8A%97%E5%90%A7%E6%96%87%E8%B1%AA%E4%B8%87%E5%AD%97%E5%A4%8D%E7%9B%98%E5%A4%A9%E6%B3%A8%E5%AE%9A",
+              "meta": "讨论 50.8w",
+              "subtitle": "“Tian和Knight真的是朋友吗？”，楼主翻出八年史料：从YM到三次同队，经历22年聊天记录风波仍未决裂，互相讥讽又互相包容。"
+            },
+            {
+              "title": "Bin续约BLG到2028年",
+              "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28377107&topic_name=Bin%E7%BB%AD%E7%BA%A6BLG%E5%88%B02028%E5%B9%B4",
+              "meta": "讨论 40.67w",
+              "subtitle": "BLG官宣Bin续约到2028年，实际只签两年；预告声势不小，结果众人吐槽没活、没排面，直呼闹麻了。"
+            },
+            {
+              "title": "xqc直播用AI盗独游demo被挂",
+              "url": "https://tieba.baidu.com/hottopic/browse/hottopic?topic_id=28377086&topic_name=xqc%E7%9B%B4%E6%92%AD%E7%94%A8AI%E7%9B%97%E7%8B%AC%E6%B8%B8demo%E8%A2%AB%E6%8C%82",
+              "meta": "讨论 29.08w",
+              "subtitle": "xqc直播试玩未发售独游demo后，半小时用AI复刻出一个copy，原作者公开挂人质问：“这就是创作民主化？”"
+            }
+          ]
+        }
+      ]
+    },
+    "toutiao": {
+      "label": "今日头条",
+      "views": [
+        {
+          "key": "hot",
+          "label": "热榜",
+          "items": [
+            {
+              "title": "多地统一医保最低缴费年限男30女25年",
+              "url": "https://www.toutiao.com/trending/7721933983583391295",
+              "meta": "热度 14911161"
+            },
+            {
+              "title": "当地通报村支书被举报出轨生三胞胎",
+              "url": "https://www.toutiao.com/trending/7723010772116180534",
+              "meta": "热度 13492177"
+            },
+            {
+              "title": "2027年度载人航天飞行任务清单来了",
+              "url": "https://www.toutiao.com/trending/7722353780305690643",
+              "meta": "热度 12208226"
+            },
+            {
+              "title": "“青鸟”攻击吴克群跪迎老兵骨灰遭批",
+              "url": "https://www.toutiao.com/trending/7722315455238848554",
+              "meta": "热度 11046460"
+            },
+            {
+              "title": "湖南韶山毛泽东广场将免费提供鲜花",
+              "url": "https://www.toutiao.com/trending/7722763920066314802",
+              "meta": "热度 9995250"
+            },
+            {
+              "title": "家长称学校反复施压接种9价HPV疫苗",
+              "url": "https://www.toutiao.com/trending/7722874200842797618",
+              "meta": "热度 9044076"
+            },
+            {
+              "title": "零下41度的漠河北极村游人如织",
+              "url": "https://www.toutiao.com/trending/7722359781641994762",
+              "meta": "热度 8183419"
+            },
+            {
+              "title": "华为nova 17系列发布会定档1月5日",
+              "url": "https://www.toutiao.com/trending/7722345940484702730",
+              "meta": "热度 7404663"
+            },
+            {
+              "title": "普京：希望与乌克兰永久和平",
+              "url": "https://www.toutiao.com/trending/7722943393256817179",
+              "meta": "热度 6700016"
+            },
+            {
+              "title": "美国重击之下我们的AI还能打吗",
+              "url": "https://www.toutiao.com/trending/7723058617171054123",
+              "meta": "热度 6062425"
+            }
+          ]
+        }
+      ]
+    },
+    "baidu-hot": {
+      "label": "百度热搜",
+      "views": [
+        {
+          "key": "hot",
+          "label": "热搜",
+          "items": [
+            {
+              "title": "郭二娃被处极刑 纸面服刑难逃清算",
+              "url": "https://www.baidu.com/s?wd=%E9%83%AD%E4%BA%8C%E5%A8%83%E8%A2%AB%E5%A4%84%E6%9E%81%E5%88%91+%E7%BA%B8%E9%9D%A2%E6%9C%8D%E5%88%91%E9%9A%BE%E9%80%83%E6%B8%85%E7%AE%97&sa=fyb_news&rsv_dl=fyb_news",
+              "meta": "热度 780.89w",
+              "subtitle": "12月23日记者获悉，陕西省延安市罪犯郭二娃当日被执行死刑。此前其2007年获刑18年，2011年起借保外就医“纸面服刑”9年多。2020年郭二娃被收监，经再审数罪并罚判处死刑。多名公职人员因受贿助其脱逃法律制裁亦获刑。"
+            },
+            {
+              "title": "医保缴费最低年限 男30年女25年",
+              "url": "https://www.baidu.com/s?wd=%E5%8C%BB%E4%BF%9D%E7%BC%B4%E8%B4%B9%E6%9C%80%E4%BD%8E%E5%B9%B4%E9%99%90+%E7%94%B730%E5%B9%B4%E5%A5%B325%E5%B9%B4&sa=fyb_news&rsv_dl=fyb_news",
+              "meta": "热度 771.36w",
+              "subtitle": "近日，河南省和安徽省医保局先后发布通知，自明年1月1日起逐步调整职工医保最低缴费年限，2027年起统一为男30年、女25年。专家认为统一医保缴费年限有助于让基金更加安全可预测，此举未来有望全国统一。"
+            },
+            {
+              "title": "1.6万亿增量市场来了",
+              "url": "https://www.baidu.com/s?wd=1.6%E4%B8%87%E4%BA%BF%E5%A2%9E%E9%87%8F%E5%B8%82%E5%9C%BA%E6%9D%A5%E4%BA%86&sa=fyb_news&rsv_dl=fyb_news",
+              "meta": "热度 761.7w",
+              "subtitle": "近日，国家发展改革委公布136项标志性重大应用场景项目清单，“数字家庭全产业链培育和开放场景”位列其中。建设项目为期三年，将在深圳、青岛、宁波、合肥、东莞、金华6个城市先行落地。通过数字家庭的建设，要培育1.6万亿元的增量市场，带动产业链释放10万亿元左右的消费潜力。"
+            },
+            {
+              "title": "女子坐飞机看见空乘长相后泪崩",
+              "url": "https://www.baidu.com/s?wd=%E5%A5%B3%E5%AD%90%E5%9D%90%E9%A3%9E%E6%9C%BA%E7%9C%8B%E8%A7%81%E7%A9%BA%E4%B9%98%E9%95%BF%E7%9B%B8%E5%90%8E%E6%B3%AA%E5%B4%A9&sa=fyb_news&rsv_dl=fyb_news",
+              "meta": "热度 752.15w",
+              "subtitle": "12月20日，在由广州飞往哈尔滨的航班上，一名旅客发现乘务长的容貌与声音酷似自己已故姨妈，情绪失控落泪。乘务长了解缘由后，送上拥抱并开导其好好生活，落地后两人合影送别。事后，该旅客手写感谢信向厦门航空机组人员致谢。"
+            },
+            {
+              "title": "台上孙悟空专心演出 台下空无一人",
+              "url": "https://www.baidu.com/s?wd=%E5%8F%B0%E4%B8%8A%E5%AD%99%E6%82%9F%E7%A9%BA%E4%B8%93%E5%BF%83%E6%BC%94%E5%87%BA+%E5%8F%B0%E4%B8%8B%E7%A9%BA%E6%97%A0%E4%B8%80%E4%BA%BA&sa=fyb_news&rsv_dl=fyb_news",
+              "meta": "热度 742.42w",
+              "subtitle": "12月24日，山西牛魔王逍遥谷景区演员袁国军回应“台下空无一人仍投入表演”走红：已习以为常。近日，其空场专注演出的视频获新华社等转发点赞。此前，他已扮孙悟空10年，称不管有无观众一招一式不能马虎，很享受表演。"
+            },
+            {
+              "title": "蒙古国11个省遭遇“白灾”",
+              "url": "https://www.baidu.com/s?wd=%E8%92%99%E5%8F%A4%E5%9B%BD11%E4%B8%AA%E7%9C%81%E9%81%AD%E9%81%87%E2%80%9C%E7%99%BD%E7%81%BE%E2%80%9D&sa=fyb_news&rsv_dl=fyb_news",
+              "meta": "热度 732.99w",
+              "subtitle": "12月24日，蒙古国国家紧急情况总局称，目前蒙古国21个省中有11个省正遭遇被称为“白灾”的极端天气，大部分国土被积雪覆盖。“白灾”是蒙古语中的一个专有名词，指由于气温极低、积雪深厚或地面冻结，牲畜难以获取牧草，进而造成大量牲畜死亡的严酷冬季灾害。"
+            },
+            {
+              "title": "村支书被情人举报出轨生三胞胎",
+              "url": "https://www.baidu.com/s?wd=%E6%9D%91%E6%94%AF%E4%B9%A6%E8%A2%AB%E6%83%85%E4%BA%BA%E4%B8%BE%E6%8A%A5%E5%87%BA%E8%BD%A8%E7%94%9F%E4%B8%89%E8%83%9E%E8%83%8E&sa=fyb_news&rsv_dl=fyb_news",
+              "meta": "热度 723.27w",
+              "subtitle": "12月24日晚，江西省高安市联合调查组通报，黄沙岗镇横港村原党总支部书记丁某某已于2026年7月被免职，9月终止人大代表资格，目前正依法处置。此前，廖女士自称丁某某情人，举报其出轨多名女子并婚外生育三胞胎。丁某某对此回应称确有不当关系但未育有小孩。"
+            },
+            {
+              "title": "老两口贷款买880万元保险后无力续保",
+              "url": "https://www.baidu.com/s?wd=%E8%80%81%E4%B8%A4%E5%8F%A3%E8%B4%B7%E6%AC%BE%E4%B9%B0880%E4%B8%87%E5%85%83%E4%BF%9D%E9%99%A9%E5%90%8E%E6%97%A0%E5%8A%9B%E7%BB%AD%E4%BF%9D&sa=fyb_news&rsv_dl=fyb_news",
+              "meta": "热度 714.12w",
+              "subtitle": "12月24日，湖北宜昌陈先生反映，其七旬父母4年间瞒着家人贷款购买880万元保险，因无力续保面临失效与亏损，目前仍欠200多万元。此前，业务员曾私人借款114万元给老人当本金。保险公司称销售合规，给出退出方案或建议起诉。"
+            },
+            {
+              "title": "人民日报评“输定了”“赢麻了”论调",
+              "url": "https://www.baidu.com/s?wd=%E4%BA%BA%E6%B0%91%E6%97%A5%E6%8A%A5%E8%AF%84%E2%80%9C%E8%BE%93%E5%AE%9A%E4%BA%86%E2%80%9D%E2%80%9C%E8%B5%A2%E9%BA%BB%E4%BA%86%E2%80%9D%E8%AE%BA%E8%B0%83&sa=fyb_news&rsv_dl=fyb_news",
+              "meta": "热度 704.66w",
+              "subtitle": "近期，人民日报评“输定了”与“赢麻了”论调，指出将复杂现实压缩成极端判断脱离实际。文章呼吁摆脱二元叙事，认清短板与优势，实事求是看待中国经济。"
+            },
+            {
+              "title": "张玉宁接近留在北京国安",
+              "url": "https://www.baidu.com/s?wd=%E5%BC%A0%E7%8E%89%E5%AE%81%E6%8E%A5%E8%BF%91%E7%95%99%E5%9C%A8%E5%8C%97%E4%BA%AC%E5%9B%BD%E5%AE%89&sa=fyb_news&rsv_dl=fyb_news",
+              "meta": "热度 695.16w",
+              "subtitle": "据记者获悉，种种迹象表明张玉宁正接近留在北京国安。此前，国安上赛季结束后，外界围绕张玉宁去留讨论不断，多家俱乐部有意引进。因与主帅蒙哥马利默契良好且对球队感情深厚，张玉宁更倾向留队。国安也希望核心留任备战新赛季，其去留将影响球队整体安排。"
+            }
+          ]
+        }
+      ]
+    },
+    "douban": {
+      "label": "豆瓣",
+      "views": [
+        {
+          "key": "movie",
+          "label": "电影",
+          "items": [
+            {
+              "title": "以他人之名",
+              "url": "https://movie.douban.com/subject/37854570/",
+              "meta": "评分 8.5",
+              "subtitle": "2026 / 西班牙 / 剧情 悬疑 惊悚 犯罪 / 奥里奥尔·保罗 / 爱德华·费尔南德斯 马里奥·卡萨斯"
+            },
+            {
+              "title": "一切如你所见",
+              "url": "https://movie.douban.com/subject/38643086/",
+              "meta": "评分 8.4",
+              "subtitle": "2026 / 美国 / 纪录片 犯罪 / 内森·菲尔德 兰斯·奥本海姆 / 伊丽莎白·霍姆斯 内森·菲尔德"
+            },
+            {
+              "title": "古宅老友记：巴顿庄园鬼上身",
+              "url": "https://movie.douban.com/subject/37199698/",
+              "meta": "评分 8.4",
+              "subtitle": "2026 / 英国 / 喜剧 奇幻 / 西蒙·海琳德 / 夏洛特·里奇 基尔·史密斯·拜诺"
+            },
+            {
+              "title": "峡湾",
+              "url": "https://movie.douban.com/subject/37168181/",
+              "meta": "评分 8",
+              "subtitle": "2026 / 罗马尼亚 法国 挪威 丹麦 芬兰 瑞典 / 剧情 惊悚 / 克里斯蒂安·蒙吉 / 塞巴斯蒂安·斯坦 雷娜特·赖因斯夫"
+            },
+            {
+              "title": "附带伤亡",
+              "url": "https://movie.douban.com/subject/38617828/",
+              "meta": "评分 8.4",
+              "subtitle": "2026 / 英国 美国 / 纪录片 / 尤瓦尔·亚伯拉罕 拉谢尔·瑟尔 / 尤瓦尔·亚伯拉罕"
+            },
+            {
+              "title": "泥面人",
+              "url": "https://movie.douban.com/subject/37154591/",
+              "meta": "评分 7.5",
+              "subtitle": "2026 / 美国 / 科幻 惊悚 恐怖 犯罪 / 詹姆斯·瓦特金斯 / 汤姆·里斯·哈里斯 娜奥米·阿基"
+            },
+            {
+              "title": "错觉而已",
+              "url": "https://movie.douban.com/subject/37296217/",
+              "meta": "评分 7.8",
+              "subtitle": "2026 / 法国 / 剧情 喜剧 / 埃里克·托莱达诺 奥利维埃·纳卡什 / 西蒙·鲍伯利 路易·加瑞尔"
+            },
+            {
+              "title": "故土",
+              "url": "https://movie.douban.com/subject/37487816/",
+              "meta": "评分 7.6",
+              "subtitle": "2026 / 波兰 德国 意大利 法国 / 剧情 传记 / 帕维乌·帕夫利科夫斯基 / 桑德拉·惠勒 汉斯·齐施勒"
+            },
+            {
+              "title": "编个丈夫",
+              "url": "https://movie.douban.com/subject/36618556/",
+              "meta": "评分 7.4",
+              "subtitle": "2026 / 美国 英国 / 剧情 爱情 奇幻 / 埃莉诺·威尔逊 亚历克斯·休斯顿·费希尔 / 奥利维娅·科尔曼 亚历山大·斯卡斯加德"
+            },
+            {
+              "title": "我演洛奇",
+              "url": "https://movie.douban.com/subject/36885904/",
+              "meta": "评分 7.8",
+              "subtitle": "2026 / 美国 / 剧情 传记 / 彼得·法雷里 / 安东尼·伊波利托 安娜索菲亚·罗伯"
+            }
+          ]
+        },
+        {
+          "key": "tv_chinese",
+          "label": "国产剧",
+          "items": [
+            {
+              "title": "伟大的长征",
+              "url": "https://movie.douban.com/subject/36155236/",
+              "meta": "评分 8.8",
+              "subtitle": "2026 / 中国大陆 / 剧情 历史 战争 / 张永新 / 于和伟 曹磊"
+            },
+            {
+              "title": "谷雨街后巷",
+              "url": "https://movie.douban.com/subject/37000930/",
+              "meta": "评分 9",
+              "subtitle": "2026 / 中国大陆 / 剧情 动画 奇幻 / 刘一帆 / 王清曜 叶知秋"
+            },
+            {
+              "title": "今天是太阳雨",
+              "url": "https://movie.douban.com/subject/36689621/",
+              "meta": "评分 7.9",
+              "subtitle": "2026 / 中国大陆 / 剧情 爱情 / 猫的树 / 杨超越 董思成"
+            },
+            {
+              "title": "一昭成名",
+              "url": "https://movie.douban.com/subject/39029178/",
+              "meta": "评分 8.4",
+              "subtitle": "2026 / 中国大陆 / 剧情"
+            },
+            {
+              "title": "蒸蒸日上",
+              "url": "https://movie.douban.com/subject/37296949/",
+              "meta": "评分 7.9",
+              "subtitle": "2026 / 中国大陆 / 剧情 喜剧 / 姚婷婷 / 王皓 高叶"
+            },
+            {
+              "title": "nova：新星",
+              "url": "https://movie.douban.com/subject/39004016/",
+              "meta": "评分 8.3",
+              "subtitle": "2026 / 中国大陆 / 短片"
+            },
+            {
+              "title": "持械入宋：第一季",
+              "url": "https://movie.douban.com/subject/38903411/",
+              "meta": "评分 8.2",
+              "subtitle": "2026 / 中国大陆 / 短片"
+            },
+            {
+              "title": "我们的蓝调时光",
+              "url": "https://movie.douban.com/subject/36217872/",
+              "meta": "评分 7.5",
+              "subtitle": "2026 / 中国台湾 / 剧情 / 林子平 / 周渝民 张钧甯"
+            },
+            {
+              "title": "卿本红尘却相宜",
+              "url": "https://movie.douban.com/subject/39029614/",
+              "meta": "评分 8.2",
+              "subtitle": "2026 / 中国大陆 / 短片"
+            },
+            {
+              "title": "无声的回响",
+              "url": "https://movie.douban.com/subject/36618936/",
+              "meta": "评分 7",
+              "subtitle": "2026 / 中国大陆 / 剧情 犯罪 / 牛超 李亚东 / 罗晋 王锵"
+            }
+          ]
+        },
+        {
+          "key": "tv_global",
+          "label": "全球剧",
+          "items": [
+            {
+              "title": "梦响年代",
+              "url": "https://movie.douban.com/subject/36924132/",
+              "meta": "评分 9",
+              "subtitle": "2026 / 韩国 / 剧情 爱情 历史 / 李允正 / 宋慧乔 孔刘"
+            },
+            {
+              "title": "第二个信号",
+              "url": "https://movie.douban.com/subject/34607563/",
+              "meta": "评分 9.1",
+              "subtitle": "2026 / 韩国 / 剧情 悬疑 犯罪 / 安泰镇 / 李帝勋 金惠秀"
+            },
+            {
+              "title": "扯淡电影史",
+              "url": "https://movie.douban.com/subject/38422419/",
+              "meta": "评分 8.4",
+              "subtitle": "2026 / 英国 / 纪录片 真人秀 / 阿尔·坎贝尔 / 戴安·摩根 迈克尔·贝"
+            },
+            {
+              "title": "蓝色星球 第三季",
+              "url": "https://movie.douban.com/subject/36283032/",
+              "meta": "评分 9.5",
+              "subtitle": "2026 / 英国 / 纪录片 / Yoland Bosiger Sarah Conner Joanna Haley / 大卫·爱登堡"
+            },
+            {
+              "title": "镀金时代 第四季",
+              "url": "https://movie.douban.com/subject/37344496/",
+              "meta": "评分 8.3",
+              "subtitle": "2026 / 美国 / 剧情 / 莎莉·理查德森-惠特菲尔德 安雅·亚当斯 詹妮弗·盖辛格 / 凯莉·库恩 克里斯汀·芭伦斯基"
+            },
+            {
+              "title": "斯特莱克探案集：奔跑的坟墓",
+              "url": "https://movie.douban.com/subject/37110833/",
+              "meta": "评分 8.2",
+              "subtitle": "2026 / 英国 / 剧情 悬疑 惊悚 犯罪 / 苏珊·塔利 / 汤姆·伯克 荷丽黛·格兰杰"
+            },
+            {
+              "title": "伦敦只有谋杀",
+              "url": "https://movie.douban.com/subject/37809855/",
+              "meta": "评分 8.1",
+              "subtitle": "2026 / 美国 / 剧情 喜剧 悬疑 犯罪 / 史蒂夫·马丁 马丁·肖特"
+            },
+            {
+              "title": "库比蒂诺 第一季",
+              "url": "https://movie.douban.com/subject/37017952/",
+              "meta": "评分 8.6",
+              "subtitle": "2026 / 美国 / 剧情 / 罗伯特·金 萨姆·霍夫曼 / 麦克·柯尔特 瑞秋·凯勒"
+            },
+            {
+              "title": "塔尔萨之王 第四季",
+              "url": "https://movie.douban.com/subject/37292996/",
+              "meta": "评分 7.8",
+              "subtitle": "2026 / 美国 / 剧情 犯罪 / 西尔维斯特·史泰龙 弗卢拉·博格"
+            },
+            {
+              "title": "百日谎言",
+              "url": "https://movie.douban.com/subject/37069670/",
+              "meta": "评分 8",
+              "subtitle": "2026 / 韩国 / 剧情 动作 悬疑 / 刘仁植 / 金裕贞 朴珍荣"
+            }
+          ]
+        },
+        {
+          "key": "show_chinese",
+          "label": "国内综艺",
+          "items": [
+            {
+              "title": "后会友期",
+              "url": "https://movie.douban.com/subject/37100984/",
+              "meta": "评分 8.3",
+              "subtitle": "2026 / 中国大陆 / 真人秀 / 赵文海 / 李维嘉 张泉灵"
+            },
+            {
+              "title": "现在就出发 第四季",
+              "url": "https://movie.douban.com/subject/37816990/",
+              "meta": "评分 8",
+              "subtitle": "2026 / 中国大陆 / 真人秀 / 王海龙 / 沈腾 白敬亭"
+            },
+            {
+              "title": "现在就出发 第三季",
+              "url": "https://movie.douban.com/subject/37407388/",
+              "meta": "评分 8.2",
+              "subtitle": "2025 / 中国大陆 / 真人秀 / 王海龙 / 沈腾 白敬亭"
+            },
+            {
+              "title": "豫见她们",
+              "url": "https://movie.douban.com/subject/37407703/",
+              "meta": "评分 9.5",
+              "subtitle": "2025 / 中国大陆 / 脱口秀 / 赵珺 / 陈鲁豫 步惊云"
+            },
+            {
+              "title": "地球超新鲜 第二季",
+              "url": "https://movie.douban.com/subject/37815373/",
+              "meta": "评分 7.4",
+              "subtitle": "2026 / 中国大陆 / 真人秀 / 王海龙 / 孙红雷 李乃文"
+            },
+            {
+              "title": "大哥小助理",
+              "url": "https://movie.douban.com/subject/38603647/",
+              "meta": "评分 7.3",
+              "subtitle": "2026 / 中国大陆 / 真人秀 / 陈歆宇 / 胡军 李乃文"
+            },
+            {
+              "title": "一饭封神2",
+              "url": "https://movie.douban.com/subject/37814254/",
+              "meta": "评分 6.9",
+              "subtitle": "2026 / 中国大陆 / 真人秀 / 谢霆锋 张勇"
+            },
+            {
+              "title": "日落时分说爱你",
+              "url": "https://movie.douban.com/subject/37474877/",
+              "meta": "评分 7.3",
+              "subtitle": "2025 / 中国大陆 / 爱情 真人秀 / 蒋凌霜 / 罗飞 刘玫"
+            },
+            {
+              "title": "跳进地理书的旅行 第四季",
+              "url": "https://movie.douban.com/subject/37395639/",
+              "meta": "评分 8.2",
+              "subtitle": "2025 / 中国大陆 / 真人秀 / 章懿珂 / 郭文韬 齐思钧"
+            },
+            {
+              "title": "也好吃",
+              "url": "https://movie.douban.com/subject/37522623/",
+              "meta": "评分 8.7",
+              "subtitle": "2026 / 中国台湾 / 脱口秀 / 马世芳"
+            }
+          ]
+        },
+        {
+          "key": "show_global",
+          "label": "全球综艺",
+          "items": [
+            {
+              "title": "钢铁女人团3",
+              "url": "https://movie.douban.com/subject/38481989/",
+              "meta": "评分 9.3",
+              "subtitle": "2026 / 韩国 / 运动 真人秀 / 琴赛璐 薛仁雅"
+            },
+            {
+              "title": "魔鬼的计谋：死亡重启",
+              "url": "https://movie.douban.com/subject/37662385/",
+              "meta": "评分 8.6",
+              "subtitle": "2026 / 韩国 / 真人秀 / 郑中渊 / 张东民 洪榛浩"
+            },
+            {
+              "title": "恋爱陷阱大实验",
+              "url": "https://movie.douban.com/subject/39061738/",
+              "meta": "评分 8",
+              "subtitle": "2026 / 日本 / 真人秀 / 藤井健太郎 / 川岛明 屋敷裕政"
+            },
+            {
+              "title": "思想验证区域 第二季",
+              "url": "https://movie.douban.com/subject/37926820/",
+              "meta": "评分 8.2",
+              "subtitle": "2026 / 韩国 / 冒险 真人秀 / 权成敏 / 郑在浩"
+            },
+            {
+              "title": "只是异性朋友",
+              "url": "https://movie.douban.com/subject/38674674/",
+              "meta": "评分 8.3",
+              "subtitle": "2026 / 韩国 / 真人秀 / 罗暎锡 / 李瑞镇 韩志旼"
+            },
+            {
+              "title": "卧底厨神：来自远方的朋友",
+              "url": "https://movie.douban.com/subject/39025328/",
+              "meta": "评分 8.6",
+              "subtitle": "2026 / 韩国 / 真人秀 / 金喜泰 郑智善"
+            },
+            {
+              "title": "恋爱兄妹2",
+              "url": "https://movie.douban.com/subject/36722426/",
+              "meta": "评分 7.6",
+              "subtitle": "2026 / 韩国 / 爱情 真人秀 / 李真姝 / 韩惠珍 Code Kunst"
+            },
+            {
+              "title": "大逃脱：都市怪谈",
+              "url": "https://movie.douban.com/subject/38365862/",
+              "meta": "评分 7.8",
+              "subtitle": "2026 / 韩国 / 真人秀 / 李祐亨 / 金钟民 金东炫"
+            },
+            {
+              "title": "交换生活的我们",
+              "url": "https://movie.douban.com/subject/39025316/",
+              "meta": "评分 8.1",
+              "subtitle": "2026 / 韩国 / 纪录片 真人秀"
+            },
+            {
+              "title": "宇宙年糕店",
+              "url": "https://movie.douban.com/subject/38461158/",
+              "meta": "评分 7.7",
+              "subtitle": "2026 / 韩国 / 真人秀 / 罗暎锡 金艺瑟 / 李恩智 金美贤"
+            }
+          ]
+        }
+      ]
+    },
+    "ncm": {
+      "label": "网易云音乐",
+      "views": [
+        {
+          "key": "hot",
+          "label": "热歌榜",
+          "items": [
+            {
+              "title": "两 难",
+              "url": "https://music.163.com/#/song?id=2163210456",
+              "meta": "加木"
+            },
+            {
+              "title": "伞",
+              "url": "https://music.163.com/#/song?id=2729390570",
+              "meta": "江辰"
+            },
+            {
+              "title": "于是",
+              "url": "https://music.163.com/#/song?id=1303464858",
+              "meta": "郑润泽"
+            },
+            {
+              "title": "成全",
+              "url": "https://music.163.com/#/song?id=3462903358",
+              "meta": "江辰"
+            },
+            {
+              "title": "海屿你",
+              "url": "https://music.163.com/#/song?id=1973665667",
+              "meta": "马也_Crabbit"
+            },
+            {
+              "title": "年上男",
+              "url": "https://music.163.com/#/song?id=3474556028",
+              "meta": "迪诺哥"
+            },
+            {
+              "title": "愿与愁",
+              "url": "https://music.163.com/#/song?id=2041026502",
+              "meta": "林俊杰"
+            },
+            {
+              "title": "我不难过",
+              "url": "https://music.163.com/#/song?id=287398",
+              "meta": "孙燕姿"
+            },
+            {
+              "title": "99",
+              "url": "https://music.163.com/#/song?id=2741144144",
+              "meta": "TizzyT"
+            },
+            {
+              "title": "左转灯 (1000 Times +1)",
+              "url": "https://music.163.com/#/song?id=2755710644",
+              "meta": "派伟俊 / mac ova seas"
+            }
+          ]
+        },
+        {
+          "key": "soar",
+          "label": "飙升榜",
+          "items": [
+            {
+              "title": "All I Want for Christmas Is You",
+              "url": "https://music.163.com/#/song?id=21233912",
+              "meta": "Mariah Carey"
+            },
+            {
+              "title": "冬叶",
+              "url": "https://music.163.com/#/song?id=3676230147",
+              "meta": "刘思鉴"
+            },
+            {
+              "title": "Birthday",
+              "url": "https://music.163.com/#/song?id=1406340189",
+              "meta": "MISTERK"
+            },
+            {
+              "title": "圣诞结",
+              "url": "https://music.163.com/#/song?id=65355",
+              "meta": "陈奕迅"
+            },
+            {
+              "title": "唉",
+              "url": "https://music.163.com/#/song?id=1462707541",
+              "meta": "张方钊"
+            },
+            {
+              "title": "Santa Tell Me",
+              "url": "https://music.163.com/#/song?id=29753938",
+              "meta": "Ariana Grande"
+            },
+            {
+              "title": "落单恋人",
+              "url": "https://music.163.com/#/song?id=3470428157",
+              "meta": "冰城之子Moyu"
+            },
+            {
+              "title": "Last Christmas",
+              "url": "https://music.163.com/#/song?id=1883313852",
+              "meta": "Wham!"
+            },
+            {
+              "title": "Mistletoe",
+              "url": "https://music.163.com/#/song?id=18638058",
+              "meta": "Justin Bieber"
+            },
+            {
+              "title": "Lonely Christmas",
+              "url": "https://music.163.com/#/song?id=66938",
+              "meta": "陈奕迅"
+            }
+          ]
+        },
+        {
+          "key": "new",
+          "label": "新歌榜",
+          "items": [
+            {
+              "title": "年上男",
+              "url": "https://music.163.com/#/song?id=3474556028",
+              "meta": "迪诺哥"
+            },
+            {
+              "title": "农民与土地",
+              "url": "https://music.163.com/#/song?id=3676250469",
+              "meta": "薛之谦"
+            },
+            {
+              "title": "过渡期",
+              "url": "https://music.163.com/#/song?id=3468308985",
+              "meta": "Top Barry / 小宇-宋念宇"
+            },
+            {
+              "title": "我不难过",
+              "url": "https://music.163.com/#/song?id=3469027121",
+              "meta": "李荣浩"
+            },
+            {
+              "title": "失控",
+              "url": "https://music.163.com/#/song?id=3472907400",
+              "meta": "井迪"
+            },
+            {
+              "title": "25°C",
+              "url": "https://music.163.com/#/song?id=3463348970",
+              "meta": "万妮达Vinida Weng"
+            },
+            {
+              "title": "心动一半",
+              "url": "https://music.163.com/#/song?id=3465201773",
+              "meta": "Gareth.T"
+            },
+            {
+              "title": "不奉陪",
+              "url": "https://music.163.com/#/song?id=3474479201",
+              "meta": "华晨宇"
+            },
+            {
+              "title": "把烦恼带走",
+              "url": "https://music.163.com/#/song?id=3468913157",
+              "meta": "ZT"
+            },
+            {
+              "title": "冬叶",
+              "url": "https://music.163.com/#/song?id=3676230147",
+              "meta": "刘思鉴"
+            }
+          ]
+        },
+        {
+          "key": "original",
+          "label": "原创榜",
+          "items": [
+            {
+              "title": "修·休",
+              "url": "https://music.163.com/#/song?id=3674980973",
+              "meta": "周笔畅 / 范晓萱"
+            },
+            {
+              "title": "小夜晚",
+              "url": "https://music.163.com/#/song?id=3474512355",
+              "meta": "回春丹 / 盘尼西林"
+            },
+            {
+              "title": "东方",
+              "url": "https://music.163.com/#/song?id=3471794552",
+              "meta": "刘森"
+            },
+            {
+              "title": "灼",
+              "url": "https://music.163.com/#/song?id=3473766045",
+              "meta": "彭雅琦（Yakisa）"
+            },
+            {
+              "title": "年上男",
+              "url": "https://music.163.com/#/song?id=3474556028",
+              "meta": "迪诺哥"
+            },
+            {
+              "title": "仔细",
+              "url": "https://music.163.com/#/song?id=3473626918",
+              "meta": "陈一豪Clear / INDEcompany"
+            },
+            {
+              "title": "至少",
+              "url": "https://music.163.com/#/song?id=3675086852",
+              "meta": "颜树528"
+            },
+            {
+              "title": "Ash 灰烬（《白银之城》灰姑娘印象曲）",
+              "url": "https://music.163.com/#/song?id=3473301332",
+              "meta": "黄龄 / Vesper Sound"
+            },
+            {
+              "title": "谁是谁的白月光 Moon Memory（Feat. KnowKnow）",
+              "url": "https://music.163.com/#/song?id=3468789433",
+              "meta": "PSY.P / KnowKnow"
+            },
+            {
+              "title": "暖雪",
+              "url": "https://music.163.com/#/song?id=3473319897",
+              "meta": "李昊"
+            }
+          ]
+        },
+        {
+          "key": "acg",
+          "label": "ACG榜",
+          "items": [
+            {
+              "title": "无中生有 Ex Nihilo",
+              "url": "https://music.163.com/#/song?id=3458373098",
+              "meta": "HOYO-MiX / 當山みれい"
+            },
+            {
+              "title": "春が灯り - When Spring Glows",
+              "url": "https://music.163.com/#/song?id=3470384316",
+              "meta": "米津玄師"
+            },
+            {
+              "title": "唯有追赶风的方向",
+              "url": "https://music.163.com/#/song?id=3427211241",
+              "meta": "知更鸟 / HOYO-MiX / Chevy"
+            },
+            {
+              "title": "月声尽，心灯明",
+              "url": "https://music.163.com/#/song?id=3440655477",
+              "meta": "鸣潮先约电台 / jixwang / Cassie Wei"
+            },
+            {
+              "title": "予你无言的心跳 A Silent Heartbeat for You",
+              "url": "https://music.163.com/#/song?id=3676352274",
+              "meta": "鸣潮先约电台 / jixwang / Sophia Gripari / Matt Elliott"
+            },
+            {
+              "title": "Undefined",
+              "url": "https://music.163.com/#/song?id=3451951517",
+              "meta": "PerVade / 第五人格"
+            },
+            {
+              "title": "Falling Down into Dreamland",
+              "url": "https://music.163.com/#/song?id=3468204021",
+              "meta": "塞壬唱片-MSR / MossyStone / 留声音乐"
+            },
+            {
+              "title": "琴弦呀，琴弦 O Strings, My Strings",
+              "url": "https://music.163.com/#/song?id=3437729507",
+              "meta": "HOYO-MiX"
+            },
+            {
+              "title": "Time to Dream",
+              "url": "https://music.163.com/#/song?id=3470823599",
+              "meta": "ALI / Lotus Juice"
+            },
+            {
+              "title": "Odd Dice",
+              "url": "https://music.163.com/#/song?id=3446954477",
+              "meta": "millsage"
+            }
+          ]
+        },
+        {
+          "key": "western",
+          "label": "欧美热歌榜",
+          "items": [
+            {
+              "title": "无 意",
+              "url": "https://music.163.com/#/song?id=3448738711",
+              "meta": "加木 / Demxntia"
+            },
+            {
+              "title": "Hong Kong (feat. 王菲季候风)",
+              "url": "https://music.163.com/#/song?id=3456047164",
+              "meta": "The Weeknd"
+            },
+            {
+              "title": "time machine (feat. aren park)",
+              "url": "https://music.163.com/#/song?id=1379918404",
+              "meta": "mj apanay / aren park"
+            },
+            {
+              "title": "DEPENDS",
+              "url": "https://music.163.com/#/song?id=3455518907",
+              "meta": "XG"
+            },
+            {
+              "title": "The Way I Still Love You",
+              "url": "https://music.163.com/#/song?id=28718313",
+              "meta": "Reynard Silva"
+            },
+            {
+              "title": "Call You Tonight",
+              "url": "https://music.163.com/#/song?id=19827042",
+              "meta": "Whitney Houston"
+            },
+            {
+              "title": "unhappy",
+              "url": "https://music.163.com/#/song?id=3332771263",
+              "meta": "s0rrow"
+            },
+            {
+              "title": "Whatever Happens",
+              "url": "https://music.163.com/#/song?id=21178386",
+              "meta": "Michael Jackson"
+            },
+            {
+              "title": "ME JALO",
+              "url": "https://music.163.com/#/song?id=2658049201",
+              "meta": "Fuerza Regida / Grupo Frontera"
+            },
+            {
+              "title": "Take Me Hand",
+              "url": "https://music.163.com/#/song?id=2071452224",
+              "meta": "DAISHI DANCE / Cécile Corbel"
+            }
+          ]
+        }
+      ]
+    },
+    "it-news": {
+      "label": "IT之家",
+      "views": [
+        {
+          "key": "latest",
+          "label": "最新",
+          "items": [
+            {
+              "title": "不挑显卡：英特尔光追降噪 OIDN 3.0 开测，计划明年支持 AMD / 英伟达 GPU",
+              "url": "https://www.ithome.com/1/047/305.htm",
+              "meta": "2026-12-25 10:12:54",
+              "subtitle": "IT之家 12 月 25 日消息，英特尔首席工程师阿提拉 · 阿弗拉（Attila Áfra）昨日（12 月 24 日）在 X 平台发布推文，宣布推出开源光线追踪降噪库 Open Image Denoise 3.0（以下简称 OIDN 3）的首个 Alpha 版本。IT之家援引推文内容介绍，新版为了更快、更高质量地完成光追图像的空间与时间重建，升级采用全新的内核预测神经网络架构。在技术实现上，新架构保留了 U-Net 设计，不过预测方…"
+            },
+            {
+              "title": "第二代 2nm GAA 工艺：三星电子披露 Exynos 2700 处理器已量产，换装双 4.24GHz 核心、NPU 能效暴涨 50%",
+              "url": "https://www.ithome.com/1/047/304.htm",
+              "meta": "2026-12-25 10:12:46",
+              "subtitle": "IT之家 12 月 25 日消息，据韩媒 The Elec 报道，三星电子现已在其网站披露新一代移动应用处理器（AP）Exynos 2700 的详细规格，该产品主要通过重新设计 AP 与 DRAM 的封装布局改善了散热表现，同步提升了 AI 运算性能与能效。据介绍，Exynos 2700 采用第二代 2nm GAA（环绕栅极）工艺制造，是 2025 年发布的 Exynos 2600 的继任产品，目前已进入量产阶段。Exynos 270…"
+            },
+            {
+              "title": "2026 年国际十大科技新闻揭晓：人类飞行最远新纪录、AI 接连攻克多项数学难题等",
+              "url": "https://www.ithome.com/1/047/302.htm",
+              "meta": "2026-12-25 10:07:01",
+              "subtitle": "IT之家 12 月 25 日消息，据科技日报报道，由科技日报社主办、部分两院院士和媒体负责人共同评选的 2026 年国际十大科技新闻于 12 月 24 日揭晓。入选的 2026 年国际十大科技新闻分别是：规模最大生物学 AI 模型进化到“设计”生命今年 3 月，《自然》杂志发表了一项汇聚 AI 与生命科学顶尖智慧的成果。美国 Arc 研究所与英伟达公司联合斯坦福大学、加州大学伯克利分校及旧金山分校等机构，发布了迄今规模最大、能力最强的…"
+            },
+            {
+              "title": "盖世小鸡 × 《人中之龙》联名款 G7 Pro 手柄国行上市，549 元",
+              "url": "https://www.ithome.com/1/047/301.htm",
+              "meta": "2026-12-25 10:02:52",
+              "subtitle": "IT之家 12 月 25 日消息，盖世小鸡 (GameSir) 与世嘉经典游戏 IP《人中之龙》（如龙）合作推出的联名款 G7 Pro 手柄现已在国行渠道上市，标价为 549 元。这款 XBOX 授权控制器主体采用经典银红配色，装饰以“堂岛之龙”图案，ABXY 字符刻印也与游戏日本黑道主题相契合；充电底座则反以红色为主并配有银色的东城会徽记。盖世小鸡 G7 Pro 手柄支持三模连接，搭载定制隧道磁阻 (TMR) 传感器摇杆，扳机可在霍…"
+            },
+            {
+              "title": "2026 年国内十大科技新闻揭晓：华为“韬定律”、两位中国数学家获菲尔兹奖等入选",
+              "url": "https://www.ithome.com/1/047/300.htm",
+              "meta": "2026-12-25 10:00:26",
+              "subtitle": "IT之家 12 月 25 日消息，由科技日报社主办、部分两院院士和媒体负责人共同评选的 2026 年国内、国际十大科技新闻，于昨天（24 日）正式揭晓。据IT之家了解，入选的 2026 年国内十大科技新闻分别是：加强基础研究座谈会召开可扩展量子中继基本模块成功构建全球首款侵入式脑机接口医疗器械获批上市多年生水稻“基因开关”找到“韬定律”引发广泛关注我国运载火箭回收实现海陆“双突破”两位中国数学家获菲尔兹奖我国科学家证实胶球存在钍-22…"
+            },
+            {
+              "title": "两名主播用语音指令让 OpenAI 旗下 Skydive 代打《堡垒之夜》，Epic 紧急发布公告封杀此类行为",
+              "url": "https://www.ithome.com/1/047/299.htm",
+              "meta": "2026-12-25 09:58:47",
+              "subtitle": "IT之家 12 月 25 日消息，《堡垒之夜》开发商 Epic Games 在 X 平台发布声明，警告“玩家不得使用 AI 在公开岛屿中与其他玩家对战，否则相关账号可能面临封禁”，不过相应公告引起了一定争议。回顾前情，OpenAI 于 12 月 14 推出了 Skydive 功能，该功能可以监控用户屏幕，并根据语音指令自动操作键盘和鼠标。因此有主播 Lacy 和 StableRonaldo 很快想到在游戏中测试这项功能，尝试实现仅通过…"
+            },
+            {
+              "title": "让 AI 干活可以躺平？25 岁女 CEO 揭秘：每周多加班 10 小时",
+              "url": "https://www.ithome.com/1/047/298.htm",
+              "meta": "2026-12-25 09:51:30",
+              "subtitle": "IT之家 12 月 25 日消息，科技媒体 Business Insider 昨日（12 月 24 日）发布博文，以 25 岁女 CEO 阿姆丽塔 · 巴辛（Amrita Bhasin）为视角，指出 AI 智能体虽能提升团队效率，但反而拉长工作时间，让其更难真正从工作中抽身。巴辛是库存管理软件公司 Sotira 的联合创始人兼首席执行官，现年 25 岁，公司主要为制造商、零售商和品牌商提供过剩库存管理软件，目前只有 4 名开发人员。巴…"
+            },
+            {
+              "title": "IT之家 Windows 版 9.0 重磅上架：WinUI 重构、全功能、Win11/10 专属优化！",
+              "url": "https://www.ithome.com/1/047/297.htm",
+              "meta": "2026-12-25 09:47:36",
+              "subtitle": "距离IT之家 UWP 客户端上一次大版本 7.0 更新，已经过去整整五年。今日，IT之家 Windows 客户端终于以全新面貌 ——9.0 全新 WinUI 重构版，再次和大家见面了，喜欢在电脑上刷IT之家的小伙伴们，快去商店下载吧。抱歉，着实让大家久等了。在此也感谢所有参与内测、公测的家友 —— 大魔导和他的伙伴们 3 个月、1034 次提交，加上大家一条条宝贵的建议和反馈，才有了今天的IT之家 9.0！9.0，全新在哪里？向安卓…"
+            },
+            {
+              "title": "位于吉林松原，比亚迪第 3000 座闪充高速站官宣明天落成",
+              "url": "https://www.ithome.com/1/047/296.htm",
+              "meta": "2026-12-25 09:46:57",
+              "subtitle": "IT之家 12 月 25 日消息，@比亚迪 官微今天（25 日）上午宣布，“闪充中国”战略迎来又一重大里程碑：比亚迪第 3000 座闪充高速站落成仪式将于 12 月 26 日在吉林省松原市查干湖服务区举行。就在本月早些时候，比亚迪漠河闪充站 —— 中国最北的闪充站正式投入运营。同时，比亚迪闪充冬季极寒测试也在漠河站进行，参与测试的车型均实现 12 分钟充饱。据IT之家了解，比亚迪闪充技术于 2026 年 3 月 5 日发布，配套单枪峰…"
+            },
+            {
+              "title": "联想来酷 GT16 全能本新增 i5-13420H + RTX 3050 (6GB) 配置",
+              "url": "https://www.ithome.com/1/047/295.htm",
+              "meta": "2026-12-25 09:45:58",
+              "subtitle": "IT之家 12 月 25 日消息，联想 (Lenovo) 来酷 (Lecoo) 近日推出了 GT16 独显全能笔记本电脑的新配置，从酷睿 5 205H + RTX 3050 (128bit 4GB) 调整为酷睿 i5-13420H + RTX 3050 (96bit 6GB)。两款配置的处理器均为 4P+4E 的 8 核心 12 线程，i5-13420H 频率稍低但有核显；独立显卡方面，移动端的 RTX 3050 (96bit 6GB…"
+            }
+          ]
+        },
+        {
+          "key": "day",
+          "label": "日榜",
+          "items": [
+            {
+              "title": "王腾称中国手机市场“绝对是地狱级难度”：高端有苹果、华为两座大山，其他几家能拼到今天非常牛",
+              "url": "https://www.ithome.com/1/047/181.htm"
+            },
+            {
+              "title": "查账人变“酒肉朋友”？普华永道 CEO 与黄仁勋同台豪饮威士忌引内部担忧",
+              "url": "https://www.ithome.com/1/046/736.htm"
+            },
+            {
+              "title": "越南启用人工智能“女警”机器人，协助民众办理行政手续",
+              "url": "https://www.ithome.com/1/046/795.htm"
+            },
+            {
+              "title": "今晚国内成品油价格降低：92 号汽油重回“7 元时代”，加满一箱油将少花 11 元左右",
+              "url": "https://www.ithome.com/1/046/871.htm"
+            },
+            {
+              "title": "2027 款极氪 001 开启预售：标配 95 度神盾金砖电池、900V 兆瓦智充，可选蝙蝠侠套件",
+              "url": "https://www.ithome.com/1/046/950.htm"
+            },
+            {
+              "title": "奇瑞回应 iCAR 汽车事故后车身开裂：撞击点处超出铝结构抗拉强度，网传多张图片核查为不实照片",
+              "url": "https://www.ithome.com/1/046/674.htm"
+            },
+            {
+              "title": "华为 nova 17 View 现身官网：红黑白三色，提供 12GB+512GB 版本可选",
+              "url": "https://www.ithome.com/1/046/940.htm"
+            },
+            {
+              "title": "华为星芒 OSTA O1 Pro 手机最新销量曝光：已破 3 万台，国补价 4799 元起",
+              "url": "https://www.ithome.com/1/046/914.htm"
+            },
+            {
+              "title": "苹果 iPhone 18/18e、iPhone Air 2 机模照片再曝，2027 年登场",
+              "url": "https://www.ithome.com/1/047/242.htm"
+            },
+            {
+              "title": "OPPO 史上最大电量、A 系列最抗摔手机 A7 Ultra 发布：12000mAh 大电池，万米高空摔不坏，首销国补价 2379.15 元起",
+              "url": "https://www.ithome.com/1/046/870.htm"
+            }
+          ]
+        },
+        {
+          "key": "week",
+          "label": "周榜",
+          "items": [
+            {
+              "title": "尊界 V800 汽车制动踏板总成支架断裂问题调查情况公布：结构强度设计存在问题",
+              "url": "https://www.ithome.com/1/044/376.htm"
+            },
+            {
+              "title": "京东上线追觅清仓专题页，宣传“历史最低”",
+              "url": "https://www.ithome.com/1/046/147.htm"
+            },
+            {
+              "title": "买 TCL 电视送爱奇艺“终身会员”结果 12 年失效，客服称电视超出“安全使用期限”",
+              "url": "https://www.ithome.com/1/044/904.htm"
+            },
+            {
+              "title": "京东集团宣布向追觅科技注资",
+              "url": "https://www.ithome.com/1/045/808.htm"
+            },
+            {
+              "title": "尊界 V800 调查结果发布：网友留言“沉冤得雪”，懂车帝测试负责人东门健男回应一个字“唉”",
+              "url": "https://www.ithome.com/1/044/676.htm"
+            },
+            {
+              "title": "消息称 DeepSeek 将首次向普通用户收费，采用按量计费",
+              "url": "https://www.ithome.com/1/045/360.htm"
+            },
+            {
+              "title": "全新蔚来 ET5T 正式发布：租电 17.08 万元、整车购买 27.88 万元起，2027 年 4 月交付",
+              "url": "https://www.ithome.com/1/044/602.htm"
+            },
+            {
+              "title": "特朗普说芯片不卖中国很荒唐",
+              "url": "https://www.ithome.com/1/044/680.htm"
+            },
+            {
+              "title": "“男孩店内烧坏苹果 iPhone Duo 逃跑”登上热搜，店方已报警",
+              "url": "https://www.ithome.com/1/044/531.htm"
+            },
+            {
+              "title": "微博 CEO 王高飞公开吐槽：Claude 这家公司真是太坏了",
+              "url": "https://www.ithome.com/1/046/087.htm"
+            }
+          ]
+        },
+        {
+          "key": "month",
+          "label": "月榜",
+          "items": [
+            {
+              "title": "DeepSeek V4.1 Flash-1214 发布：Agent 能力全面提升，强化长程复杂任务执行能力",
+              "url": "https://www.ithome.com/1/041/764.htm"
+            },
+            {
+              "title": "股神巴菲特去世，享年 96 岁",
+              "url": "https://www.ithome.com/1/035/390.htm"
+            },
+            {
+              "title": "小米 2026 年度收官之作：Xiaomi 18 发布，搭载骁龙 8E6 芯片 + 徕卡“双 2 亿”影像，5499 元起",
+              "url": "https://www.ithome.com/1/040/111.htm"
+            },
+            {
+              "title": "尊界 V800 汽车制动踏板总成支架断裂问题调查情况公布：结构强度设计存在问题",
+              "url": "https://www.ithome.com/1/044/376.htm"
+            },
+            {
+              "title": "懂车帝最新回应“尊界 V800 刹车踏板支架断裂”事件：公司内部仍在等待相关结果",
+              "url": "https://www.ithome.com/1/032/464.htm"
+            },
+            {
+              "title": "中央定调明年继续“国补”",
+              "url": "https://www.ithome.com/1/040/127.htm"
+            },
+            {
+              "title": "苹果 iOS 27.3 正式版发布：Apple 智能中国首秀，增强 iPhone Duo",
+              "url": "https://www.ithome.com/1/041/820.htm"
+            },
+            {
+              "title": "曝海康威视取消大小周实现双休、但早晚餐补没了，员工称每月少 3000 元",
+              "url": "https://www.ithome.com/1/033/329.htm"
+            },
+            {
+              "title": "华为星芒刘赫回应 OSTA O1 Pro 首销 3 天激活量约 4700 台：呵呵，不予置评",
+              "url": "https://www.ithome.com/1/034/026.htm"
+            },
+            {
+              "title": "小米 18 标准版真机外观首发：简洁白色机身，小米史上最强标准版影像系统",
+              "url": "https://www.ithome.com/1/036/126.htm"
+            }
+          ]
+        }
+      ]
+    },
+    "hacker-news": {
+      "label": "Hacker News",
+      "views": [
+        {
+          "key": "top",
+          "label": "Top",
+          "items": [
+            {
+              "title": "Open-source AI backers are organizing for a Washington fight",
+              "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+              "meta": "1089 points · jorispeeters"
+            },
+            {
+              "title": "Getting Started with Open Models",
+              "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
+              "meta": "751 points · abalashov"
+            },
+            {
+              "title": "Backdoor in upstream anacron since Dec 2025",
+              "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+              "meta": "347 points · amlweems"
+            },
+            {
+              "title": "A full 0-click AirDrop chain from a TLS bug",
+              "url": "https://calif.io/research/airdrop",
+              "meta": "156 points · tech234a"
+            },
+            {
+              "title": "An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs",
+              "url": "https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/",
+              "meta": "424 points · trollied"
+            },
+            {
+              "title": "Tell HN: Merry Christmas",
+              "url": "https://news.ycombinator.com/item?id=51039205",
+              "meta": "905 points · Bluestein"
+            },
+            {
+              "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
+              "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
+              "meta": "693 points · jacquesm"
+            },
+            {
+              "title": "Roc is sans-io",
+              "url": "https://arjunbajaj.com/roc-is-sans-io/",
+              "meta": "101 points · arjunbajaj"
+            },
+            {
+              "title": "The hard problem of consciousness doesn't correlate with anything",
+              "url": "https://www.astralcodexten.com/p/the-hard-problem-of-consciousness",
+              "meta": "190 points · paulpauper"
+            },
+            {
+              "title": "The CIA Station in Mexico: The Last JFK Assassination Records Secrets",
+              "url": "https://nsarchive.gwu.edu/briefing-book/intelligence-mexico/2026-10-01/cia-station-mexico-last-jfk-assassination-records",
+              "meta": "201 points · Jimmc414"
+            }
+          ]
+        },
+        {
+          "key": "new",
+          "label": "New",
+          "items": [
+            {
+              "title": "Tell HN: Merry Christmas",
+              "url": "https://news.ycombinator.com/item?id=51045530",
+              "meta": "1 points · d-cc"
+            },
+            {
+              "title": "How Redis count billions of users in 12kb",
+              "url": "https://www.youtube.com/watch?v=UCTLUyoWeQU",
+              "meta": "1 points · willem19x"
+            },
+            {
+              "title": "A Requiem for Cryptography Research",
+              "url": "https://blog.cryptographyengineering.com/2026/12/24/a-requiem-for-cryptography-research/",
+              "meta": "1 points · jbegley"
+            },
+            {
+              "title": "The Risk of Discoveries Spreading",
+              "url": "https://urlahmed.com/2026/12/21/the-risk-of-discoveries-spreading/",
+              "meta": "1 points · gmays"
+            },
+            {
+              "title": "Show HN: Transcript Generator – Zero-storage audio/video and URL to text",
+              "url": "https://transcriptgenerator.app/",
+              "meta": "1 points · dabaicai2026"
+            },
+            {
+              "title": "Over-engineered data structures in Haskell",
+              "url": "https://www.tweag.io/blog/2026-12-24-over-engineered-data-structures-in-haskell/",
+              "meta": "1 points · it4rb"
+            },
+            {
+              "title": "The SAT Has Become Much Easier – and AI Lets Us Show It",
+              "url": "https://essays.johnloeber.com/p/35-the-sat-has-become-much-easier",
+              "meta": "1 points · loeber"
+            },
+            {
+              "title": "Somebody: Humans Replace AI",
+              "url": "https://fake-ai.online/",
+              "meta": "1 points · djbonka"
+            },
+            {
+              "title": "Integral Collective",
+              "url": "https://integralcollective.io/",
+              "meta": "1 points · MrsHippy"
+            },
+            {
+              "title": "What Did You Think the Singularity Would Look Like?",
+              "url": "https://www.conspicuouscognition.com/p/what-did-you-think-the-singularity",
+              "meta": "1 points · gmays"
+            }
+          ]
+        },
+        {
+          "key": "best",
+          "label": "Best",
+          "items": [
+            {
+              "title": "Tell HN: Claude is stopping my everything",
+              "url": "https://news.ycombinator.com/item?id=51019938",
+              "meta": "1631 points · cik"
+            },
+            {
+              "title": "Shellvetica",
+              "url": "https://eieio.games/shellvetica/",
+              "meta": "1348 points · samwho"
+            },
+            {
+              "title": "Judge bans Meta glasses in the Netherlands",
+              "url": "https://www.thefirewall.eu/en/articles/offlimits-en-the-firewall-winnen-kort-geding-rechter-verbiedt-meta-bril-per-direct",
+              "meta": "1195 points · Vinnl"
+            },
+            {
+              "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+              "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+              "meta": "1100 points · theanonymousone"
+            },
+            {
+              "title": "Open-source AI backers are organizing for a Washington fight",
+              "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+              "meta": "1089 points · jorispeeters"
+            },
+            {
+              "title": "Tell HN: Merry Christmas",
+              "url": "https://news.ycombinator.com/item?id=51039205",
+              "meta": "905 points · Bluestein"
+            },
+            {
+              "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+              "url": "https://www.fermionresearch.com/research/neutrino-2/",
+              "meta": "717 points · thrtythreeforty"
+            },
+            {
+              "title": "Dutch court orders Meta to halt sales of smart glasses in the Netherlands",
+              "url": "https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/",
+              "meta": "693 points · jacquesm"
+            },
+            {
+              "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+              "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+              "meta": "642 points · seizethecheese"
+            },
+            {
+              "title": "Undocumented Hacker News Features",
+              "url": "https://github.com/minimaxir/hacker-news-undocumented",
+              "meta": "603 points · matheusmoreira"
+            }
+          ]
+        }
+      ]
+    },
+    "hupu": {
+      "label": "虎扑",
+      "views": [
+        {
+          "key": "hot",
+          "label": "步行街热帖",
+          "items": [
+            {
+              "title": "女员工刚交社保就怀孕，店主发帖求助，如何看？",
+              "url": "https://bbs.hupu.com/644901794.html",
+              "meta": "31亮 · 102回复"
+            },
+            {
+              "title": "盘面分化不好做，持仓拿不准的发出来，我来看后续！！！",
+              "url": "https://bbs.hupu.com/644901511.html",
+              "meta": "33亮 · 70回复"
+            },
+            {
+              "title": "上海司机晒流水：一天跑了3600，像回到10年前，厕所都舍不得上！",
+              "url": "https://bbs.hupu.com/644895631.html",
+              "meta": "50亮 · 594回复"
+            },
+            {
+              "title": "哥，你给我跪下吧，这个我是真想学！",
+              "url": "https://bbs.hupu.com/644895506.html",
+              "meta": "35亮 · 253回复"
+            },
+            {
+              "title": "凌晨卖男装，事出反常必有妖",
+              "url": "https://bbs.hupu.com/644897450.html",
+              "meta": "26亮 · 89回复"
+            },
+            {
+              "title": "这是真的牛！储蓄率接近77%，是不是太狠了？",
+              "url": "https://bbs.hupu.com/644895153.html",
+              "meta": "50亮 · 474回复"
+            },
+            {
+              "title": "山东一新娘名为“主父洪静”，当事人：姓“主父”的全国仅3000来人",
+              "url": "https://bbs.hupu.com/644902066.html",
+              "meta": "18亮 · 51回复"
+            },
+            {
+              "title": "美国AI巨头Anthropic在东亚收书超850吨，扫描后全部销毁",
+              "url": "https://bbs.hupu.com/644902257.html",
+              "meta": "11亮 · 17回复"
+            },
+            {
+              "title": "笑死我算了的：一个欧洲人说，来了中国以后才知道，平安夜还得吃苹果 ​​​​！",
+              "url": "https://bbs.hupu.com/644902002.html",
+              "meta": "7亮 · 28回复"
+            },
+            {
+              "title": "上海市交通委：改革阵痛期，给市民出行带来的不便，恳请大家予以谅解 ​​​！",
+              "url": "https://bbs.hupu.com/644895650.html",
+              "meta": "43亮 · 211回复"
+            }
+          ]
+        }
+      ]
+    },
+    "github": {
+      "label": "GitHub",
+      "views": [
+        {
+          "key": "trending",
+          "label": "Trending",
+          "items": [
+            {
+              "title": "nextlevelbuilder/ui-ux-pro-max-skill",
+              "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+              "meta": "★ 1,251 today · Python",
+              "subtitle": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms."
+            },
+            {
+              "title": "google-gemini/demolab",
+              "url": "https://github.com/google-gemini/demolab",
+              "meta": "★ 560 today · JavaScript",
+              "subtitle": "Skills, prompts, and scripts used to build and reproduce Gemini model demos"
+            },
+            {
+              "title": "google/skills",
+              "url": "https://github.com/google/skills",
+              "meta": "★ 267 today · Python",
+              "subtitle": "Agent Skills for Google products and technologies"
+            },
+            {
+              "title": "NVIDIA/NOCA",
+              "url": "https://github.com/NVIDIA/NOCA",
+              "meta": "★ 1,669 today · Python",
+              "subtitle": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines."
+            },
+            {
+              "title": "earendil-works/pi",
+              "url": "https://github.com/earendil-works/pi",
+              "meta": "★ 422 today · TypeScript",
+              "subtitle": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI"
+            },
+            {
+              "title": "stablyai/orca",
+              "url": "https://github.com/stablyai/orca",
+              "meta": "★ 3,035 today · TypeScript",
+              "subtitle": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime."
+            },
+            {
+              "title": "kalil0321/reverse-api-engineer",
+              "url": "https://github.com/kalil0321/reverse-api-engineer",
+              "meta": "★ 986 today · Python",
+              "subtitle": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode."
+            },
+            {
+              "title": "f/prompts.chat",
+              "url": "https://github.com/f/prompts.chat",
+              "meta": "★ 127 today · MDX",
+              "subtitle": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy."
+            },
+            {
+              "title": "hacksider/Deep-Live-Cam",
+              "url": "https://github.com/hacksider/Deep-Live-Cam",
+              "meta": "★ 450 today · Python",
+              "subtitle": "real time face swap and one-click video deepfake with only a single image"
+            },
+            {
+              "title": "alibaba/open-code-review",
+              "url": "https://github.com/alibaba/open-code-review",
+              "meta": "★ 444 today · Go",
+              "subtitle": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS…"
+            }
+          ]
+        }
+      ]
+    },
+    "36kr": {
+      "label": "36氪",
+      "views": [
+        {
+          "key": "latest",
+          "label": "最新",
+          "items": [
+            {
+              "title": "广东省教育发展“十五五”规划：前瞻布局具身智能、量子科技等前沿未来学科",
+              "url": "https://36kr.com/newsflashes/4127044699921154?f=rss",
+              "meta": "10:46",
+              "subtitle": "36氪获悉，广东省人民政府印发《广东省教育发展“十五五”规划》，其中指出，健全与产业发展相适应的学科专业和人才培养布局。优化高校学科专业布局，加强数理化生等基础学科建设。大力发展人工智能、智能网联汽车、前沿新材料、生物制造、低空技术与工程、新能源、深海空天等新兴…"
+            },
+            {
+              "title": "消息称娃哈哈下沙基地将于12月28日复工",
+              "url": "https://36kr.com/newsflashes/4127041998068487?f=rss",
+              "meta": "10:44",
+              "subtitle": "从多位知情人士处获悉，杭州娃哈哈集团有限公司（以下简称“娃哈哈”）下沙生产基地预计于本月28日恢复生产。该基地自11月13日起停工至今。下沙生产基地是娃哈哈生产基地中“较为核心”的一个，内部称其为娃哈哈生产的“堡垒”。（第一财经）"
+            },
+            {
+              "title": "宇树科技旗下杭州机器人公司增资至2650万",
+              "url": "https://36kr.com/newsflashes/4127040954685957?f=rss",
+              "meta": "10:43",
+              "subtitle": "36氪获悉，天眼查App显示，近日，杭州宇树机器人有限公司发生工商变更，注册资本由2510万人民币增至2650万人民币。今年9月，该公司注册资本由10万人民币增至2510万人民币，增幅25000%。该公司成立于2019年4月，法定代表人为王兴兴，经营范围包括技术…"
+            },
+            {
+              "title": "小鹏集团副总裁：此次高管减持港股所得资金用于参与小鹏机器人业务相关股份认购",
+              "url": "https://36kr.com/newsflashes/4127040045816324?f=rss",
+              "meta": "10:42",
+              "subtitle": "36氪获悉，小鹏集团副总裁发文称，此次高管减持200万股港股，所得资金用于其个人参与小鹏机器人业务相关股份认购。正常的财务安排，相关认购事项此前已经公开披露过。"
+            },
+            {
+              "title": "日本2027财年拟减少两年期国债发行规模，增加面向散户的发行额",
+              "url": "https://36kr.com/newsflashes/4127032321776390?f=rss",
+              "meta": "10:34",
+              "subtitle": "根据日本财务省制定的国债发行计划，日本拟在明年4月开始的下一财年减少两年期国债发行规模，并增加面向个人投资者的国债发行量，以及扩大贴现国库券发行规模。（新浪财经）"
+            },
+            {
+              "title": "迈时光电拟投超17亿元扩产旋光片，瞄准AI光互连",
+              "url": "https://36kr.com/newsflashes/4125988518941187?f=rss",
+              "meta": "10:30",
+              "subtitle": "近日，苏州迈时光电创业板IPO获受理，拟募集资金35.05亿元。其中，约17.16亿元计划用于AI超算中心磁光晶体智造园项目，重点扩大法拉第旋光片产能。据了解，迈时光电已具备磁光晶体材料制备及法拉第旋光片量产能力，并可将相关元件进一步应用于光隔离器、光环形器等产…"
+            },
+            {
+              "title": "最前线丨AI烹饪品牌虎一科技收购纽交所上市公司旗下品牌",
+              "url": "https://36kr.com/p/4127019412953858?f=rss",
+              "meta": "10:22",
+              "subtitle": "图源/企业 本文约 1400 字，建议阅读 3 分钟 作者丨欧雪 编辑丨袁斯来 无线温度探针的行业座次正在重排。 硬氪获悉，AI烹饪品牌虎一科技（Typhur）已与美国纽交所上市公司Traeger, Inc.（NYSE: COOK）签署正式收购协议，将收购无线温…"
+            },
+            {
+              "title": "全日空将从2028年起为波音787机队配备星链，提供免费机上高速Wi-Fi",
+              "url": "https://36kr.com/newsflashes/4127019352758789?f=rss",
+              "meta": "10:21",
+              "subtitle": "12月25日，全日空（ANA）宣布，将从2028年起逐步为旗下执行国际和日本国内航线的波音787机队配备SpaceX旗下卫星互联网服务星链（Starlink），涵盖787-8、787-9和787-10机型。届时，所有舱位乘客均可免费使用机上Wi-Fi，实现视频流…"
+            },
+            {
+              "title": "软银暂停SB Energy上市计划，5000亿美元美国数据中心项目融资面临考验",
+              "url": "https://36kr.com/newsflashes/4127016549604105?f=rss",
+              "meta": "10:18",
+              "subtitle": "据报道，软银集团已暂缓旗下数据中心开发商SB Energy的上市计划，可能影响其在美国俄亥俄州建设大型数据中心项目的融资进度。该项目总投资规模达5000亿美元，是美国总统特朗普推动人工智能基础设施建设计划的重要组成部分。SB Energy原计划通过上市融资数十亿…"
+            },
+            {
+              "title": "无忧传媒在广东横琴成立新公司，注册资本1亿",
+              "url": "https://36kr.com/newsflashes/4127005733509895?f=rss",
+              "meta": "10:07",
+              "subtitle": "36氪获悉，天眼查App显示，近日，广东横琴无忧传媒有限公司成立，法定代表人为雷彬艺，注册资本1亿人民币，经营范围包括广告发布、互联网销售、个人商务服务等，由杭州无忧传媒有限公司全资持股。"
+            }
+          ]
+        }
+      ]
+    },
+    "sina-finance": {
+      "label": "新浪财经",
+      "views": [
+        {
+          "key": "latest",
+          "label": "要闻",
+          "items": [
+            {
+              "title": "全国电解铅周度库存有所增加",
+              "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-25/doc-inkfieny0974727.shtml",
+              "meta": "12-25 10:46"
+            },
+            {
+              "title": "11月棉花进口增量明显 巴西棉占比回升",
+              "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-25/doc-inkfiepp6636627.shtml",
+              "meta": "12-25 10:45"
+            },
+            {
+              "title": "华泰期货：中美经贸磋商联合安排延期 贵金属延续震荡",
+              "url": "https://finance.sina.com.cn/money/nmetal/hjzx/2026-12-25/doc-inkfieny0973589.shtml",
+              "meta": "12-25 10:45"
+            },
+            {
+              "title": "四川腌腊高峰期已至 川内猪价霸榜全国第一",
+              "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-25/doc-inkfieny0973349.shtml",
+              "meta": "12-25 10:44"
+            },
+            {
+              "title": "中科闻歌：迈时资本获委任为新合规顾问",
+              "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-25/doc-inkfieny0972531.shtml",
+              "meta": "12-25 10:44"
+            },
+            {
+              "title": "越秀交通基建：申请统一注册150亿元多品种债务融资工具",
+              "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-25/doc-inkfieph7151273.shtml",
+              "meta": "12-25 10:44"
+            },
+            {
+              "title": "宁德时代控股股东完成向基金会捐赠150万股公司股份",
+              "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-25/doc-inkfieph7151218.shtml",
+              "meta": "12-25 10:44"
+            },
+            {
+              "title": "极兔速递-W于12月24日斥资约1564.11万港元回购187.8万股",
+              "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-25/doc-inkfieny0972351.shtml",
+              "meta": "12-25 10:44"
+            },
+            {
+              "title": "中关村科技租赁就补锂剂生产设备订立融资租赁协议",
+              "url": "https://finance.sina.com.cn/stock/hkstock/ggscyd/2026-12-25/doc-inkfieph7151114.shtml",
+              "meta": "12-25 10:44"
+            },
+            {
+              "title": "聚丙烯：供应短期偏紧支撑现货 未来供应增量预期升温",
+              "url": "https://finance.sina.com.cn/money/future/fmnews/2026-12-25/doc-inkfieph7150863.shtml",
+              "meta": "12-25 10:43"
+            }
+          ]
+        }
+      ]
+    },
+    "stock": {
+      "label": "股票",
+      "views": [
+        {
+          "key": "indices",
+          "label": "主要指数",
+          "items": [
+            {
+              "title": "上证指数",
+              "url": "https://quote.eastmoney.com/zs000001.html",
+              "price": 3577.77,
+              "change": -5.95,
+              "changePct": -0.17,
+              "market": "A股"
+            },
+            {
+              "title": "深证成指",
+              "url": "https://quote.eastmoney.com/zs399001.html",
+              "price": 10384.61,
+              "change": -93.45,
+              "changePct": -0.89,
+              "market": "A股"
+            },
+            {
+              "title": "创业板指",
+              "url": "https://quote.eastmoney.com/zs399006.html",
+              "price": 2214.14,
+              "change": -23.9,
+              "changePct": -1.07,
+              "market": "A股"
+            },
+            {
+              "title": "沪深300",
+              "url": "https://quote.eastmoney.com/zs000300.html",
+              "price": 3922.74,
+              "change": -6.76,
+              "changePct": -0.17,
+              "market": "A股"
+            },
+            {
+              "title": "中证500",
+              "url": "https://quote.eastmoney.com/zs000905.html",
+              "price": 6366.51,
+              "change": -45.14,
+              "changePct": -0.7,
+              "market": "A股"
+            },
+            {
+              "title": "恒生指数",
+              "url": "https://finance.yahoo.com/quote/%5EHSI/",
+              "price": 22697.41,
+              "change": 103.92,
+              "changePct": 0.46,
+              "market": "港股"
+            },
+            {
+              "title": "道琼斯",
+              "url": "https://finance.yahoo.com/quote/%5EDJI/",
+              "price": 50539.15,
+              "change": 432.69,
+              "changePct": 0.86,
+              "market": "美股"
+            },
+            {
+              "title": "纳斯达克100",
+              "url": "https://finance.yahoo.com/quote/%5ENDX/",
+              "price": 25187.15,
+              "change": 158.19,
+              "changePct": 0.63,
+              "market": "美股"
+            },
+            {
+              "title": "标普500",
+              "url": "https://finance.yahoo.com/quote/%5EGSPC/",
+              "price": 7430.93,
+              "change": 52.49,
+              "changePct": 0.71,
+              "market": "美股"
+            },
+            {
+              "title": "日经225",
+              "url": "https://finance.yahoo.com/quote/%5EN225/",
+              "price": 60316.32,
+              "change": -299.07,
+              "changePct": -0.49,
+              "market": "日股"
+            },
+            {
+              "title": "英国富时100",
+              "url": "https://finance.yahoo.com/quote/%5EFTSE/",
+              "price": 10946.32,
+              "change": 38.9,
+              "changePct": 0.36,
+              "market": "欧股"
+            },
+            {
+              "title": "德国DAX30",
+              "url": "https://finance.yahoo.com/quote/%5EGDAXI/",
+              "price": 26305.62,
+              "change": 365.69,
+              "changePct": 1.41,
+              "market": "欧股"
+            },
+            {
+              "title": "法国CAC40",
+              "url": "https://finance.yahoo.com/quote/%5EFCHI/",
+              "price": 8382.2,
+              "change": 26.52,
+              "changePct": 0.32,
+              "market": "欧股"
+            },
+            {
+              "title": "韩国KOSPI",
+              "url": "https://finance.yahoo.com/quote/%5EKS11/",
+              "price": 5246.43,
+              "change": 22.99,
+              "changePct": 0.44,
+              "market": "亚太"
+            },
+            {
+              "title": "印度孟买SENSEX",
+              "url": "https://finance.yahoo.com/quote/%5EBSESN/",
+              "price": 82179.2,
+              "change": -786.13,
+              "changePct": -0.95,
+              "market": "亚太"
+            }
+          ]
+        }
+      ]
+    },
+    "headlines": {
+      "label": "要闻榜",
+      "views": [
+        {
+          "key": "hot",
+          "label": "要闻榜",
+          "items": [
+            {
+              "title": "华为财经22岁女员工疑遭霸凌跳楼",
+              "url": "https://s.weibo.com/weibo?q=%E5%8D%8E%E4%B8%BA%E8%B4%A2%E7%BB%8F22%E5%B2%81%E5%A5%B3%E5%91%98%E5%B7%A5%E7%96%91%E9%81%AD%E9%9C%B8%E5%87%8C%E8%B7%B3%E6%A5%BC&t=769&Refer=top",
+              "meta": "热度 3097321"
+            },
+            {
+              "title": "七旬老人贷款买880万保险无力续保",
+              "url": "https://s.weibo.com/weibo?q=%23%E4%B8%83%E6%97%AC%E8%80%81%E4%BA%BA%E8%B4%B7%E6%AC%BE%E4%B9%B0880%E4%B8%87%E4%BF%9D%E9%99%A9%E6%97%A0%E5%8A%9B%E7%BB%AD%E4%BF%9D%23&t=769&Refer=top",
+              "meta": "热度 1070821"
+            },
+            {
+              "title": "山姆取暖神器卖爆了",
+              "url": "https://s.weibo.com/weibo?q=%23%E5%B1%B1%E5%A7%86%E5%8F%96%E6%9A%96%E7%A5%9E%E5%99%A8%E5%8D%96%E7%88%86%E4%BA%86%23&t=769&Refer=top",
+              "meta": "热度 914534"
+            },
+            {
+              "title": "美国孕妇吸毒后身体歪曲似丧尸",
+              "url": "https://s.weibo.com/weibo?q=%23%E7%BE%8E%E5%9B%BD%E5%AD%95%E5%A6%87%E5%90%B8%E6%AF%92%E5%90%8E%E8%BA%AB%E4%BD%93%E6%AD%AA%E6%9B%B2%E4%BC%BC%E4%B8%A7%E5%B0%B8%23&t=769&Refer=top",
+              "meta": "热度 699362"
+            },
+            {
+              "title": "1.5cm肺结节2年后确诊肺癌",
+              "url": "https://s.weibo.com/weibo?q=%231.5cm%E8%82%BA%E7%BB%93%E8%8A%822%E5%B9%B4%E5%90%8E%E7%A1%AE%E8%AF%8A%E8%82%BA%E7%99%8C%23&t=769&Refer=top",
+              "meta": "热度 629425"
+            },
+            {
+              "title": "搞好股市也是捂好千家万户的钱袋子",
+              "url": "https://s.weibo.com/weibo?q=%23%E6%90%9E%E5%A5%BD%E8%82%A1%E5%B8%82%E4%B9%9F%E6%98%AF%E6%8D%82%E5%A5%BD%E5%8D%83%E5%AE%B6%E4%B8%87%E6%88%B7%E7%9A%84%E9%92%B1%E8%A2%8B%E5%AD%90%23&t=769&Refer=top",
+              "meta": "热度 566483"
+            },
+            {
+              "title": "卫健局介入15岁少年做CT摔落后身亡",
+              "url": "https://s.weibo.com/weibo?q=%23%E5%8D%AB%E5%81%A5%E5%B1%80%E4%BB%8B%E5%85%A515%E5%B2%81%E5%B0%91%E5%B9%B4%E5%81%9ACT%E6%91%94%E8%90%BD%E5%90%8E%E8%BA%AB%E4%BA%A1%23&t=769&Refer=top",
+              "meta": "热度 509834"
+            },
+            {
+              "title": "A股",
+              "url": "https://s.weibo.com/weibo?q=A%E8%82%A1&t=769&Refer=top",
+              "meta": "热度 458851"
+            },
+            {
+              "title": "山东一新娘名为主父洪静",
+              "url": "https://s.weibo.com/weibo?q=%23%E5%B1%B1%E4%B8%9C%E4%B8%80%E6%96%B0%E5%A8%98%E5%90%8D%E4%B8%BA%E4%B8%BB%E7%88%B6%E6%B4%AA%E9%9D%99%23&t=769&Refer=top",
+              "meta": "热度 412966"
+            },
+            {
+              "title": "生产Token的工厂长啥样",
+              "url": "https://s.weibo.com/weibo?q=%23%E7%94%9F%E4%BA%A7Token%E7%9A%84%E5%B7%A5%E5%8E%82%E9%95%BF%E5%95%A5%E6%A0%B7%23&t=769&Refer=top",
+              "meta": "热度 371669"
+            }
+          ]
+        }
+      ]
+    },
+    "maoyan": {
+      "label": "猫眼",
+      "views": [
+        {
+          "key": "global",
+          "label": "全球票房",
+          "items": [
+            {
+              "title": "阿凡达",
+              "url": "https://piaofang.maoyan.com/movie/243",
+              "meta": "全球票房 212.01亿",
+              "subtitle": "2009 年"
+            },
+            {
+              "title": "复仇者联盟 4：终局之战",
+              "url": "https://piaofang.maoyan.com/movie/248172",
+              "meta": "全球票房 203.00亿",
+              "subtitle": "2019 年"
+            },
+            {
+              "title": "阿凡达：水之道",
+              "url": "https://piaofang.maoyan.com/movie/78461",
+              "meta": "全球票房 168.25亿",
+              "subtitle": "2022 年"
+            },
+            {
+              "title": "哪吒之魔童闹海",
+              "url": "https://piaofang.maoyan.com/movie/1294273",
+              "meta": "全球票房 164.38亿",
+              "subtitle": "2025 年"
+            },
+            {
+              "title": "泰坦尼克号",
+              "url": "https://piaofang.maoyan.com/movie/267",
+              "meta": "全球票房 164.23亿",
+              "subtitle": "1997 年"
+            },
+            {
+              "title": "星球大战：原力觉醒",
+              "url": "https://piaofang.maoyan.com/movie/78536",
+              "meta": "全球票房 150.20亿",
+              "subtitle": "2015 年"
+            },
+            {
+              "title": "复仇者联盟 3：无限战争",
+              "url": "https://piaofang.maoyan.com/movie/248170",
+              "meta": "全球票房 148.83亿",
+              "subtitle": "2018 年"
+            },
+            {
+              "title": "蜘蛛侠：英雄无归",
+              "url": "https://piaofang.maoyan.com/movie/1254435",
+              "meta": "全球票房 141.60亿",
+              "subtitle": "2021 年"
+            },
+            {
+              "title": "头脑特工队 2",
+              "url": "https://piaofang.maoyan.com/movie/1479534",
+              "meta": "全球票房 123.19亿",
+              "subtitle": "2024 年"
+            },
+            {
+              "title": "侏罗纪世界",
+              "url": "https://piaofang.maoyan.com/movie/78602",
+              "meta": "全球票房 121.21亿",
+              "subtitle": "2015 年"
+            }
+          ]
+        }
+      ]
+    },
+    "ai-news": {
+      "label": "AI资讯",
+      "views": [
+        {
+          "key": "latest",
+          "label": "快报",
+          "items": [
+            {
+              "title": "智谱正式开放 GLM-5.4 权重",
+              "url": "https://mp.weixin.qq.com/s/hdayzUpKolgRpptMDXWcfQ",
+              "meta": "量子位",
+              "subtitle": "智谱正式开放模型权重，提供MXFP8和BF16版本，支持开发者部署、微调及商用。GLM-5.4拥有7540亿参数，采用Loop Transformer架构，通过循环复用中间28层网络，将等效计算深度由78层提升至106层。目前，GLM-5.4已适配SGLang、vLLM等推理框架。社区团队迅速推出量化版，权重体积缩小45.5%，编程测试成绩保持不变。"
+            },
+            {
+              "title": "零一万物推出企业 AI 操作系统「万策AI」",
+              "url": "https://mp.weixin.qq.com/s/Z7m75hmjqLAI7DScfFbXuQ",
+              "meta": "零一万物 01AI",
+              "subtitle": "零一万物推出企业AI操作系统，整合全天候AI PMO、企业活地图、组织记忆与安全治理，覆盖目标拆解、协同执行、交付核验与经验复用。系统可统一事实、推进任务并管控权限。全球AI转型联盟启动，32家伙伴加入，推动AI在制造、能源、金融等场景落地，助力企业从单点提效迈向价值升级。"
+            },
+            {
+              "title": "商汤开源轻量级全模态决策与定位模型 SenseNova Decision 4B",
+              "url": "https://mp.weixin.qq.com/s/k-7e-0GR5Q8veIBTqVfTzA",
+              "meta": "商汤科技SenseTime",
+              "subtitle": "商汤全面开源轻量级全模态决策与定位模型，可处理文本、图像和视频，通过单步推理直接输出分类、定位及操作指令，兼具低延迟、低成本优势。SenseNova Decision 4B在Decision Index 0.4.1综合得分77.41，视觉决策成绩位居同量级模型全球第一。"
+            }
+          ]
+        }
+      ]
+    },
+    "rednote": {
+      "label": "小红书",
+      "views": [
+        {
+          "key": "hot",
+          "label": "热榜",
+          "items": [
+            {
+              "title": "用万能旅行拍照姿势美美出片",
+              "url": "https://www.xiaohongshu.com/search_result?keyword=%E7%94%A8%E4%B8%87%E8%83%BD%E6%97%85%E8%A1%8C%E6%8B%8D%E7%85%A7%E5%A7%BF%E5%8A%BF%E7%BE%8E%E7%BE%8E%E5%87%BA%E7%89%87&type=51",
+              "meta": "947.5w"
+            },
+            {
+              "title": "耗时三年拍下古诗词里的中国",
+              "url": "https://www.xiaohongshu.com/search_result?keyword=%E8%80%97%E6%97%B6%E4%B8%89%E5%B9%B4%E6%8B%8D%E4%B8%8B%E5%8F%A4%E8%AF%97%E8%AF%8D%E9%87%8C%E7%9A%84%E4%B8%AD%E5%9B%BD&type=51",
+              "meta": "934.8w"
+            },
+            {
+              "title": "我拍到了海鸥雨",
+              "url": "https://www.xiaohongshu.com/search_result?keyword=%E6%88%91%E6%8B%8D%E5%88%B0%E4%BA%86%E6%B5%B7%E9%B8%A5%E9%9B%A8&type=51",
+              "meta": "903.2w"
+            },
+            {
+              "title": "超日常美食教程速来get",
+              "url": "https://www.xiaohongshu.com/search_result?keyword=%E8%B6%85%E6%97%A5%E5%B8%B8%E7%BE%8E%E9%A3%9F%E6%95%99%E7%A8%8B%E9%80%9F%E6%9D%A5get&type=51",
+              "meta": "886w"
+            },
+            {
+              "title": "定格这一刻的日照金山",
+              "url": "https://www.xiaohongshu.com/search_result?keyword=%E5%AE%9A%E6%A0%BC%E8%BF%99%E4%B8%80%E5%88%BB%E7%9A%84%E6%97%A5%E7%85%A7%E9%87%91%E5%B1%B1&type=51",
+              "meta": "871.1w"
+            },
+            {
+              "title": "你可以永远相信赛里木湖的美景",
+              "url": "https://www.xiaohongshu.com/search_result?keyword=%E4%BD%A0%E5%8F%AF%E4%BB%A5%E6%B0%B8%E8%BF%9C%E7%9B%B8%E4%BF%A1%E8%B5%9B%E9%87%8C%E6%9C%A8%E6%B9%96%E7%9A%84%E7%BE%8E%E6%99%AF&type=51",
+              "meta": "783.1w"
+            },
+            {
+              "title": "拼豆上也可以作画了",
+              "url": "https://www.xiaohongshu.com/search_result?keyword=%E6%8B%BC%E8%B1%86%E4%B8%8A%E4%B9%9F%E5%8F%AF%E4%BB%A5%E4%BD%9C%E7%94%BB%E4%BA%86&type=51",
+              "meta": "749.8w"
+            },
+            {
+              "title": "我的家庭旅行更像是打副本",
+              "url": "https://www.xiaohongshu.com/search_result?keyword=%E6%88%91%E7%9A%84%E5%AE%B6%E5%BA%AD%E6%97%85%E8%A1%8C%E6%9B%B4%E5%83%8F%E6%98%AF%E6%89%93%E5%89%AF%E6%9C%AC&type=51",
+              "meta": "737.1w"
+            },
+            {
+              "title": "原来古诗词里的河南真的存在",
+              "url": "https://www.xiaohongshu.com/search_result?keyword=%E5%8E%9F%E6%9D%A5%E5%8F%A4%E8%AF%97%E8%AF%8D%E9%87%8C%E7%9A%84%E6%B2%B3%E5%8D%97%E7%9C%9F%E7%9A%84%E5%AD%98%E5%9C%A8&type=51",
+              "meta": "727.8w"
+            },
+            {
+              "title": "蒸出了奶香爆米花馒头",
+              "url": "https://www.xiaohongshu.com/search_result?keyword=%E8%92%B8%E5%87%BA%E4%BA%86%E5%A5%B6%E9%A6%99%E7%88%86%E7%B1%B3%E8%8A%B1%E9%A6%92%E5%A4%B4&type=51",
+              "meta": "716.2w"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "weiboEntertainment": [
+    {
+      "title": "金晨团队让她不要再提节目了",
+      "url": "https://s.weibo.com/weibo?q=%23%E9%87%91%E6%99%A8%E5%9B%A2%E9%98%9F%E8%AE%A9%E5%A5%B9%E4%B8%8D%E8%A6%81%E5%86%8D%E6%8F%90%E8%8A%82%E7%9B%AE%E4%BA%86%23&t=152&Refer=top",
+      "hotValue": 2620172
+    },
+    {
+      "title": "王楚然把金晨拉到大家中间",
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E7%84%B6%E6%8A%8A%E9%87%91%E6%99%A8%E6%8B%89%E5%88%B0%E5%A4%A7%E5%AE%B6%E4%B8%AD%E9%97%B4%23&t=152&Refer=top",
+      "hotValue": 2288285
+    },
+    {
+      "title": "曝时代少年团通告费",
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E6%97%B6%E4%BB%A3%E5%B0%91%E5%B9%B4%E5%9B%A2%E9%80%9A%E5%91%8A%E8%B4%B9%23&t=152&Refer=top",
+      "hotValue": 990460
+    },
+    {
+      "title": "王楚然星光大赏邀请函就是午餐肉",
+      "url": "https://s.weibo.com/weibo?q=%23%E7%8E%8B%E6%A5%9A%E7%84%B6%E6%98%9F%E5%85%89%E5%A4%A7%E8%B5%8F%E9%82%80%E8%AF%B7%E5%87%BD%E5%B0%B1%E6%98%AF%E5%8D%88%E9%A4%90%E8%82%89%23&t=152&Refer=top",
+      "hotValue": 857450
+    },
+    {
+      "title": "曝金晨和胡夏谈过",
+      "url": "https://s.weibo.com/weibo?q=%23%E6%9B%9D%E9%87%91%E6%99%A8%E5%92%8C%E8%83%A1%E5%A4%8F%E8%B0%88%E8%BF%87%23&t=152&Refer=top",
+      "hotValue": 547877
+    },
+    {
+      "title": "金晨 午餐肉怎么这么像假的",
+      "url": "https://s.weibo.com/weibo?q=%E9%87%91%E6%99%A8%20%E5%8D%88%E9%A4%90%E8%82%89%E6%80%8E%E4%B9%88%E8%BF%99%E4%B9%88%E5%83%8F%E5%81%87%E7%9A%84&t=152&Refer=top",
+      "hotValue": 493089
+    },
+    {
+      "title": "沈腾马丽听到热巴杨超越名字的反应",
+      "url": "https://s.weibo.com/weibo?q=%23%E6%B2%88%E8%85%BE%E9%A9%AC%E4%B8%BD%E5%90%AC%E5%88%B0%E7%83%AD%E5%B7%B4%E6%9D%A8%E8%B6%85%E8%B6%8A%E5%90%8D%E5%AD%97%E7%9A%84%E5%8F%8D%E5%BA%94%23&t=152&Refer=top",
+      "hotValue": 443780
+    },
+    {
+      "title": "金晨说现在综艺不如从前纯粹",
+      "url": "https://s.weibo.com/weibo?q=%23%E9%87%91%E6%99%A8%E8%AF%B4%E7%8E%B0%E5%9C%A8%E7%BB%BC%E8%89%BA%E4%B8%8D%E5%A6%82%E4%BB%8E%E5%89%8D%E7%BA%AF%E7%B2%B9%23&t=152&Refer=top",
+      "hotValue": 399402
+    },
+    {
+      "title": "后会友期",
+      "url": "https://s.weibo.com/weibo?q=%E5%90%8E%E4%BC%9A%E5%8F%8B%E6%9C%9F&t=152&Refer=top",
+      "hotValue": 359462
+    },
+    {
+      "title": "王楚然无妄之灾",
+      "url": "https://s.weibo.com/weibo?q=%E7%8E%8B%E6%A5%9A%E7%84%B6%E6%97%A0%E5%A6%84%E4%B9%8B%E7%81%BE&t=152&Refer=top",
+      "hotValue": 323515
+    }
+  ],
+  "gold": {
+    "date": "2026-12-24",
+    "metals": [
+      {
+        "name": "今日金价",
+        "sellPrice": "783.72",
+        "todayPrice": "786.72",
+        "highPrice": "788.46",
+        "lowPrice": "778.88",
+        "unit": "元/克",
+        "updated": "2026-12-24 17:28:03",
+        "change": 2.13,
+        "changePct": 0.27
+      },
+      {
+        "name": "黄金价格",
+        "sellPrice": "783.72",
+        "todayPrice": "786.72",
+        "highPrice": "788.46",
+        "lowPrice": "778.88",
+        "unit": "元/克",
+        "updated": "2026-12-24 17:28:03",
+        "change": 2.13,
+        "changePct": 0.27
+      },
+      {
+        "name": "黄金_9999",
+        "sellPrice": "785.51",
+        "todayPrice": "786",
+        "highPrice": "788.4",
+        "lowPrice": "772.12",
+        "unit": "元/克",
+        "updated": "2026-12-24 17:28:03",
+        "change": -3.59,
+        "changePct": -0.46
+      },
+      {
+        "name": "黄金_T+D",
+        "sellPrice": "785.1",
+        "todayPrice": "785.5",
+        "highPrice": "788.41",
+        "lowPrice": "771.8",
+        "unit": "元/克",
+        "updated": "2026-12-24 17:28:03",
+        "change": -3.59,
+        "changePct": -0.46
+      },
+      {
+        "name": "伦敦金(现货黄金)",
+        "sellPrice": "3656.63",
+        "todayPrice": "3656.83",
+        "highPrice": "3662.64",
+        "lowPrice": "3606.47",
+        "unit": "美元/盎司",
+        "updated": "2026-12-24 17:28:03",
+        "change": 9.88,
+        "changePct": 0.27
+      },
+      {
+        "name": "纽约黄金(美国)",
+        "sellPrice": "3671.3",
+        "todayPrice": "3671.6",
+        "highPrice": "3677.6",
+        "lowPrice": "3621.4",
+        "unit": "美元/盎司",
+        "updated": "2026-12-24 17:28:03",
+        "change": 9.88,
+        "changePct": 0.27
+      },
+      {
+        "name": "白银价格",
+        "sellPrice": "9.386",
+        "todayPrice": "9.486",
+        "highPrice": "9.542",
+        "lowPrice": "9.382",
+        "unit": "元/克",
+        "updated": "2026-12-24 17:28:03"
+      },
+      {
+        "name": "铂金价格",
+        "sellPrice": "292.1",
+        "todayPrice": "293.6",
+        "highPrice": "295.6",
+        "lowPrice": "287",
+        "unit": "元/克",
+        "updated": "2026-12-24 17:28:03"
+      },
+      {
+        "name": "钯金价格",
+        "sellPrice": "193.8",
+        "todayPrice": "195.3",
+        "highPrice": "199.8",
+        "lowPrice": "193.6",
+        "unit": "元/克",
+        "updated": "2026-12-24 17:28:03"
+      }
+    ],
+    "stores": [
+      {
+        "brand": "水贝黄金",
+        "product": "黄金",
+        "price": "934",
+        "unit": "元/克"
+      },
+      {
+        "brand": "周大福",
+        "product": "黄金",
+        "price": "1095",
+        "unit": "元/克"
+      },
+      {
+        "brand": "老凤祥",
+        "product": "黄金",
+        "price": "1092",
+        "unit": "元/克"
+      },
+      {
+        "brand": "老庙黄金",
+        "product": "黄金",
+        "price": "1092",
+        "unit": "元/克"
+      },
+      {
+        "brand": "周生生",
+        "product": "黄金",
+        "price": "1091",
+        "unit": "元/克"
+      },
+      {
+        "brand": "六福珠宝",
+        "product": "黄金",
+        "price": "1093",
+        "unit": "元/克"
+      },
+      {
+        "brand": "潮宏基",
+        "product": "黄金",
+        "price": "1095",
+        "unit": "元/克"
+      },
+      {
+        "brand": "谢瑞麟",
+        "product": "黄金",
+        "price": "1095",
+        "unit": "元/克"
+      },
+      {
+        "brand": "菜百首饰",
+        "product": "黄金",
+        "price": "1092",
+        "unit": "元/克"
+      },
+      {
+        "brand": "周六福",
+        "product": "黄金",
+        "price": "1090",
+        "unit": "元/克"
+      },
+      {
+        "brand": "周大生",
+        "product": "黄金",
+        "price": "1095",
+        "unit": "元/克"
+      },
+      {
+        "brand": "中国黄金",
+        "product": "黄金",
+        "price": "1085",
+        "unit": "元/克"
+      },
+      {
+        "brand": "金大福",
+        "product": "黄金",
+        "price": "1088",
+        "unit": "元/克"
+      }
+    ],
+    "banks": [
+      {
+        "bank": "工商银行",
+        "product": "如意金条",
+        "price": "802.77",
+        "unit": "元/克"
+      },
+      {
+        "bank": "中国银行",
+        "product": "投资金条",
+        "price": "798.64",
+        "unit": "元/克"
+      },
+      {
+        "bank": "建设银行",
+        "product": "投资金条",
+        "price": "802.70",
+        "unit": "元/克"
+      },
+      {
+        "bank": "农业银行",
+        "product": "投资金条",
+        "price": "804.90",
+        "unit": "元/克"
+      },
+      {
+        "bank": "民生银行",
+        "product": "投资金条",
+        "price": "800.30",
+        "unit": "元/克"
+      },
+      {
+        "bank": "平安银行",
+        "product": "投资金条",
+        "price": "803.90",
+        "unit": "元/克"
+      },
+      {
+        "bank": "邮政银行",
+        "product": "投资金条",
+        "price": "800.00",
+        "unit": "元/克"
+      },
+      {
+        "bank": "招商银行",
+        "product": "投资金条",
+        "price": "797.30",
+        "unit": "元/克"
+      },
+      {
+        "bank": "交通银行",
+        "product": "投资金条",
+        "price": "801.50",
+        "unit": "元/克"
+      },
+      {
+        "bank": "中信银行",
+        "product": "投资金条",
+        "price": "797.60",
+        "unit": "元/克"
+      },
+      {
+        "bank": "兴业银行",
+        "product": "投资金条",
+        "price": "797.49",
+        "unit": "元/克"
+      },
+      {
+        "bank": "中国黄金",
+        "product": "投资金条",
+        "price": "801.8",
+        "unit": "元/克"
+      },
+      {
+        "bank": "菜百首饰",
+        "product": "投资金条",
+        "price": "799.8",
+        "unit": "元/克"
+      },
+      {
+        "bank": "周大福",
+        "product": "工艺金条",
+        "price": "965",
+        "unit": "元/克"
+      },
+      {
+        "bank": "周大福",
+        "product": "投资金条",
+        "price": "835",
+        "unit": "元/克"
+      },
+      {
+        "bank": "六福珠宝",
+        "product": "工艺金条",
+        "price": "963",
+        "unit": "元/克"
+      },
+      {
+        "bank": "金至尊珠宝",
+        "product": "工艺金条",
+        "price": "963",
+        "unit": "元/克"
+      },
+      {
+        "bank": "老凤祥",
+        "product": "投资金条",
+        "price": "957",
+        "unit": "元/克"
+      },
+      {
+        "bank": "老庙黄金",
+        "product": "投资金条",
+        "price": "917",
+        "unit": "元/克"
+      },
+      {
+        "bank": "周生生",
+        "product": "工艺金条",
+        "price": "961",
+        "unit": "元/克"
+      }
+    ],
+    "recycle": [
+      {
+        "type": "黄金回收",
+        "price": "773",
+        "purity": "99.9%-99.999%",
+        "unit": "元/克"
+      },
+      {
+        "type": "22k金回收",
+        "price": "676",
+        "purity": "91.6%",
+        "unit": "元/克"
+      },
+      {
+        "type": "18k金回收",
+        "price": "557",
+        "purity": "75.0%",
+        "unit": "元/克"
+      },
+      {
+        "type": "14k金回收",
+        "price": "430",
+        "purity": "58.5%",
+        "unit": "元/克"
+      },
+      {
+        "type": "999铂金回收",
+        "price": "253",
+        "purity": "99.9%",
+        "unit": "元/克"
+      },
+      {
+        "type": "999钯金回收",
+        "price": "128",
+        "purity": "99.9%",
+        "unit": "元/克"
+      },
+      {
+        "type": "999白银回收",
+        "price": "8.4",
+        "purity": "99.9%",
+        "unit": "元/克"
+      }
+    ]
+  },
+  "silver": {
+    "date": "2026-12-25",
+    "items": [
+      {
+        "name": "国内银价",
+        "price": "10.15",
+        "unit": "元/克",
+        "change": 0.11,
+        "changePct": 1.11
+      },
+      {
+        "name": "国际银价",
+        "price": "42.74",
+        "unit": "美元/盎司",
+        "change": 0.64,
+        "changePct": 1.53
+      }
+    ]
+  },
+  "copper": {
+    "date": "2026-12-25",
+    "updated": "10:16:31",
+    "items": [
+      {
+        "name": "长江现货 1#铜",
+        "price": "99320",
+        "unit": "元/吨",
+        "change": 1220.0,
+        "changePct": 1.24
+      }
+    ]
+  },
+  "oil": {
+    "region": "陕西省",
+    "updated": "2026/12/25 10:43:10",
+    "link": "http://www.qiyoujiage.com/shanxi-3.shtml",
+    "nextAdjustment": "12月24日24时",
+    "trend": "下次调价时间: 12月24日24时，预计下调330元/吨 (0.25元/升-0.30元/升)",
+    "items": [
+      {
+        "name": "92#汽油",
+        "price": 7.9,
+        "unit": "元/升",
+        "change": 0.0,
+        "changePct": 0.0
+      },
+      {
+        "name": "95#汽油",
+        "price": 8.35,
+        "unit": "元/升",
+        "change": 0.0,
+        "changePct": 0.0
+      },
+      {
+        "name": "98#汽油",
+        "price": 9.54,
+        "unit": "元/升",
+        "change": 0.0,
+        "changePct": 0.0
+      },
+      {
+        "name": "0#柴油",
+        "price": 7.58,
+        "unit": "元/升",
+        "change": 0.0,
+        "changePct": 0.0
+      }
+    ]
+  },
+  "exchange": {
+    "base": "CNY",
+    "updated": "2026/12/24 08:02:31",
+    "previousDate": "2026-12-24",
+    "items": [
+      {
+        "currency": "USD",
+        "label": "美元",
+        "rate": 6.711409,
+        "multiplier": 1,
+        "unit": "元",
+        "change": 0.032275,
+        "changePct": 0.48
+      },
+      {
+        "currency": "EUR",
+        "label": "欧元",
+        "rate": 7.16548,
+        "multiplier": 1,
+        "unit": "元",
+        "change": 0.022112,
+        "changePct": 0.31
+      },
+      {
+        "currency": "GBP",
+        "label": "英镑",
+        "rate": 8.560838,
+        "multiplier": 1,
+        "unit": "元",
+        "change": 0.028414,
+        "changePct": 0.33
+      },
+      {
+        "currency": "JPY",
+        "label": "日元",
+        "rate": 4.147272,
+        "multiplier": 100,
+        "unit": "元",
+        "change": 0.02322,
+        "changePct": 0.56
+      },
+      {
+        "currency": "HKD",
+        "label": "港币",
+        "rate": 0.856567,
+        "multiplier": 1,
+        "unit": "元",
+        "change": 0.004415,
+        "changePct": 0.52
+      }
+    ]
+  }
+}
