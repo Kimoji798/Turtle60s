@@ -467,6 +467,7 @@ export default function App() {
                 onCopy={() => void handleCopy()}
                 onInstall={() => void handleInstall()}
                 onOpenArchive={() => openArchive()}
+                onRefreshLatest={() => refreshLatest(true)}
               />
             ) : null}
           </>

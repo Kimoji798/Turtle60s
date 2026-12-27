@@ -1,6 +1,7 @@
+import { useState } from 'react'
 import { IssueFooter } from '../components/IssueFooter'
 import { PageHeader } from '../components/PageHeader'
-import { ArchiveIcon, ChevronRightIcon } from '../components/Icons'
+import { ArchiveIcon, ChevronRightIcon, RefreshIcon } from '../components/Icons'
 import { dateLabel } from '../lib/dates'
 import type { ArchiveEntry, Issue } from '../types'
 
@@ -16,6 +17,22 @@ interface MorePageProps {
   onCopy: () => void
   onInstall: () => void
   onOpenArchive: () => void
+  onRefreshLatest: () => Promise<void>
+}
+
+const GITHUB_TOKEN_KEY = 'turtle60s.github-token'
+const WORKFLOW_PAGE_URL =
+  'https://github.com/Kimoji798/Turtle60s/actions/workflows/pages.yml'
+const WORKFLOW_DISPATCH_URL =
+  'https://api.github.com/repos/Kimoji798/Turtle60s/actions/workflows/pages.yml/dispatches'
+
+function readSavedToken(): string {
+  if (typeof window === 'undefined') return ''
+  try {
+    return window.localStorage.getItem(GITHUB_TOKEN_KEY) ?? ''
+  } catch {
+    return ''
+  }
 }
 
 function relativeDayLabel(date: string, today: string): string | null {
@@ -40,8 +57,104 @@ export function MorePage({
   onCopy,
   onInstall,
   onOpenArchive,
+  onRefreshLatest,
 }: MorePageProps) {
   const recentEntries = entries.slice(0, 3)
+  const [token, setToken] = useState(readSavedToken)
+  const [tokenDraft, setTokenDraft] = useState(token)
+  const [showToken, setShowToken] = useState(() => readSavedToken().length === 0)
+  const [triggering, setTriggering] = useState(false)
+  const [manualMessage, setManualMessage] = useState('')
+  const [manualError, setManualError] = useState('')
+
+  const saveToken = () => {
+    const value = tokenDraft.trim()
+    setToken(value)
+    setTokenDraft(value)
+    try {
+      if (value) {
+        window.localStorage.setItem(GITHUB_TOKEN_KEY, value)
+      } else {
+        window.localStorage.removeItem(GITHUB_TOKEN_KEY)
+      }
+    } catch {
+      setManualError('浏览器禁止保存本地存储，Token 只在本次打开期间有效。')
+    }
+    setShowToken(value.length === 0)
+    setManualError('')
+    setManualMessage(
+      value
+        ? 'Token 已保存，仅存在当前浏览器。'
+        : 'Token 已清除。',
+    )
+  }
+
+  const clearToken = () => {
+    setToken('')
+    setTokenDraft('')
+    setShowToken(true)
+    setManualMessage('')
+    setManualError('')
+    try {
+      window.localStorage.removeItem(GITHUB_TOKEN_KEY)
+    } catch {
+      // The in-memory token is already cleared.
+    }
+  }
+
+  const triggerManualUpdate = async () => {
+    const value = token.trim()
+    if (!value) {
+      setShowToken(true)
+      setManualError('请先保存 GitHub Token，或者直接在 GitHub Actions 里手动运行。')
+      return
+    }
+    setTriggering(true)
+    setManualError('')
+    setManualMessage('')
+    try {
+      const response = await fetch(WORKFLOW_DISPATCH_URL, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${value}`,
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          'X-GitHub-Api-Version': '2022-11-28',
+        },
+        body: JSON.stringify({ ref: 'main', inputs: { notify: 'false' } }),
+      })
+      if (response.status === 401 || response.status === 403) {
+        throw new Error('GitHub 拒绝了请求：请确认 Token 有 Actions 读写权限。')
+      }
+      if (response.status === 404) {
+        throw new Error('找不到 pages.yml 工作流，请检查仓库和 workflow 名称。')
+      }
+      if (!response.ok) {
+        throw new Error(`GitHub 返回 HTTP ${response.status}`)
+      }
+      setManualMessage(
+        '已触发重新抓取。GitHub Actions 最多等待 15 分钟；完成后点「刷新当前数据」。',
+      )
+    } catch (error) {
+      setManualError(
+        error instanceof Error ? error.message : '触发失败，请稍后再试。',
+      )
+    } finally {
+      setTriggering(false)
+    }
+  }
+
+  const refreshCurrentData = async () => {
+    setManualMessage('正在重新读取线上数据…')
+    setManualError('')
+    try {
+      await onRefreshLatest()
+      setManualMessage('已重新读取线上数据。')
+    } catch {
+      setManualError('刷新失败，请稍后再试。')
+    }
+  }
+
   return (
     <>
       <PageHeader
@@ -104,6 +217,127 @@ export function MorePage({
             查看全部往期
           </button>
         </section>
+
+        {issue.date === latestDate ? (
+        <section
+          className="panel more-panel manual-update-panel"
+          aria-labelledby="manual-update-title"
+        >
+          <header className="panel-head panel-head-tight">
+            <div>
+              <h2 id="manual-update-title" className="panel-title panel-title-dark">
+                手动更新
+              </h2>
+            </div>
+          </header>
+          <p className="manual-update-copy">
+            线上停在旧日期、抓取失败或数据不完整时，可以在这里触发重新抓取和部署。
+          </p>
+          <div className="manual-update-actions">
+            <button
+              type="button"
+              className="primary-button"
+              onClick={() => void triggerManualUpdate()}
+              disabled={triggering}
+            >
+              <RefreshIcon
+                className={triggering ? 'is-spinning' : undefined}
+                size={16}
+              />
+              手动更新
+            </button>
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => void refreshCurrentData()}
+            >
+              刷新当前数据
+            </button>
+          </div>
+          {manualMessage ? (
+            <p className="manual-update-status" role="status">
+              {manualMessage}
+            </p>
+          ) : null}
+          {manualError ? (
+            <p className="manual-update-error" role="alert">
+              {manualError}
+            </p>
+          ) : null}
+          <div className="manual-update-token">
+            {showToken ? (
+              <>
+                <label className="manual-update-label" htmlFor="manual-update-token">
+                  GitHub Token
+                </label>
+                <input
+                  id="manual-update-token"
+                  className="manual-update-input"
+                  type="password"
+                  value={tokenDraft}
+                  onChange={(event) => setTokenDraft(event.target.value)}
+                  placeholder="github_pat_..."
+                  autoComplete="off"
+                  spellCheck={false}
+                />
+                <div className="manual-update-token-actions">
+                  <button
+                    type="button"
+                    className="secondary-button manual-update-small"
+                    onClick={saveToken}
+                  >
+                    保存 Token
+                  </button>
+                  {token ? (
+                    <button
+                      type="button"
+                      className="manual-update-text-button"
+                      onClick={clearToken}
+                    >
+                      清除
+                    </button>
+                  ) : null}
+                </div>
+              </>
+            ) : (
+              <div className="manual-update-token-saved">
+                <span>GitHub Token 已保存在当前浏览器。</span>
+                <div className="manual-update-token-actions">
+                  <button
+                    type="button"
+                    className="manual-update-text-button"
+                    onClick={() => setShowToken(true)}
+                  >
+                    更换
+                  </button>
+                  <button
+                    type="button"
+                    className="manual-update-text-button"
+                    onClick={clearToken}
+                  >
+                    清除
+                  </button>
+                </div>
+              </div>
+            )}
+            <p className="manual-update-help">
+              仅需给本仓库的 Fine-grained Token 开 <strong>Actions: Read and write</strong>；
+              Token 只保存在本机，不会写进仓库。{' '}
+              <a
+                href="https://github.com/settings/personal-access-tokens/new"
+                target="_blank"
+                rel="noreferrer"
+              >
+                创建 Token
+              </a>
+              {' · '}
+              <a href={WORKFLOW_PAGE_URL} target="_blank" rel="noreferrer">
+                打开 GitHub Actions
+              </a>
+            </p>
+          </div>
+        </section>
+        ) : null}
 
         <IssueFooter
           issue={issue}

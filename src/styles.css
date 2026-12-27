@@ -2744,3 +2744,136 @@ a.history-title:hover {
   color: var(--brand-deep);
   font-weight: 600;
 }
+
+.manual-update-panel {
+  margin-bottom: 20px;
+}
+
+.manual-update-copy {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+.manual-update-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.manual-update-actions .primary-button,
+.manual-update-actions .secondary-button {
+  flex: 1 1 140px;
+  min-height: 44px;
+  padding: 11px 14px;
+  border-radius: 15px;
+  font-size: 12.5px;
+}
+
+.manual-update-status,
+.manual-update-error {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.manual-update-status {
+  color: var(--success);
+}
+
+.manual-update-error {
+  color: var(--danger);
+}
+
+.manual-update-token {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.manual-update-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.manual-update-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 13px;
+  outline: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+.manual-update-input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.14);
+}
+
+.manual-update-token-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.manual-update-small {
+  min-height: 36px;
+  padding: 8px 13px;
+  border-radius: 12px;
+  font-size: 11.5px;
+}
+
+.manual-update-text-button {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-deep);
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.manual-update-text-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.manual-update-token-saved {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.manual-update-token-saved .manual-update-token-actions {
+  margin-top: 0;
+  flex: 0 0 auto;
+  gap: 10px;
+}
+
+.manual-update-help {
+  margin: 10px 0 0;
+  color: var(--muted-light);
+  font-size: 10.5px;
+  line-height: 1.65;
+}
+
+.manual-update-help a {
+  color: var(--accent-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

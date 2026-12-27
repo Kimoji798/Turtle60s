@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 360
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     env:
       VITE_BASE_PATH: ${{ vars.VITE_BASE_PATH || '/Turtle60s/' }}
       SITE_URL: ${{ vars.SITE_URL || 'https://kimoji798.github.io/Turtle60s/' }}
@@ -61,7 +61,9 @@ jobs:
           if [ "${{ github.event_name }}" = "schedule" ]; then
             python scripts/fetch_issue.py --max-wait-minutes 350 --poll-seconds 600
           else
-            python scripts/fetch_issue.py --once
+            # Manual runs get a short wait window so a button press works even
+            # when the 60s digest is a little late.
+            python scripts/fetch_issue.py --max-wait-minutes 15 --poll-seconds 60
           fi
 
       - name: Commit daily data
@@ -96,6 +98,16 @@ jobs:
 
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait for Pages artifact
+        if: steps.deployment.outcome != 'success'
+        run: sleep 15
+
+      - name: Retry deploy to GitHub Pages
+        id: deployment_retry
+        if: steps.deployment.outcome != 'success'
         uses: actions/deploy-pages@v4
 
       - name: Send WeChat notification

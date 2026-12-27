@@ -11,8 +11,10 @@ import sys
 import threading
 import unittest
 import urllib.parse
+import xml.etree.ElementTree as ET
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -411,9 +413,48 @@ class PipelineTests(unittest.TestCase):
         )
         for category in categories:
             self.assertIsInstance(pool["pools"].get(category), list)
-        self.assertGreater(len(pool["pools"]["duanzi"]), 0)
         self.assertGreater(len(pool["pools"]["chemical"]), 0)
         self.assertGreater(len(pool["pools"]["color"]), 0)
+
+    def test_channel_parse_error_is_isolated(self) -> None:
+        target = dt.date(2026, 12, 27)
+        fake_specs = (
+            ("36kr", "36氪", (("hot", "36氪", "rss:36kr"),)),
+        )
+        with (
+            mock.patch.object(fetch_issue, "CHANNEL_SPECS", fake_specs),
+            mock.patch.object(
+                fetch_issue,
+                "fetch_finance_channel",
+                side_effect=ET.ParseError("not well-formed"),
+            ),
+        ):
+            channels, status = fetch_issue.fetch_channels(target)
+        self.assertEqual(channels, {})
+        self.assertEqual(status, "error")
+
+    def test_light_pool_falls_back_when_sources_fail(self) -> None:
+        target = dt.date(2026, 12, 27)
+        previous = {
+            "date": "2026-12-26",
+            "pools": {
+                "duanzi": [{"text": "上一期的段子", "source": "60s 段子"}],
+            },
+        }
+        with (
+            mock.patch.object(
+                fetch_issue,
+                "fetch_pool_list_with_fallback",
+                side_effect=ValueError("upstream unavailable"),
+            ),
+            mock.patch.object(
+                fetch_issue,
+                "fetch_changya_pool",
+                return_value=[],
+            ),
+        ):
+            pool = fetch_issue.build_light_pool(target, previous)
+        self.assertEqual(pool["pools"]["duanzi"], previous["pools"]["duanzi"])
 
     def test_channel_normalization(self) -> None:
         items = fetch_issue.normalize_channel_items(

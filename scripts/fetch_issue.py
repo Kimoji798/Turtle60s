@@ -54,6 +54,10 @@ RAW_60S_BASE = os.environ.get(
     "SIXTY_RAW_BASE",
     "https://raw.githubusercontent.com/vikiboss/60s-static-host/main/static/60s",
 ).rstrip("/")
+RAW_60S_MIRROR_BASE = os.environ.get(
+    "SIXTY_RAW_MIRROR_BASE",
+    "https://cdn.jsdelivr.net/gh/vikiboss/60s-static-host@main/static/60s",
+).rstrip("/")
 NEWSNOW_BASE = os.environ.get("NEWSNOW_BASE", "https://newsnow.busiyi.world").rstrip("/")
 BROWSER_USER_AGENT = (
     "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
@@ -115,10 +119,15 @@ CCMN_COPPER_URL = (
 )
 YAHOO_COPPER_URL = "https://query1.finance.yahoo.com/v8/finance/chart/HG=F?interval=1d&range=2d"
 HITOKOTO_RAW_URL = (
-    "https://raw.githubusercontent.com/vikiboss/60s/main/src/modules/hitokoto/hitokoto.json"
+    "https://raw.githubusercontent.com/vikiboss/60s/main/src/v2/modules/hitokoto/hitokoto.json"
 )
-SIXTY_MODULE_BASE = "https://raw.githubusercontent.com/vikiboss/60s/main/src/modules"
+HITOKOTO_MIRROR_URL = (
+    "https://cdn.jsdelivr.net/gh/vikiboss/60s@main/src/v2/modules/hitokoto/hitokoto.json"
+)
+SIXTY_MODULE_BASE = "https://raw.githubusercontent.com/vikiboss/60s/main/src/v2/modules"
+SIXTY_MODULE_MIRROR_BASE = "https://cdn.jsdelivr.net/gh/vikiboss/60s@main/src/v2/modules"
 V50_POOL_URL = "https://raw.githubusercontent.com/vikiboss/v50/main/static/v50.json"
+V50_POOL_MIRROR_URL = "https://cdn.jsdelivr.net/gh/vikiboss/v50@main/static/v50.json"
 TENCENT_WEATHER_API = "https://i.news.qq.com/weather/common"
 OPEN_METEO_WEATHER_API = "https://api.open-meteo.com/v1/forecast"
 WEATHER_FORECAST_DAYS = 5
@@ -464,22 +473,27 @@ def fetch_60s(target: dt.date) -> dict | None:
             print(f"60s API 暂时不可用（{type(error).__name__}），改查官方静态数据。", flush=True)
             API_BACKOFF_UNTIL = local_now() + dt.timedelta(minutes=10)
 
-    raw_url = f"{RAW_60S_BASE}/{target.isoformat()}.json"
-    try:
-        raw = http_get(
-            raw_url,
-            accept="application/json",
-            timeout=15,
-            retries=0,
-            headers={"Cache-Control": "no-cache"},
-        )
-        parsed = json.loads(raw.decode("utf-8-sig"))
-    except urllib.error.HTTPError as error:
-        if error.code != 404:
-            print(f"60s 静态数据暂时不可用（HTTP {error.code}）。", flush=True)
-        return None
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
-        print(f"60s 静态数据暂时不可用（{type(error).__name__}）。", flush=True)
+    parsed = None
+    for raw_url in dict.fromkeys(
+        f"{base}/{target.isoformat()}.json"
+        for base in (RAW_60S_BASE, RAW_60S_MIRROR_BASE)
+    ):
+        try:
+            raw = http_get(
+                raw_url,
+                accept="application/json",
+                timeout=15,
+                retries=0,
+                headers={"Cache-Control": "no-cache"},
+            )
+            parsed = json.loads(raw.decode("utf-8-sig"))
+            break
+        except urllib.error.HTTPError as error:
+            if error.code != 404:
+                print(f"60s 静态数据暂时不可用（HTTP {error.code}）：{raw_url}", flush=True)
+        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
+            print(f"60s 静态数据暂时不可用（{type(error).__name__}）：{raw_url}", flush=True)
+    if parsed is None:
         return None
 
     digest = normalize_60s(parsed, target, "60s 官方静态数据")
@@ -771,21 +785,22 @@ def normalize_hitokoto_payload(
 
 
 def fetch_hitokoto(target: dt.date, previous_text: str | None) -> tuple[dict | None, str]:
-    try:
-        raw = http_get(
-            HITOKOTO_RAW_URL,
-            accept="application/json",
-            timeout=30,
-            retries=1,
-        )
-        payload = json.loads(raw.decode("utf-8-sig"))
-        data = normalize_hitokoto_payload(payload, target, previous_text)
-        if data is None:
-            raise ValueError("每日一言返回格式不正确")
-        return data, "ok"
-    except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
-        print(f"每日一言接口不可用（{type(error).__name__}）。", flush=True)
-        return None, "error"
+    for url in dict.fromkeys((HITOKOTO_RAW_URL, HITOKOTO_MIRROR_URL)):
+        try:
+            raw = http_get(
+                url,
+                accept="application/json",
+                timeout=30,
+                retries=1,
+            )
+            payload = json.loads(raw.decode("utf-8-sig"))
+            data = normalize_hitokoto_payload(payload, target, previous_text)
+            if data is None:
+                raise ValueError("每日一言返回格式不正确")
+            return data, "ok"
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
+            print(f"每日一言接口不可用（{type(error).__name__}）：{url}", flush=True)
+    return None, "error"
 
 
 def format_weather_time(value: object) -> tuple[str | None, str | None]:
@@ -1139,6 +1154,23 @@ def fetch_pool_list(url: str, label: str) -> list:
     return payload
 
 
+def fetch_pool_list_with_fallback(urls: tuple[str, ...], label: str) -> list:
+    last_error: Exception | None = None
+    for url in dict.fromkeys(urls):
+        try:
+            return fetch_pool_list(url, label)
+        except (
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            TimeoutError,
+            OSError,
+            ValueError,
+        ) as error:
+            last_error = error
+            print(f"{label} 备用地址失败（{type(error).__name__}）：{url}", flush=True)
+    raise last_error or ValueError(f"{label} 没有可用地址")
+
+
 def build_light_pool(target: dt.date, previous_light: dict | None = None) -> dict:
     previous_changya: set[str] = set()
     if (
@@ -1166,17 +1198,52 @@ def build_light_pool(target: dt.date, previous_light: dict | None = None) -> dic
     }
 
     static_sources = (
-        ("duanzi", f"{SIXTY_MODULE_BASE}/duanzi/duanzi.json", 11),
-        ("dad-joke", f"{SIXTY_MODULE_BASE}/dad-joke/dad-joke.json", 23),
-        ("answer", f"{SIXTY_MODULE_BASE}/answer/answer.json", 31),
-        ("luck", f"{SIXTY_MODULE_BASE}/luck/luck.json", 43),
-        ("kfc", V50_POOL_URL, 59),
-        ("fabing", f"{SIXTY_MODULE_BASE}/fabing/fabing.json", 67),
+        (
+            "duanzi",
+            (
+                f"{SIXTY_MODULE_BASE}/duanzi/duanzi.json",
+                f"{SIXTY_MODULE_MIRROR_BASE}/duanzi/duanzi.json",
+            ),
+            11,
+        ),
+        (
+            "dad-joke",
+            (
+                f"{SIXTY_MODULE_BASE}/dad-joke/dad-joke.json",
+                f"{SIXTY_MODULE_MIRROR_BASE}/dad-joke/dad-joke.json",
+            ),
+            23,
+        ),
+        (
+            "answer",
+            (
+                f"{SIXTY_MODULE_BASE}/answer/answer.json",
+                f"{SIXTY_MODULE_MIRROR_BASE}/answer/answer.json",
+            ),
+            31,
+        ),
+        (
+            "luck",
+            (
+                f"{SIXTY_MODULE_BASE}/luck/luck.json",
+                f"{SIXTY_MODULE_MIRROR_BASE}/luck/luck.json",
+            ),
+            43,
+        ),
+        ("kfc", (V50_POOL_URL, V50_POOL_MIRROR_URL), 59),
+        (
+            "fabing",
+            (
+                f"{SIXTY_MODULE_BASE}/fabing/fabing.json",
+                f"{SIXTY_MODULE_MIRROR_BASE}/fabing/fabing.json",
+            ),
+            67,
+        ),
     )
 
-    for category, url, salt in static_sources:
+    for category, urls, salt in static_sources:
         try:
-            source = fetch_pool_list(url, category)
+            source = fetch_pool_list_with_fallback(urls, category)
             indices = pick_pool_indices(
                 len(source),
                 target,
@@ -1320,11 +1387,57 @@ def build_light_pool(target: dt.date, previous_light: dict | None = None) -> dic
         previous_changya,
     )
 
+    for category, items in pools.items():
+        if items:
+            continue
+        fallback = light_pool_fallback(target, category, previous_light)
+        if fallback:
+            pools[category] = fallback
+            print(f"{category} 使用历史存档回退（{len(fallback)} 条）。", flush=True)
+
     return {
         "date": target.isoformat(),
         "generatedAt": now_iso(),
         "pools": pools,
     }
+
+
+def light_pool_fallback(
+    target: dt.date,
+    category: str,
+    previous_light: dict | None,
+) -> list:
+    candidates: list[dict] = []
+    if (
+        isinstance(previous_light, dict)
+        and isinstance(previous_light.get("date"), str)
+        and previous_light["date"] < target.isoformat()
+    ):
+        candidates.append(previous_light)
+
+    try:
+        paths = sorted(
+            ARCHIVE_LIGHT_DIR.glob("*.json"),
+            key=lambda path: path.stem,
+            reverse=True,
+        )
+    except OSError:
+        paths = []
+    for path in paths:
+        if path.stem >= target.isoformat():
+            continue
+        payload = read_json(path)
+        if isinstance(payload, dict):
+            candidates.append(payload)
+
+    for candidate in candidates:
+        pools = candidate.get("pools")
+        if not isinstance(pools, dict):
+            continue
+        items = pools.get(category)
+        if isinstance(items, list) and items:
+            return items
+    return []
 
 
 FINANCE_FEEDS = {
@@ -2096,14 +2209,7 @@ def fetch_channels(target: dt.date) -> tuple[dict, str]:
             if not items:
                 return channel, view_key, view_label, [], f"{label} / {view_label} 暂时没有内容。"
             return channel, view_key, view_label, items, ""
-        except (
-            urllib.error.HTTPError,
-            urllib.error.URLError,
-            TimeoutError,
-            OSError,
-            ValueError,
-            RuntimeError,
-        ) as error:
+        except Exception as error:  # noqa: BLE001 - one source must not kill the issue
             message = f"{label} / {view_label} 抓取失败（{type(error).__name__}）。"
             return channel, view_key, view_label, [], message
 
