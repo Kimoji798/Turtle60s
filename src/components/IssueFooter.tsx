@@ -3,6 +3,9 @@ import { CopyIcon, PlusSquareIcon } from './Icons'
 
 interface IssueFooterProps {
   issue: Issue
+}
+
+interface IssueActionsProps {
   standalone: boolean
   onCopy: () => void
   onInstall: () => void
@@ -15,12 +18,11 @@ const sourceStateLabels: Record<string, string> = {
   partial: '部分',
 }
 
-export function IssueFooter({
-  issue,
+export function IssueActions({
   standalone,
   onCopy,
   onInstall,
-}: IssueFooterProps) {
+}: IssueActionsProps) {
   return (
     <>
       <div className="action-row">
@@ -39,7 +41,13 @@ export function IssueFooter({
       {standalone ? (
         <p className="standalone-note">你正在从主屏幕打开这份早报。</p>
       ) : null}
+    </>
+  )
+}
 
+export function IssueFooter({ issue }: IssueFooterProps) {
+  return (
+    <>
       <details className="source-details">
         <summary>
           <span>数据来源与更新说明</span>

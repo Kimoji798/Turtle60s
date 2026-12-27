@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { IssueFooter } from '../components/IssueFooter'
+import { IssueActions, IssueFooter } from '../components/IssueFooter'
 import { ProfileCard } from '../components/ProfileCard'
 import { PageHeader } from '../components/PageHeader'
 import { ArchiveIcon, ChevronRightIcon, RefreshIcon } from '../components/Icons'
@@ -292,6 +292,12 @@ export function MorePage({
           </button>
         </section>
 
+        <IssueActions
+          standalone={standalone}
+          onCopy={onCopy}
+          onInstall={onInstall}
+        />
+
         {issue.date === latestDate ? (
         <section
           className="panel more-panel manual-update-panel"
@@ -414,12 +420,7 @@ export function MorePage({
         </section>
         ) : null}
 
-        <IssueFooter
-          issue={issue}
-          standalone={standalone}
-          onCopy={onCopy}
-          onInstall={onInstall}
-        />
+        <IssueFooter issue={issue} />
 
         <ProfileCard />
       </main>

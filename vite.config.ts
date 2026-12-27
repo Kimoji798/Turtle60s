@@ -18,12 +18,14 @@ function gitDate(args: string[], fallback: string): string {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const today = new Date().toISOString().slice(0, 10)
   const appCreatedAt = gitDate(
-    ['log', '--reverse', '--format=%cs'],
-    '2026-12-21',
+    ['log', '--reverse', '--format=%cI'],
+    '2026-12-21T15:59:30+08:00',
   )
-  const appUpdatedAt = gitDate(['log', '-1', '--format=%cs'], today)
+  const appUpdatedAt = gitDate(
+    ['log', '-1', '--format=%cI'],
+    new Date().toISOString(),
+  )
   const base = process.env.VITE_BASE_PATH || env.VITE_BASE_PATH || '/Turtle60s/'
 
   return {
