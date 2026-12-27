@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "generatedAt": "2026-12-27T16:19:28+08:00",
+  "generatedAt": "2026-12-27T16:24:20+08:00",
   "pools": {
     "duanzi": [
       {
@@ -1566,78 +1566,8 @@
         "body": "原唱：土豆王国小乐队",
         "meta": "翻唱：茉 莉 𝑺𝑵𝒁𝒀 • · 时长 0:34",
         "extra": "心里种下一颗种子 哒啦滴哒啦\n他能实现小小愿望 有神奇魔法\n听说每个小孩都想要得到他\n准备好啦 哦哟 一起探索吧",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230315_1502712509_04eaa9e218a6.mp3?auth_key=1798618739-0-0-ef0215fe4bfff4564447780300eda8c0",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230315_1502712509_04eaa9e218a6.mp3?auth_key=1798619052-0-0-e2beb5276dbee6ff74ec96471bf8c432",
         "link": "https://m.singduck.cn/user-piece/cont_Koj3bFjg9iTHHFVwp",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "忘了",
-        "body": "原唱：周林枫",
-        "meta": "翻唱：四月是你的谎言. · 时长 0:29",
-        "extra": "你怎么忘了 你先说的爱我\n抽屉里放着 你送的音乐盒\n是不是快乐 全被你带走了\n还是 习惯 孤独 一个人的生活",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230321_1292844601_16be44a6442e.mp3?auth_key=1798618739-0-0-caa84494612a23eda11abd482edb01d2",
-        "link": "https://m.singduck.cn/user-piece/cont_OoC38kEclV2PHPw08",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "天若有情",
-        "body": "原唱：A-Lin",
-        "meta": "翻唱：滢仔睡不醒 · 时长 0:52",
-        "extra": "天若有情亦无情\n爱到最后要分离\n你轮回的印记落在我眉宇\n直到有一天不能呼吸",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/220505_1388059017_c4a370fb3312.mp3?auth_key=1798618739-0-0-fa41d519741713642f3407666def40ee",
-        "link": "https://m.singduck.cn/user-piece/cont_7onVzoWsr2m12T3Jn",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "我会等",
-        "body": "原唱：承桓",
-        "meta": "翻唱：𝐸𝐶-𝑆𝐿蘑古力🍄 · 时长 0:18",
-        "extra": "我会等枯树生出芽\n开出新的花\n看着阳光刺破黑暗\n第一缕朝霞",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230329_1863620896_dc0e5cdd409d.mp3?auth_key=1798618739-0-0-c59eb928bc02ffc953168bfe85302279",
-        "link": "https://m.singduck.cn/user-piece/cont_QoM37qUJxRJg5ZR5U",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "是妈妈是女儿",
-        "body": "原唱：黄绮珊/希林娜依高",
-        "meta": "翻唱：侧耳倾心 · 时长 0:29",
-        "extra": "我希望你被爱着\n我希望你要快乐\n我希望我的双手可以为你挡着风\n我知道爱会争吵",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230331_1544427579_dee21a7fb3a6.mp3?auth_key=1798618739-0-0-9f51db4401775e11d7aadd85de0fb5f4",
-        "link": "https://m.singduck.cn/user-piece/cont_Soz3xRz1f230H3ws6",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "兰亭序",
-        "body": "原唱：周杰伦",
-        "meta": "翻唱：着了魔. · 时长 0:31",
-        "extra": "无关风月 我题序等你回\n悬笔一绝 那岸边浪千叠\n情字何解 怎落笔都不对\n而我独缺 你一生的了解",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230207_1619275377_09b6e2425682.mp3?auth_key=1798618739-0-0-d52bdc8f83d77b55853faf5ffa5ba426",
-        "link": "https://m.singduck.cn/user-piece/cont_7o62vihNpccBDyDPv",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "一格格",
-        "body": "原唱：卫兰",
-        "meta": "翻唱：Faa · 时长 0:30",
-        "extra": "缠住吻住春风吹住我吗\n缠住吻住郁金香是你吗\n缠住吻住诗画歌颂爱吗\n拍祝福祝福恋爱定格",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230319_1676502390_c65abde47a17.mp3?auth_key=1798618739-0-0-167613db309d3b46af8a604cce395087",
-        "link": "https://m.singduck.cn/user-piece/cont_jov3lixipX1myTZJ8",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "一个傻子",
-        "body": "原唱：杨博然",
-        "meta": "翻唱：𝑾𝑻𝑩•🎸壮壮 · 时长 0:26",
-        "extra": "也许明天不值得 不值得\n也许今天不快乐 不快乐\n当年我们 当时那首歌\n可惜事情都没有如果",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230316_1810114773_a7226f22b574.mp3?auth_key=1798618739-0-0-849e6cb7db2b3cd7935566ec6b5a457b",
-        "link": "https://m.singduck.cn/user-piece/cont_Ko-3CFC4SwwgPVkad",
         "linkLabel": "在线收听"
       },
       {
@@ -1646,78 +1576,38 @@
         "body": "原唱：G.E.M.邓紫棋",
         "meta": "翻唱：𝐇 𝐊𝐢𝐭𝐭𝐲. 油焖小大虾 · 时长 0:25",
         "extra": "花斑斑 留在爱你的路\n虔诚夙愿 来世路\n一念桃花因果渡",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230323_2005684361_ef28127350cc.mp3?auth_key=1798618739-0-0-8d340e40a925d74d55895b495f8eb48e",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230323_2005684361_ef28127350cc.mp3?auth_key=1798619052-0-0-281a98c220aec58d23c35a2773682c5b",
         "link": "https://m.singduck.cn/user-piece/cont_9o73vLjV8gBVXsaTK",
         "linkLabel": "在线收听"
       },
       {
         "category": "changya",
-        "title": "恶作剧",
-        "body": "原唱：王蓝茵",
-        "meta": "翻唱：𝑮𝑺_迷鹿_ · 时长 0:35",
-        "extra": "我想我会开始想念你\n可是我刚刚才遇见了你\n我怀疑这奇遇只是个恶作剧\n我想我已慢慢喜欢你",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/220929_965696173_b822a290c553.mp3?auth_key=1798618739-0-0-fb5f17b8b1234171fa948bd46a9d4e4b",
-        "link": "https://m.singduck.cn/user-piece/cont_toGZlBfZbukck2sHb",
+        "title": "忘了",
+        "body": "原唱：周林枫",
+        "meta": "翻唱：四月是你的谎言. · 时长 0:29",
+        "extra": "你怎么忘了 你先说的爱我\n抽屉里放着 你送的音乐盒\n是不是快乐 全被你带走了\n还是 习惯 孤独 一个人的生活",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230321_1292844601_16be44a6442e.mp3?auth_key=1798619052-0-0-80117c878d7c2c9d7105aebd63261046",
+        "link": "https://m.singduck.cn/user-piece/cont_OoC38kEclV2PHPw08",
         "linkLabel": "在线收听"
       },
       {
         "category": "changya",
-        "title": "如果爱忘了",
-        "body": "原唱：戚薇",
-        "meta": "翻唱：𝙎𝙡𝙤𝙖𝙣𝙚 🕊️ 𝗛 𝗞𝗶𝘁𝘁𝘆 · 时长 0:39",
-        "extra": "如果爱忘了\n泪不想落下\n那些幸福啊\n让她替我到达",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230316_1604658114_2440c94e7f16.mp3?auth_key=1798618741-0-0-b11a6cc37f71b3269fc6b3516a3d0208",
-        "link": "https://m.singduck.cn/user-piece/cont_SoO36F74v12acJg5z",
+        "title": "一格格",
+        "body": "原唱：卫兰",
+        "meta": "翻唱：Faa · 时长 0:30",
+        "extra": "缠住吻住春风吹住我吗\n缠住吻住郁金香是你吗\n缠住吻住诗画歌颂爱吗\n拍祝福祝福恋爱定格",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230319_1676502390_c65abde47a17.mp3?auth_key=1798619053-0-0-c5296183448c6aff512d1e803c03806e",
+        "link": "https://m.singduck.cn/user-piece/cont_jov3lixipX1myTZJ8",
         "linkLabel": "在线收听"
       },
       {
         "category": "changya",
-        "title": "乌梅子酱",
-        "body": "原唱：李荣浩",
-        "meta": "翻唱：  · 时长 0:23",
-        "extra": "你浅浅的微笑就像乌梅子酱\n我尝了你嘴角唇膏薄荷味道\n是怎样的爱情\n来得这么确定",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230207_1174754789_20230cdde106.mp3?auth_key=1798618741-0-0-706eace4361145a795431bf04449dab4",
-        "link": "https://m.singduck.cn/user-piece/cont_Io82fiEPMZXca3L2h",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "爱如火",
-        "body": "原唱：那艺娜",
-        "meta": "翻唱：逃离德令哈💢 · 时长 0:21",
-        "extra": "心在跳是爱情如烈火\n你在笑疯狂的人是我\n爱如火会温暖了心窝\n我看见爱的火焰闪烁",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230301_1388528688_c7dc5bb7f09b.mp3?auth_key=1798618741-0-0-1d09d35bd27842044f93e665a1886074",
-        "link": "https://m.singduck.cn/user-piece/cont_bop2h0lm9HqkTZk5l",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "世界上的另一个我",
-        "body": "原唱：阿肆,郭采洁",
-        "meta": "翻唱：𝐸𝐶-𝑆𝐿蘑古力🍄 · 时长 0:28",
-        "extra": "上一秒我在台北看烟火\n下一秒你在上海喝Mojito\n你感觉我 就像我感觉你\n世界上的另一个我",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/210628_1863620896_ab1fa524951b.mp3?auth_key=1798618743-0-0-e86d838b1849ddc0f684256c1fb5139b",
-        "link": "https://m.singduck.cn/user-piece/cont_WoENz0IiQVX1PLJs7",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "就让这大雨全都落下",
-        "body": "原唱：容祖儿",
-        "meta": "翻唱：𝗛𝘂𝗮𝗻 · 时长 0:31",
-        "extra": "就让这大雨全都落下\n就让你看不清我脸上的挣扎\n都结束吧 说心里话\n哪个最自私的人是你吗",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230208_1052343178_6e92e5c486a5.mp3?auth_key=1798618743-0-0-dba42113e426829775a3de270ad512b3",
-        "link": "https://m.singduck.cn/user-piece/cont_roz2SJYV8oy0sNHPl",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "我记得",
-        "body": "原唱：赵雷",
-        "meta": "翻唱：小林不在！ · 时长 0:29",
-        "extra": "我带着比身体重的行李\n游入尼罗河底\n经过几道闪电 看到一堆光圈\n不确定是不是这里",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230314_1373045264_35525050a9ed.mp3?auth_key=1798618745-0-0-feeadb6b8ad697b7ff1ec0170872b7b9",
-        "link": "https://m.singduck.cn/user-piece/cont_foh3CeIN82Vq2V1g8",
+        "title": "我会等",
+        "body": "原唱：承桓",
+        "meta": "翻唱：𝐸𝐶-𝑆𝐿蘑古力🍄 · 时长 0:18",
+        "extra": "我会等枯树生出芽\n开出新的花\n看着阳光刺破黑暗\n第一缕朝霞",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230329_1863620896_dc0e5cdd409d.mp3?auth_key=1798619053-0-0-79fc7088dc1a90c2f83870cde6d79035",
+        "link": "https://m.singduck.cn/user-piece/cont_QoM37qUJxRJg5ZR5U",
         "linkLabel": "在线收听"
       }
     ],

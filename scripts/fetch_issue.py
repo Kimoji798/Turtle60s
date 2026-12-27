@@ -1173,12 +1173,23 @@ def fetch_pool_list_with_fallback(urls: tuple[str, ...], label: str) -> list:
 
 def build_light_pool(target: dt.date, previous_light: dict | None = None) -> dict:
     previous_changya: set[str] = set()
-    if (
-        isinstance(previous_light, dict)
-        and isinstance(previous_light.get("date"), str)
-        and previous_light["date"] < target.isoformat()
+    previous_day = target - dt.timedelta(days=1)
+    previous_day_path = ARCHIVE_LIGHT_DIR / f"{previous_day.isoformat()}.json"
+    previous_day_light = read_json(previous_day_path)
+    if not (
+        isinstance(previous_day_light, dict)
+        and previous_day_light.get("date") == previous_day.isoformat()
     ):
-        for item in previous_light.get("pools", {}).get("changya", []):
+        if (
+            isinstance(previous_light, dict)
+            and isinstance(previous_light.get("date"), str)
+            and previous_light["date"] < target.isoformat()
+        ):
+            previous_day_light = previous_light
+        else:
+            previous_day_light = None
+    if isinstance(previous_day_light, dict):
+        for item in previous_day_light.get("pools", {}).get("changya", []):
             if not isinstance(item, dict):
                 continue
             key = str(item.get("link") or item.get("audioUrl") or item.get("title") or "")
