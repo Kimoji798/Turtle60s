@@ -133,7 +133,9 @@ export function MorePage({
   }
 
   const triggerManualUpdate = async () => {
-    const normalized = normalizeTokenInput(token)
+    // Use the value currently in the input too, so pasting a new token and
+    // pressing “手动更新” without pressing save cannot silently use the old one.
+    const normalized = normalizeTokenInput(tokenDraft.trim() ? tokenDraft : token)
     if (normalized.error) {
       setShowToken(true)
       setManualError(normalized.error)
@@ -144,6 +146,16 @@ export function MorePage({
       setShowToken(true)
       setManualError('请先保存 GitHub Token，或者直接在 GitHub Actions 里手动运行。')
       return
+    }
+    if (value !== token) {
+      setToken(value)
+      setTokenDraft(value)
+      setShowToken(false)
+      try {
+        window.localStorage.setItem(GITHUB_TOKEN_KEY, value)
+      } catch {
+        // The in-memory token still works for this request.
+      }
     }
     setTriggering(true)
     setManualError('')
@@ -177,7 +189,7 @@ export function MorePage({
         const suffix = detail ? `：${detail}` : ''
         if (response.status === 401) {
           throw new Error(
-            `GitHub 返回 401${suffix}。Token 可能无效或已过期，请重新生成。`,
+            `GitHub 返回 401${suffix}。Token 无效、已过期或被撤销，不是权限问题。请重新生成；如果刚粘贴了新 Token，请先点「保存 Token」再试。`,
           )
         }
         if (response.status === 403) {
