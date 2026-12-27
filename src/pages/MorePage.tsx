@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { IssueFooter } from '../components/IssueFooter'
+import { ProfileCard } from '../components/ProfileCard'
 import { PageHeader } from '../components/PageHeader'
 import { ArchiveIcon, ChevronRightIcon, RefreshIcon } from '../components/Icons'
 import { dateLabel } from '../lib/dates'
@@ -345,6 +346,8 @@ export function MorePage({
           onCopy={onCopy}
           onInstall={onInstall}
         />
+
+        <ProfileCard />
       </main>
     </>
   )

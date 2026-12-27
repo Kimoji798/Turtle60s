@@ -1,13 +1,37 @@
+import { execFileSync } from 'node:child_process'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
+function gitDate(args: string[], fallback: string): string {
+  try {
+    const value = execFileSync('git', args, {
+      cwd: process.cwd(),
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+    return value.split(/\s+/)[0] || fallback
+  } catch {
+    return fallback
+  }
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
+  const today = new Date().toISOString().slice(0, 10)
+  const appCreatedAt = gitDate(
+    ['log', '--reverse', '--format=%cs'],
+    '2026-12-21',
+  )
+  const appUpdatedAt = gitDate(['log', '-1', '--format=%cs'], today)
   const base = process.env.VITE_BASE_PATH || env.VITE_BASE_PATH || '/Turtle60s/'
 
   return {
     base,
+    define: {
+      __APP_CREATED_AT__: JSON.stringify(appCreatedAt),
+      __APP_UPDATED_AT__: JSON.stringify(appUpdatedAt),
+    },
     plugins: [
       react(),
       VitePWA({

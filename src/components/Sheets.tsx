@@ -41,11 +41,6 @@ export function ArchiveSheet({
         <header className="sheet-head">
           <div>
             <h2 id="archive-sheet-title">往期</h2>
-            <p className="sheet-sub">
-              {loading
-                ? '正在翻找以前的日子…'
-                : `从今天开始积累，共 ${entries.length} 期`}
-            </p>
           </div>
           <button
             type="button"
