@@ -36,6 +36,29 @@ function readSavedToken(): string {
   }
 }
 
+function normalizeTokenInput(raw: string): { value: string; error: string } {
+  let value = raw.trim()
+  value = value
+    .replace(/^["'“”‘’]+/, '')
+    .replace(/["'“”‘’]+$/, '')
+    .trim()
+  value = value.replace(/^Bearer\s+/i, '').trim()
+  value = value
+    .replace(/^["'“”‘’]+/, '')
+    .replace(/["'“”‘’]+$/, '')
+    .trim()
+  value = value.replace(/[\u200b-\u200d\ufeff]/g, '')
+  if (!value) return { value: '', error: '' }
+  if (/[\s\u0080-\uffff]/.test(value) || !/^[\x21-\x7e]+$/.test(value)) {
+    return {
+      value,
+      error:
+        'Token 里含有中文、空格或其他非 ASCII 字符。请只粘贴 GitHub Token 本身，不要带说明文字、引号、Bearer 前缀或换行。',
+    }
+  }
+  return { value, error: '' }
+}
+
 function relativeDayLabel(date: string, today: string): string | null {
   const difference =
     (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${date}T00:00:00Z`)) /
@@ -69,7 +92,13 @@ export function MorePage({
   const [manualError, setManualError] = useState('')
 
   const saveToken = () => {
-    const value = tokenDraft.trim()
+    const normalized = normalizeTokenInput(tokenDraft)
+    if (normalized.error) {
+      setShowToken(true)
+      setManualError(normalized.error)
+      return
+    }
+    const value = normalized.value
     setToken(value)
     setTokenDraft(value)
     try {
@@ -104,7 +133,13 @@ export function MorePage({
   }
 
   const triggerManualUpdate = async () => {
-    const value = token.trim()
+    const normalized = normalizeTokenInput(token)
+    if (normalized.error) {
+      setShowToken(true)
+      setManualError(normalized.error)
+      return
+    }
+    const value = normalized.value
     if (!value) {
       setShowToken(true)
       setManualError('请先保存 GitHub Token，或者直接在 GitHub Actions 里手动运行。')
@@ -159,8 +194,12 @@ export function MorePage({
         '已触发重新抓取。GitHub Actions 最多等待 15 分钟；完成后点「刷新当前数据」。',
       )
     } catch (error) {
+      const message =
+        error instanceof Error ? error.message : '触发失败，请稍后再试。'
       setManualError(
-        error instanceof Error ? error.message : '触发失败，请稍后再试。',
+        /ISO-8859-1|ISO 8859-1/i.test(message)
+          ? 'Token 里含有中文、空格或其他非 ASCII 字符。请清除 Token 后只重新粘贴 Token 本身。'
+          : message,
       )
     } finally {
       setTriggering(false)
