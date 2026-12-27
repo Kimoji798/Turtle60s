@@ -52,7 +52,7 @@
     - 刷新后涨跌额会按当天日报的前收重算；刷新结果按日期缓存在当前会话里，查看往期再返回最新期不会丢
   - 其他：今日壁纸
 - **更多**：往期早报卡片直接显示最近 3 期（今天/昨天/前天优先），下方「查看全部往期」打开完整往期列表；另有「手动更新」、复制本期文字、安装引导、数据来源与抓取状态和作者名片
-  - 手动更新：触发 GitHub Actions 重新抓取并部署；需要 GitHub Fine-grained Token（只给本仓库 Actions 读写权限），Token 仅保存在当前浏览器，不写入仓库；没有 Token 时也可以直接打开 Actions 页面手动 Run workflow
+  - 手动更新：触发 GitHub Actions 重新抓取并部署；需要 GitHub Token（推荐 Classic Token + `repo` scope；Fine-grained Token 的 workflow dispatch 在部分账号上会返回 403），Token 仅保存在当前浏览器，不写入仓库；没有 Token 时也可以直接打开 Actions 页面手动 Run workflow
   - 触发后 Actions 最多等待 15 分钟；完成后点「刷新当前数据」重新读取线上 `latest.json`
 - 每个页面右上角都有「往期」按钮；选择日期后当前页面直接显示那一期（不会跳回早报页），往期的随机盒子、听一首也读取当天的存档
 

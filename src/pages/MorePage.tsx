@@ -124,14 +124,36 @@ export function MorePage({
         },
         body: JSON.stringify({ ref: 'main', inputs: { notify: 'false' } }),
       })
-      if (response.status === 401 || response.status === 403) {
-        throw new Error('GitHub 拒绝了请求：请确认 Token 有 Actions 读写权限。')
-      }
-      if (response.status === 404) {
-        throw new Error('找不到 pages.yml 工作流，请检查仓库和 workflow 名称。')
-      }
       if (!response.ok) {
-        throw new Error(`GitHub 返回 HTTP ${response.status}`)
+        let detail = ''
+        try {
+          const payload = await response.json()
+          if (
+            payload &&
+            typeof payload === 'object' &&
+            'message' in payload &&
+            typeof payload.message === 'string'
+          ) {
+            detail = payload.message
+          }
+        } catch {
+          // GitHub may return an empty or non-JSON error body.
+        }
+        const suffix = detail ? `：${detail}` : ''
+        if (response.status === 401) {
+          throw new Error(
+            `GitHub 返回 401${suffix}。Token 可能无效或已过期，请重新生成。`,
+          )
+        }
+        if (response.status === 403) {
+          throw new Error(
+            `GitHub 返回 403${suffix}。请先确认 Token 的 Repository access 包含 Turtle60s；如果权限和仓库都正确，Fine-grained Token 仍可能被 workflow dispatch 拒绝，请改用 Classic Token 并勾选 repo。`,
+          )
+        }
+        if (response.status === 404) {
+          throw new Error('找不到 pages.yml 工作流，请检查仓库和 workflow 名称。')
+        }
+        throw new Error(`GitHub 返回 HTTP ${response.status}${suffix}`)
       }
       setManualMessage(
         '已触发重新抓取。GitHub Actions 最多等待 15 分钟；完成后点「刷新当前数据」。',
@@ -277,7 +299,7 @@ export function MorePage({
                   type="password"
                   value={tokenDraft}
                   onChange={(event) => setTokenDraft(event.target.value)}
-                  placeholder="github_pat_..."
+                  placeholder="ghp_... 或 github_pat_..."
                   autoComplete="off"
                   spellCheck={false}
                 />
@@ -322,14 +344,15 @@ export function MorePage({
               </div>
             )}
             <p className="manual-update-help">
-              仅需给本仓库的 Fine-grained Token 开 <strong>Actions: Read and write</strong>；
-              Token 只保存在本机，不会写进仓库。{' '}
+              推荐 <strong>Classic Token</strong>，权限勾选 <strong>repo</strong>。
+              Fine-grained Token 需要 Actions 读写，但部分账号调用 workflow dispatch 仍会返回
+              403；遇到时请改用 Classic。Token 只保存在本机，不会写进仓库。{' '}
               <a
-                href="https://github.com/settings/personal-access-tokens/new"
+                href="https://github.com/settings/tokens/new"
                 target="_blank"
                 rel="noreferrer"
               >
-                创建 Token
+                创建 Classic Token
               </a>
               {' · '}
               <a href={WORKFLOW_PAGE_URL} target="_blank" rel="noreferrer">
