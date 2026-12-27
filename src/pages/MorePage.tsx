@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { IssueActions, IssueFooter } from '../components/IssueFooter'
+import { IssueInstallAction, IssueFooter } from '../components/IssueFooter'
 import { ProfileCard } from '../components/ProfileCard'
 import { PageHeader } from '../components/PageHeader'
-import { ArchiveIcon, ChevronRightIcon, RefreshIcon } from '../components/Icons'
+import { ArchiveIcon, ChevronRightIcon, CopyIcon, RefreshIcon } from '../components/Icons'
 import { dateLabel } from '../lib/dates'
 import type { ArchiveEntry, Issue } from '../types'
 
@@ -282,21 +282,27 @@ export function MorePage({
           ) : (
             <p className="empty-state">还没有往期记录，明天再来看看。</p>
           )}
-          <button
-            type="button"
-            className="secondary-button more-button"
-            onClick={onOpenArchive}
-          >
-            <ArchiveIcon size={17} />
-            查看全部往期
-          </button>
+          <div className="more-archive-actions">
+            <button
+              type="button"
+              className="primary-button more-button"
+              onClick={onCopy}
+            >
+              <CopyIcon size={17} />
+              复制本期文字
+            </button>
+            <button
+              type="button"
+              className="secondary-button more-button"
+              onClick={onOpenArchive}
+            >
+              <ArchiveIcon size={17} />
+              查看全部往期
+            </button>
+          </div>
         </section>
 
-        <IssueActions
-          standalone={standalone}
-          onCopy={onCopy}
-          onInstall={onInstall}
-        />
+        <IssueInstallAction standalone={standalone} onInstall={onInstall} />
 
         {issue.date === latestDate ? (
         <section
@@ -420,9 +426,9 @@ export function MorePage({
         </section>
         ) : null}
 
-        <IssueFooter issue={issue} />
-
         <ProfileCard />
+
+        <IssueFooter issue={issue} />
       </main>
     </>
   )

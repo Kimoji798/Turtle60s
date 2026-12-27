@@ -1,13 +1,12 @@
 import type { Issue } from '../types'
-import { CopyIcon, PlusSquareIcon } from './Icons'
+import { PlusSquareIcon } from './Icons'
 
 interface IssueFooterProps {
   issue: Issue
 }
 
-interface IssueActionsProps {
+interface IssueInstallActionProps {
   standalone: boolean
-  onCopy: () => void
   onInstall: () => void
 }
 
@@ -18,30 +17,20 @@ const sourceStateLabels: Record<string, string> = {
   partial: '部分',
 }
 
-export function IssueActions({
+export function IssueInstallAction({
   standalone,
-  onCopy,
   onInstall,
-}: IssueActionsProps) {
+}: IssueInstallActionProps) {
+  if (standalone) {
+    return <p className="standalone-note">你正在从主屏幕打开这份早报。</p>
+  }
   return (
-    <>
-      <div className="action-row">
-        <button type="button" className="primary-button" onClick={onCopy}>
-          <CopyIcon size={17} />
-          复制本期文字
-        </button>
-        {!standalone ? (
-          <button type="button" className="secondary-button" onClick={onInstall}>
-            <PlusSquareIcon size={17} />
-            安装到主屏幕
-          </button>
-        ) : null}
-      </div>
-
-      {standalone ? (
-        <p className="standalone-note">你正在从主屏幕打开这份早报。</p>
-      ) : null}
-    </>
+    <div className="action-row">
+      <button type="button" className="secondary-button" onClick={onInstall}>
+        <PlusSquareIcon size={17} />
+        安装到主屏幕
+      </button>
+    </div>
   )
 }
 
