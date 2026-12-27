@@ -1,6 +1,6 @@
 {
   "date": "2026-12-27",
-  "generatedAt": "2026-12-27T17:44:05+08:00",
+  "generatedAt": "2026-12-27T17:58:48+08:00",
   "pools": {
     "duanzi": [
       {
@@ -1562,22 +1562,12 @@
     "changya": [
       {
         "category": "changya",
-        "title": "我会等",
-        "body": "原唱：承桓",
-        "meta": "翻唱：𝐸𝐶-𝑆𝐿蘑古力🍄 · 时长 0:18",
-        "extra": "我会等枯树生出芽\n开出新的花\n看着阳光刺破黑暗\n第一缕朝霞",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230329_1863620896_dc0e5cdd409d.mp3?auth_key=1798623814-0-0-f1070452d2437a6c62ce5ebc3c673bf0",
-        "link": "https://m.singduck.cn/user-piece/cont_QoM37qUJxRJg5ZR5U",
-        "linkLabel": "在线收听"
-      },
-      {
-        "category": "changya",
-        "title": "勇气大爆发",
-        "body": "原唱：土豆王国小乐队",
-        "meta": "翻唱：茉 莉 𝑺𝑵𝒁𝒀 • · 时长 0:34",
-        "extra": "心里种下一颗种子 哒啦滴哒啦\n他能实现小小愿望 有神奇魔法\n听说每个小孩都想要得到他\n准备好啦 哦哟 一起探索吧",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230315_1502712509_04eaa9e218a6.mp3?auth_key=1798623814-0-0-5710852d3120018e251bf9e2f0ec8a3a",
-        "link": "https://m.singduck.cn/user-piece/cont_Koj3bFjg9iTHHFVwp",
+        "title": "忘了",
+        "body": "原唱：周林枫",
+        "meta": "翻唱：四月是你的谎言. · 时长 0:29",
+        "extra": "你怎么忘了 你先说的爱我\n抽屉里放着 你送的音乐盒\n是不是快乐 全被你带走了\n还是 习惯 孤独 一个人的生活",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230321_1292844601_16be44a6442e.mp3?auth_key=1798624696-0-0-68801ae2ca67f70a6c6858d1e9bc9c51",
+        "link": "https://m.singduck.cn/user-piece/cont_OoC38kEclV2PHPw08",
         "linkLabel": "在线收听"
       },
       {
@@ -1586,18 +1576,18 @@
         "body": "原唱：卫兰",
         "meta": "翻唱：Faa · 时长 0:30",
         "extra": "缠住吻住春风吹住我吗\n缠住吻住郁金香是你吗\n缠住吻住诗画歌颂爱吗\n拍祝福祝福恋爱定格",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230319_1676502390_c65abde47a17.mp3?auth_key=1798623816-0-0-6a39e1a666abfa08acd875f45c61beab",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230319_1676502390_c65abde47a17.mp3?auth_key=1798624696-0-0-bd64d0a227f50855988a72413a195af1",
         "link": "https://m.singduck.cn/user-piece/cont_jov3lixipX1myTZJ8",
         "linkLabel": "在线收听"
       },
       {
         "category": "changya",
-        "title": "忘了",
-        "body": "原唱：周林枫",
-        "meta": "翻唱：四月是你的谎言. · 时长 0:29",
-        "extra": "你怎么忘了 你先说的爱我\n抽屉里放着 你送的音乐盒\n是不是快乐 全被你带走了\n还是 习惯 孤独 一个人的生活",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230321_1292844601_16be44a6442e.mp3?auth_key=1798623816-0-0-2ab1d96abaad2fc091c630910cdfc081",
-        "link": "https://m.singduck.cn/user-piece/cont_OoC38kEclV2PHPw08",
+        "title": "我会等",
+        "body": "原唱：承桓",
+        "meta": "翻唱：𝐸𝐶-𝑆𝐿蘑古力🍄 · 时长 0:18",
+        "extra": "我会等枯树生出芽\n开出新的花\n看着阳光刺破黑暗\n第一缕朝霞",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230329_1863620896_dc0e5cdd409d.mp3?auth_key=1798624698-0-0-e390567ae15c414516d1661fa99e8447",
+        "link": "https://m.singduck.cn/user-piece/cont_QoM37qUJxRJg5ZR5U",
         "linkLabel": "在线收听"
       },
       {
@@ -1606,8 +1596,18 @@
         "body": "原唱：G.E.M.邓紫棋",
         "meta": "翻唱：𝐇 𝐊𝐢𝐭𝐭𝐲. 油焖小大虾 · 时长 0:25",
         "extra": "花斑斑 留在爱你的路\n虔诚夙愿 来世路\n一念桃花因果渡",
-        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230323_2005684361_ef28127350cc.mp3?auth_key=1798623817-0-0-7652acd2492bd59a58f2775c477669c5",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230323_2005684361_ef28127350cc.mp3?auth_key=1798624698-0-0-6a26a460664da11bf09ac1feed63cda2",
         "link": "https://m.singduck.cn/user-piece/cont_9o73vLjV8gBVXsaTK",
+        "linkLabel": "在线收听"
+      },
+      {
+        "category": "changya",
+        "title": "勇气大爆发",
+        "body": "原唱：土豆王国小乐队",
+        "meta": "翻唱：茉 莉 𝑺𝑵𝒁𝒀 • · 时长 0:34",
+        "extra": "心里种下一颗种子 哒啦滴哒啦\n他能实现小小愿望 有神奇魔法\n听说每个小孩都想要得到他\n准备好啦 哦哟 一起探索吧",
+        "audioUrl": "https://audio-cdn.api.singduck.cn/ugc/230315_1502712509_04eaa9e218a6.mp3?auth_key=1798624700-0-0-d96b5402eafd47a567ecea53b29abcc1",
+        "link": "https://m.singduck.cn/user-piece/cont_Koj3bFjg9iTHHFVwp",
         "linkLabel": "在线收听"
       }
     ],
