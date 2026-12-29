@@ -50,6 +50,16 @@ CHANNEL_API_BASES = tuple(
         if base.strip()
     )
 )
+V3_API_BASES = tuple(
+    dict.fromkeys(
+        base.strip().rstrip("/")
+        for base in os.environ.get(
+            "SIXTY_V3_API_BASES",
+            "https://60s.zellon.top,https://60s.viki.moe,https://60s.crystelf.top,https://60s.okbaike.com",
+        ).split(",")
+        if base.strip()
+    )
+)
 RAW_60S_BASE = os.environ.get(
     "SIXTY_RAW_BASE",
     "https://raw.githubusercontent.com/vikiboss/60s-static-host/main/static/60s",
@@ -400,18 +410,21 @@ def normalize_60s(payload: dict, target: dt.date, fallback_source: str) -> dict 
     if not isinstance(payload, dict):
         return None
 
-    # The API wraps the record in {"data": ...}; the official static host serves
-    # the same record at the top level. Accept both shapes.
+    # The v2 API wraps the record in {"data": ...}; v3 and the official static
+    # host serve business data directly. Accept both shapes.
     nested = payload.get("data")
     data = nested if isinstance(nested, dict) else payload
     if data.get("date") != target.isoformat():
         return None
 
-    news = [
-        clean_text(item)
-        for item in (data.get("news") or [])
-        if clean_text(item)
-    ]
+    news: list[str] = []
+    for item in data.get("news") or []:
+        if isinstance(item, dict):
+            title = clean_text(item.get("title") or item.get("text"))
+        else:
+            title = clean_text(item)
+        if title:
+            news.append(title)
     if len(news) < 10:
         return None
 
@@ -423,7 +436,12 @@ def normalize_60s(payload: dict, target: dt.date, fallback_source: str) -> dict 
         if source_time.date() != target:
             source_time = None
 
-    created_at = data.get("updated_at") or data.get("created_at")
+    created_at = (
+        data.get("updatedAt")
+        or data.get("updated_at")
+        or data.get("createdAt")
+        or data.get("created_at")
+    )
     if source_time is None and isinstance(created_at, (int, float)):
         source_time = dt.datetime.fromtimestamp(created_at / 1000, tz=dt.timezone.utc).astimezone(TZ)
         if source_time.date() != target:
@@ -434,8 +452,8 @@ def normalize_60s(payload: dict, target: dt.date, fallback_source: str) -> dict 
     return {
         "date": target.isoformat(),
         "digest": news,
-        "weekday": clean_text(data.get("day_of_week")) or weekday_for(target),
-        "lunar": clean_text(data.get("lunar_date")),
+        "weekday": clean_text(data.get("dayOfWeek") or data.get("day_of_week")) or weekday_for(target),
+        "lunar": clean_text(data.get("lunarDate") or data.get("lunar_date")),
         "image": parse_url(data.get("image")) or parse_url(data.get("cover")),
         "source_updated_at": iso(source_time),
         "source_updated_label": label,
@@ -446,31 +464,43 @@ def normalize_60s(payload: dict, target: dt.date, fallback_source: str) -> dict 
 
 
 def fetch_60s(target: dt.date) -> dict | None:
-    """Return today's digest, using the official static host if the API is limited."""
+    """Return today's digest; v3 mirrors first, then v2/static fallbacks."""
 
     global API_BACKOFF_UNTIL
 
-    api_url = f"{API_BASE}/v2/60s"
-    if API_BACKOFF_UNTIL is None or local_now() >= API_BACKOFF_UNTIL:
+    for base in V3_API_BASES:
         try:
-            raw = http_get(
-                api_url,
-                accept="application/json",
-                timeout=15,
-                retries=0,
-                headers={"Cache-Control": "no-cache"},
-            )
-            parsed = json.loads(raw.decode("utf-8-sig"))
-            digest = normalize_60s(parsed, target, "60s API")
+            parsed = fetch_sixty_v3("60s", bases=(base,), timeout=15)
+            digest = normalize_60s(parsed, target, f"60s API v3 · {base}")
             if digest is not None:
                 return digest
-            print("60s API 返回的数据还不是今天这一期，继续等待。", flush=True)
-        except urllib.error.HTTPError as error:
-            print(f"60s API 暂时不可用（HTTP {error.code}），改查官方静态数据。", flush=True)
-            if error.code in {403, 429}:
-                API_BACKOFF_UNTIL = local_now() + dt.timedelta(minutes=30)
-        except (urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
-            print(f"60s API 暂时不可用（{type(error).__name__}），改查官方静态数据。", flush=True)
+            print(f"60s API v3 返回的数据还不是今天这一期（{base}）。", flush=True)
+        except (
+            RuntimeError,
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            TimeoutError,
+            OSError,
+            ValueError,
+        ) as error:
+            print(f"60s API v3 暂时不可用（{type(error).__name__}）：{base}", flush=True)
+
+    if API_BACKOFF_UNTIL is None or local_now() >= API_BACKOFF_UNTIL:
+        try:
+            parsed = fetch_sixty_data("60s", timeout=15)
+            digest = normalize_60s(parsed, target, "60s API v2")
+            if digest is not None:
+                return digest
+            print("60s API v2 返回的数据还不是今天这一期，继续等待。", flush=True)
+        except (
+            RuntimeError,
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            TimeoutError,
+            OSError,
+            ValueError,
+        ) as error:
+            print(f"60s API v2 暂时不可用（{type(error).__name__}），改查官方静态数据。", flush=True)
             API_BACKOFF_UNTIL = local_now() + dt.timedelta(minutes=10)
 
     parsed = None
@@ -554,6 +584,34 @@ def wait_for_digest(
 
 
 def fetch_weibo() -> list[dict]:
+    try:
+        v3 = fetch_sixty_v3("weibo", timeout=15)
+        if isinstance(v3, list):
+            items: list[dict] = []
+            for entry in v3:
+                if not isinstance(entry, dict):
+                    continue
+                title = clean_text(entry.get("title"))
+                if not title:
+                    continue
+                link = parse_url(entry.get("url") or entry.get("link"))
+                if not link:
+                    link = "https://s.weibo.com/weibo?q=" + urllib.parse.quote(title)
+                items.append({"title": title, "url": link, "hotValue": None})
+                if len(items) >= 10:
+                    break
+            if len(items) >= 5:
+                return items
+    except (
+        RuntimeError,
+        urllib.error.HTTPError,
+        urllib.error.URLError,
+        TimeoutError,
+        OSError,
+        ValueError,
+    ) as error:
+        print(f"60s 微博 v3 接口不可用（{type(error).__name__}），尝试 v2。", flush=True)
+
     raw = http_get(
         f"{API_BASE}/v2/weibo",
         accept="application/json",
@@ -612,6 +670,21 @@ def fallback_joke(target: dt.date, previous: str | None) -> dict:
 
 
 def fetch_joke(target: dt.date, previous: str | None) -> tuple[dict, str]:
+    try:
+        v3 = fetch_sixty_v3("duanzi", timeout=15)
+        if isinstance(v3, dict):
+            text = clean_text(v3.get("text"))
+            if text and text != previous:
+                return {"text": text, "source": "60s 段子"}, "ok"
+    except (
+        RuntimeError,
+        urllib.error.HTTPError,
+        urllib.error.URLError,
+        TimeoutError,
+        OSError,
+        ValueError,
+    ) as error:
+        print(f"段子 v3 接口不可用（{type(error).__name__}），尝试 v2。", flush=True)
     try:
         raw = http_get(
             f"{API_BASE}/v2/duanzi",
@@ -1918,6 +1991,45 @@ CHANNEL_SPECS = (
 )
 
 
+def fetch_sixty_v3(
+    path: str,
+    *,
+    bases: tuple[str, ...] = V3_API_BASES,
+    timeout: int = 25,
+) -> object:
+    clean_path = path.strip().lstrip("/")
+    last_error: Exception | None = None
+
+    for base in bases:
+        url = f"{base}/v3/{clean_path}"
+        try:
+            raw = http_get(
+                url,
+                accept="application/json",
+                timeout=timeout,
+                retries=0,
+                headers={"Cache-Control": "no-cache"},
+            )
+            payload = json.loads(raw.decode("utf-8-sig"))
+            if isinstance(payload, dict):
+                error = payload.get("error")
+                if isinstance(error, dict):
+                    raise ValueError(str(error.get("message") or error.get("code")))
+                if payload.get("code") in {400, 401, 403, 404, 429, 500, 502, 503}:
+                    raise ValueError(str(payload.get("message") or payload.get("code")))
+            return payload
+        except (
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            TimeoutError,
+            OSError,
+            ValueError,
+        ) as error:
+            last_error = error
+
+    raise RuntimeError(f"接口请求失败：{last_error}")
+
+
 def fetch_sixty_data(
     path: str,
     *,
@@ -2428,10 +2540,10 @@ def normalize_gold(data: object) -> dict | None:
     metals = [
         {
             "name": clean_inline(row.get("name")),
-            "sellPrice": clean_inline(row.get("sell_price")),
-            "todayPrice": clean_inline(row.get("today_price")),
-            "highPrice": clean_inline(row.get("high_price")),
-            "lowPrice": clean_inline(row.get("low_price")),
+            "sellPrice": clean_inline(row.get("sellPrice") or row.get("sell_price")),
+            "todayPrice": clean_inline(row.get("todayPrice") or row.get("today_price")),
+            "highPrice": clean_inline(row.get("highPrice") or row.get("high_price")),
+            "lowPrice": clean_inline(row.get("lowPrice") or row.get("low_price")),
             "unit": clean_inline(row.get("unit")),
             "updated": clean_inline(row.get("updated")),
         }
@@ -2671,7 +2783,18 @@ def fetch_gold(
         gold: dict | None = None
         for attempt in range(3):
             try:
-                data = fetch_sixty_data("gold-price")
+                try:
+                    data = fetch_sixty_v3("gold-price", timeout=20)
+                except (
+                    RuntimeError,
+                    urllib.error.HTTPError,
+                    urllib.error.URLError,
+                    TimeoutError,
+                    OSError,
+                    ValueError,
+                ) as v3_error:
+                    print(f"金价 v3 接口不可用（{type(v3_error).__name__}），尝试 v2。", flush=True)
+                    data = fetch_sixty_data("gold-price")
                 candidate = normalize_gold(data)
                 if candidate is not None and validate_gold(candidate):
                     gold = candidate
@@ -2868,7 +2991,18 @@ def fetch_exchange(target: dt.date) -> tuple[dict | None, str]:
         exchange_status = "ok"
         for attempt in range(3):
             try:
-                candidate = fetch_sixty_data("exchange-rate", timeout=20)
+                try:
+                    candidate = fetch_sixty_v3("exchange-rate?base=CNY", timeout=20)
+                except (
+                    RuntimeError,
+                    urllib.error.HTTPError,
+                    urllib.error.URLError,
+                    TimeoutError,
+                    OSError,
+                    ValueError,
+                ) as v3_error:
+                    print(f"汇率 v3 接口不可用（{type(v3_error).__name__}），尝试 v2。", flush=True)
+                    candidate = fetch_sixty_data("exchange-rate", timeout=20)
                 if not isinstance(candidate, dict) or not isinstance(candidate.get("rates"), list):
                     raise ValueError("汇率返回格式不正确")
                 updated = parse_source_time(candidate.get("updated"))
@@ -2952,7 +3086,7 @@ def fetch_exchange(target: dt.date) -> tuple[dict | None, str]:
             raise ValueError("汇率没有可用条目")
 
         return {
-            "base": clean_inline(data.get("base_code")) or "CNY",
+            "base": clean_inline(data.get("base_code")) or clean_inline(data.get("base")) or "CNY",
             "updated": clean_inline(data.get("updated")),
             "previousDate": previous_date,
             "items": items,

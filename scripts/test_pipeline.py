@@ -56,6 +56,54 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(static_result["weekday"], "星期一")
         self.assertEqual(static_result["image"], "https://example.com/2026-12-21.png")
 
+    def test_normalize_60s_v3_camel_case_and_link_items(self) -> None:
+        target = dt.date(2026, 12, 29)
+        payload = {
+            "date": target.isoformat(),
+            "news": [
+                {"title": f"第 {index} 条 v3 新闻", "url": f"https://example.com/{index}"}
+                for index in range(15)
+            ],
+            "updated": "2026-12-29 07:31:53",
+            "updatedAt": 1798500713000,
+            "dayOfWeek": "星期二",
+            "lunarDate": "丙午年十一月二十一",
+            "image": "https://example.com/2026-12-29.png",
+            "tip": "v3 微语",
+        }
+        result = fetch_issue.normalize_60s(payload, target, "v3 test")
+        self.assertIsNotNone(result)
+        self.assertEqual(len(result["digest"]), 15)
+        self.assertEqual(result["digest"][0], "第 0 条 v3 新闻")
+        self.assertEqual(result["weekday"], "星期二")
+        self.assertEqual(result["lunar"], "丙午年十一月二十一")
+        self.assertEqual(result["source_updated_label"], "07:31")
+        self.assertEqual(result["tip"], "v3 微语")
+
+    def test_normalize_gold_v3_camel_case(self) -> None:
+        payload = {
+            "date": "2026-12-29",
+            "metals": [
+                {
+                    "name": "今日金价",
+                    "sellPrice": "773.2",
+                    "todayPrice": "776.2",
+                    "highPrice": "779.34",
+                    "lowPrice": "773.36",
+                    "unit": "元/克",
+                    "updated": "2026-12-29 11:34:06",
+                }
+            ],
+            "stores": [{"brand": "周大福", "product": "黄金饰品", "price": "1091", "unit": "元/克"}],
+            "banks": [],
+            "recycle": [],
+        }
+        result = fetch_issue.normalize_gold(payload)
+        self.assertIsNotNone(result)
+        self.assertEqual(result["metals"][0]["sellPrice"], "773.2")
+        self.assertEqual(result["stores"][0]["brand"], "周大福")
+        self.assertEqual(result["date"], "2026-12-29")
+
     def test_similar_title_handles_prefix_and_wording(self) -> None:
         self.assertTrue(
             fetch_issue.similar_title(

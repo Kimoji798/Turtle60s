@@ -5,9 +5,10 @@ on:
     branches:
       - main
   schedule:
-    # 06:50 Asia/Shanghai. The fetch step waits for today's digest, then the
-    # notify step holds the message until 07:00 unless the source arrives later.
-    - cron: "50 22 * * *"
+    # 03:50 Asia/Shanghai. GitHub scheduled workflows have recently been
+    # starting hours late; the fetch step already waits for today's digest, so
+    # starting early absorbs the delay and still publishes shortly after 60s.
+    - cron: "50 19 * * *"
   workflow_dispatch:
     inputs:
       notify:
